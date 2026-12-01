@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 
+import { purchaseRegisterStatuses, purchaseRegisterTotal } from '@/lib/services/purchaseRegister';
 import Purchase from '@/lib/models/Purchase';
 import { verifyToken } from '@/lib/auth/jwt';
 import { connectDB } from '@/lib/db/mongodb';
@@ -31,7 +32,7 @@ export async function GET(request: NextRequest) {
     const purchases: any[] = await Purchase.find({
       outletId: user.outletId,
       purchaseDate: { $gte: fromDate, $lte: toDate },
-      status: { $in: ['COMPLETED', 'PAID'] },
+      status: { $in: purchaseRegisterStatuses },
     }).sort({ purchaseDate: -1 }).lean();
 
     const supplierPurchases: Record<string, { count: number; amount: number; payments: number }> = {};
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest) {
         categoryPurchases[category].amount = round(categoryPurchases[category].amount + Number(item.total || 0) + Number(item.taxAmount || 0));
       }
     }
-    const totalPurchaseAmount = round(purchases.reduce((sum, purchase) => sum + Number(purchase.grandTotal || 0), 0));
+    const totalPurchaseAmount = purchaseRegisterTotal(purchases);
     const totalPaymentAmount = round(purchases.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), 0));
     const paymentCount = purchases.reduce((sum, purchase) => {
       const laterPayments = Array.isArray(purchase.payments) ? purchase.payments.length : 0;

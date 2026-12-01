@@ -38,7 +38,7 @@ import toast from "react-hot-toast";
 interface ClosingData {
   _id: string; closingType: "day" | "month"; closingDate: string;
   periodStart: string; periodEnd: string; status: "closed" | "locked" | "pending";
-  totalRevenue: number; totalCOGS: number; totalPurchases: number; totalExpenses: number;
+  totalRevenue: number; totalCOGS: number; totalPurchases: number; purchaseInventoryMovement?: number; totalExpenses: number;
   grossProfit: number; netProfit: number; openingCash: number; cashSales: number;
   cashReceipts: number; cashPayments: number; closingCash: number; bankSales: number;
   bankPayments: number; openingBank: number; closingBank: number; bankReceipts: number;
@@ -540,12 +540,10 @@ export default function ClosingsPage() {
                                 <span className="text-sm font-semibold" style={{ color: th.innerValue }}>{closing.totalCOGS.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
                               </div>
                             )}
-                            {[{label:"Purchases",val:closing.totalPurchases},{label:"Expenses",val:closing.totalExpenses}].map(r => (
-                              <div key={r.label} className="flex justify-between items-center">
-                                <span className="text-xs" style={{ color: th.innerLabel }}>{r.label}</span>
-                                <span className="text-sm font-semibold" style={{ color: th.innerValue }}>{r.val.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
-                              </div>
-                            ))}
+                            <div className="flex justify-between items-center">
+                              <span className="text-xs" style={{ color: th.innerLabel }}>Expenses</span>
+                              <span className="text-sm font-semibold" style={{ color: th.innerValue }}>{closing.totalExpenses.toLocaleString("en-QA")}</span>
+                            </div>
                             <div className="pt-2" style={{ borderTop: `1px solid ${th.innerDivider}` }}>
                               <div className="flex justify-between items-center">
                                 <span className="text-xs font-bold text-red-400">Total Costs</span>
@@ -554,6 +552,16 @@ export default function ClosingsPage() {
                             </div>
                           </div>
 
+                          <div className="flex justify-between gap-3 text-sm" style={{ color: th.innerValue }}>
+                            <span>{closing.purchaseInventoryMovement === undefined ? "Purchases (as recorded)" : "Purchase register"}</span>
+                            <span>{closing.totalPurchases.toLocaleString("en-QA")}</span>
+                          </div>
+                          {closing.purchaseInventoryMovement !== undefined && (
+                            <div className="flex justify-between gap-3 text-sm" style={{ color: th.innerValue }}>
+                              <span>Net inventory postings for purchases</span>
+                              <span>{closing.purchaseInventoryMovement.toLocaleString("en-QA")}</span>
+                            </div>
+                          )}
                           {closing.grossProfit !== undefined && closing.totalCOGS > 0 && (
                             <div className="flex justify-between items-center p-3 bg-blue-500/5 border border-blue-500/20 rounded-xl">
                               <span className="text-xs font-medium uppercase tracking-wide" style={{ color: th.innerLabel }}>Gross Profit</span>

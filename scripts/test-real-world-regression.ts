@@ -10,6 +10,8 @@ import InventoryMovement from '@/lib/models/InventoryMovement';
 import LedgerEntry from '@/lib/models/LedgerEntry';
 import Outlet from '@/lib/models/Outlet';
 import Product from '@/lib/models/ProductEnhanced';
+import Purchase from '@/lib/models/Purchase';
+import Closing from '@/lib/models/Closing';
 import ProductLocationStock from '@/lib/models/ProductLocationStock';
 import Sale, { PaymentMethod } from '@/lib/models/Sale';
 import StockLocation from '@/lib/models/StockLocation';
@@ -1207,6 +1209,81 @@ async function main() {
     assert.equal((await ProductLocationStock.findOne({ productId: product._id }).lean())!.quantity, 12);
   });
   await runComplaintTests({ test, request, cookie, outlet, otherOutlet, user, makeProduct, postSale });
+  await test('legacy opening stock is never reversed again during successive edits or retries', async () => {
+    const product = await makeProduct({ currentStock: 1, costPrice: 1800 });
+    await ensureProductHasLocationStock(product, outlet._id, user._id);
+    const stock = await ProductLocationStock.findOne({ productId: product._id });
+    const inventory = await Account.findOne({ outletId: outlet._id, subType: AccountSubType.INVENTORY });
+    const opening = {
+      voucherType: VoucherType.JOURNAL, date: new Date(), referenceType: ReferenceType.ADJUSTMENT,
+      referenceId: product._id, outletId: outlet._id, createdBy: user._id,
+      entries: [{ accountId: inventory._id, debit: 3240000 }, { accountId: equity._id, credit: 3240000 }],
+      narration: 'Legacy opening stock', postingKey: id(),
+    };
+    const { voucher } = await createPostedVoucher(opening);
+    await createPostedVoucher({ ...opening, narration: 'Legacy reversal', postingKey: id(),
+      metadata: { originalVoucherId: String(voucher._id), isReversal: true },
+      entries: [{ accountId: inventory._id, credit: 3240000 }, { accountId: equity._id, debit: 3240000 }],
+    });
+    await expectReject(() => reversePostedVoucher(voucher._id, outlet._id, user._id, 'Repeated reversal'), /already has a recorded reversal/);
+    const edit = async (quantity: number, key: string) => {
+      const result = await request('/api/stock-locations/rebalance', {
+        method: 'POST', headers: { cookie, 'content-type': 'application/json', 'idempotency-key': key },
+        body: JSON.stringify({ productId: product._id, allocations: [{ locationId: stock.locationId, quantity }] }),
+      });
+      assert.equal(result.response.status, 200, result.body.error);
+      return result.body;
+    };
+    const first = id();
+    await edit(0, first);
+    assert.equal((await edit(0, first)).idempotent, true);
+    await edit(1, id());
+    const moves = await InventoryMovement.find({ productId: product._id, voucherId: { $ne: null } }).sort({ date: 1 });
+    assert.deepEqual(moves.map(m => m.quantity), [-1, 1]);
+    const entries = await LedgerEntry.find({ accountId: inventory._id, voucherId: { $in: moves.map(m => m.voucherId) } }).sort({ date: 1 });
+    assert.deepEqual(entries.map(e => e.debit - e.credit), [-1800, 1800]);
+    assert.equal(await Voucher.countDocuments({ 'metadata.originalVoucherId': String(voucher._id) }), 1);
+    assert.equal((await Voucher.findById(voucher._id)).status, 'posted');
+  });
+
+  await test('closing preview reconciles purchase bills and dated inventory postings independently', async () => {
+    const date = new Date('2015-05-15T12:00:00Z');
+    const inventory = await Account.findOne({ outletId: outlet._id, subType: AccountSubType.INVENTORY });
+    const bill = (grandTotal: number, status: string, purchaseDate = date, outletId = outlet._id) =>
+      Purchase.create({ outletId, purchaseDate, status, purchaseNumber: 'B-' + id(), supplierId: new mongoose.Types.ObjectId(),
+        supplierName: 'Fixture', items: [], subtotal: grandTotal, totalTax: 0, grandTotal,
+        paymentMethod: 'CREDIT', amountPaid: status === 'PAID' ? grandTotal : 0,
+        balanceDue: ['PAID', 'CANCELLED'].includes(status) ? 0 : grandTotal, createdBy: user._id });
+    const active = await bill(463413.65, 'COMPLETED');
+    const cancelled = await bill(2637, 'CANCELLED', new Date('2015-04-15T12:00:00Z'));
+    await bill(1000, 'DRAFT');
+    await bill(900, 'PAID', date, otherOutlet._id);
+    async function post(referenceType: ReferenceType, referenceId: mongoose.Types.ObjectId, amount: number) {
+      const debit = Math.max(0, amount), credit = Math.max(0, -amount);
+      await createPostedVoucher({ outletId: outlet._id, createdBy: user._id, date,
+        voucherType: VoucherType.JOURNAL, postingKey: id(), narration: 'Fixture posting',
+        referenceType, referenceId, entries: [{ accountId: inventory._id, debit, credit }, { accountId: equity._id, credit: debit, debit: credit }],
+      });
+    }
+    await post(ReferenceType.PURCHASE, active._id, 463811.65);
+    await post(ReferenceType.PURCHASE, cancelled._id, 2637);
+    await post(ReferenceType.PURCHASE, active._id, -163); // Price edits allocated to inventory
+    await post(ReferenceType.PURCHASE, active._id, -2271.46); // Inventory returned at carrying cost
+    await post(ReferenceType.PURCHASE, cancelled._id, -14.51); // Cancellation valuation difference
+    await post(ReferenceType.REVERSAL, cancelled._id, -2637);
+    await post(ReferenceType.REVERSAL, new mongoose.Types.ObjectId(), -3240000);
+    const before = await Closing.countDocuments();
+    const preview = await request('/api/closings/preview?type=month&date=2015-05-31', { headers: { cookie } });
+    assert.equal(preview.response.status, 200, preview.body.error);
+    const report = await request('/api/reports/purchases?fromDate=2015-05-01&toDate=2015-05-31', { headers: { cookie } });
+    assert.equal(report.response.status, 200, report.body.error);
+    assert.equal(preview.body.totalPurchases, 463413.65);
+    assert.equal(preview.body.totalPurchases, report.body.summary.totalPurchaseAmount);
+    assert.equal(preview.body.purchasesCount, 1);
+    assert.equal(preview.body.purchaseInventoryMovement, 461362.68);
+    assert.equal(preview.body.netProfit, 0);
+    assert.equal(await Closing.countDocuments(), before);
+  });
   await test('every posted voucher remains balanced', async () => {
     const unbalanced = await Voucher.countDocuments({ status: 'posted', $expr: { $gt: [{ $abs: { $subtract: ['$totalDebit', '$totalCredit'] } }, 0.01] } });
     assert.equal(unbalanced, 0);

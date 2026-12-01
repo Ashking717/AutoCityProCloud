@@ -232,7 +232,7 @@ export default function SupplierLedgerPage() {
                           <p className="text-sm font-medium text-white">{supplier.name}</p>
                           <p className="text-xs text-white/60">{supplier.phone}</p>
                         </td>
-                        <td className="px-6 py-4 text-sm text-right text-white">QAR {supplier.openingBalance.toFixed(2)}</td>
+                        <td className="px-6 py-4 text-sm text-right text-white">QAR {Number(supplier.openingBalance ?? 0).toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right text-white">QAR {supplier.totalPurchases.toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right text-green-400">QAR {supplier.totalPaid.toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right">

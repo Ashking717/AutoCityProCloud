@@ -6,7 +6,7 @@ import Account, { AccountSubType, AccountType } from '@/lib/models/Account';
 import Closing from '@/lib/models/Closing';
 import Expense from '@/lib/models/Expense';
 import LedgerEntry from '@/lib/models/LedgerEntry';
-import Purchase from '@/lib/models/Purchase';
+import { getClosingPurchases } from '@/lib/services/closingPurchases';
 import Sale from '@/lib/models/Sale';
 import { verifyToken } from '@/lib/auth/jwt';
 import { getClosingConfig } from '@/lib/config/closingConfig';
@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid or overlapping closing period' }, { status: 400 });
     }
 
-    const [accounts, ledgerEntries, sales, purchases, expenses] = await Promise.all([
+    const [accounts, ledgerEntries, sales, purchaseSummary, expenses] = await Promise.all([
       Account.find({ outletId }).lean(),
       LedgerEntry.find({ outletId, date: { $lt: periodEnd } }).lean(),
       Sale.find({
@@ -78,11 +78,7 @@ export async function GET(request: NextRequest) {
         status: { $in: ['COMPLETED', 'REFUNDED'] },
         saleDate: { $gte: periodStart, $lt: periodEnd },
       }).lean(),
-      Purchase.find({
-        outletId,
-        status: { $ne: 'CANCELLED' },
-        purchaseDate: { $gte: periodStart, $lt: periodEnd },
-      }).lean(),
+      getClosingPurchases(outletId, periodStart, periodEnd),
       Expense.find({
         outletId,
         status: { $ne: 'CANCELLED' },
@@ -102,7 +98,7 @@ export async function GET(request: NextRequest) {
     let totalRevenue = 0;
     let totalCOGS = 0;
     let totalExpenses = 0;
-    let totalPurchases = 0;
+    const { bills: purchases, totalPurchases, purchaseInventoryMovement } = purchaseSummary;
     let totalTax = 0;
     for (const entry of inPeriod) {
       const account: any = accountById.get(String(entry.accountId));
@@ -117,14 +113,10 @@ export async function GET(request: NextRequest) {
       } else if (account.type === AccountType.EXPENSE) {
         totalExpenses += Number(entry.debit || 0) - Number(entry.credit || 0);
       }
-      if (account.subType === AccountSubType.INVENTORY && entry.referenceType === 'PURCHASE') {
-        totalPurchases += Number(entry.debit || 0) - Number(entry.credit || 0);
-      }
     }
     totalRevenue = round(totalRevenue);
     totalCOGS = round(totalCOGS);
     totalExpenses = round(totalExpenses);
-    totalPurchases = round(totalPurchases);
     totalTax = round(totalTax);
     const openingCash = round(
       cashBalance(beforeStart, AccountSubType.CASH)
@@ -157,6 +149,8 @@ export async function GET(request: NextRequest) {
       totalTax,
       totalCOGS,
       totalPurchases,
+      purchaseInventoryMovement,
+      purchasesCount: purchases.length,
       totalExpenses,
       grossProfit,
       netProfit,

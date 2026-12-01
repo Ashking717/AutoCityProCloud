@@ -20,6 +20,7 @@ interface ClosingData {
   // Costs
   totalCOGS: number;
   totalPurchases: number;
+  purchaseInventoryMovement?: number;
   totalExpenses: number;
   totalCosts: number;
   
@@ -356,7 +357,7 @@ export async function generateClosingPDF(data: PDFData): Promise<Blob> {
     [
       'Total Costs',
       formatCurrency(closing.totalCosts),
-      `COGS + Purchases + Expenses`,
+      `COGS + Expenses`,
     ],
     [
       'Net Profit / Loss',
@@ -454,14 +455,6 @@ export async function generateClosingPDF(data: PDFData): Promise<Blob> {
 
   plRows.push(
     [
-      'Less: Purchases',
-      `(${formatCurrency(closing.totalPurchases)})`,
-      String(closing.purchasesCount ?? 0),
-      closing.totalRevenue > 0
-        ? `${((closing.totalPurchases / closing.totalRevenue) * 100).toFixed(1)}%`
-        : '0.0%',
-    ],
-    [
       'Less: Operating Expenses',
       `(${formatCurrency(closing.totalExpenses)})`,
       String(closing.expensesCount ?? 0),
@@ -529,8 +522,13 @@ export async function generateClosingPDF(data: PDFData): Promise<Blob> {
   if (closing.totalCOGS > 0) {
     costRows.push(['Cost of Goods Sold (COGS)', formatCurrency(closing.totalCOGS)]);
   }
+  if (closing.purchaseInventoryMovement !== undefined) {
+    costRows.push(['Purchase register', formatCurrency(closing.totalPurchases)],
+      ['Net inventory postings for purchases', formatCurrency(closing.purchaseInventoryMovement)]);
+  } else {
+    costRows.push(['Purchases (as recorded)', formatCurrency(closing.totalPurchases)]);
+  }
   costRows.push(
-    ['Purchases (Inventory)', formatCurrency(closing.totalPurchases)],
     ['Operating Expenses', formatCurrency(closing.totalExpenses)],
     ['Discounts Given', formatCurrency(closing.totalDiscount)],
     ['Tax Collected (VAT)', formatCurrency(closing.totalTax)]

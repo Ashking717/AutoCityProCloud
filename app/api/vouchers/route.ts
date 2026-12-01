@@ -210,7 +210,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ success: true, message, voucher });
   } catch (error: any) {
     console.error('Error updating voucher:', error);
-    const status = /not found|only draft|incomplete|invalid|requires reconciliation/i.test(error.message) ? 400 : 500;
+    const status = /not found|only draft|incomplete|invalid|requires reconciliation|already has a recorded reversal/i.test(error.message) ? 400 : 500;
     return NextResponse.json({ error: error.message }, { status });
   }
 }

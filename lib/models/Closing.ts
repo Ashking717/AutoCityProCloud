@@ -13,7 +13,8 @@ export interface IClosing extends Document {
   // Financial Metrics (LEDGER-DRIVEN)
   totalRevenue: number;         // From ledger: Credits to SALES_REVENUE
   totalCOGS: number;            // From ledger: Debits to COST_OF_GOODS_SOLD
-  totalPurchases: number;       // From ledger: Debits to INVENTORY
+  totalPurchases: number;       // Bill total for new closings; legacy records stored inventory postings
+  purchaseInventoryMovement?: number;
   totalExpenses: number;        // From ledger: Debits to EXPENSE accounts (excluding COGS)
   
   // Profit Metrics
@@ -197,6 +198,7 @@ const ClosingSchema = new Schema<IClosing, IClosingModel>(
     totalRevenue: { type: Number, default: 0 },
     totalCOGS: { type: Number, default: 0 },
     totalPurchases: { type: Number, default: 0 },
+    purchaseInventoryMovement: Number,
     totalExpenses: { type: Number, default: 0 },
     
     // Profit Metrics

@@ -292,6 +292,18 @@ async function reverseVoucherInSession(
     throw new Error('Only posted vouchers can be cancelled');
   }
 
+  if (voucher.referenceType === ReferenceType.ADJUSTMENT) {
+    // Legacy stock edits recorded a separate reversal but left the original posted.
+    const previouslyReversed = await Voucher.exists({
+      outletId,
+      'metadata.originalVoucherId': { $in: [voucher._id, String(voucher._id)] },
+      'metadata.isReversal': true,
+    }).session(session);
+    if (previouslyReversed || voucher.metadata?.isReversal) {
+      throw new Error('This stock adjustment already has a recorded reversal');
+    }
+  }
+
   const result = await createPostedVoucherInSession({
     voucherType: voucher.voucherType,
     date: new Date(),

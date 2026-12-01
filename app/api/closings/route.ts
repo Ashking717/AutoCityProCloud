@@ -5,7 +5,7 @@ import { verifyToken } from '@/lib/auth/jwt';
 
 import Closing from '@/lib/models/Closing';
 import Sale from '@/lib/models/Sale';
-import Purchase from '@/lib/models/Purchase';
+import { getClosingPurchases } from '@/lib/services/closingPurchases';
 import Expense from '@/lib/models/Expense';
 import LedgerEntry from '@/lib/models/LedgerEntry';
 import Product from '@/lib/models/ProductEnhanced';
@@ -294,56 +294,6 @@ export async function POST(req: NextRequest) {
     }
 
     /* ========================================
-       NEW: Calculate Purchases from Ledger Entries
-       
-       Logic:
-       - Find all ledger entries with referenceType="PURCHASE"
-       - These represent purchase transactions
-       - Sum the CREDIT amounts from Cash/Bank accounts (money paid out)
-       - This gives us the total cash basis purchases for the period
-       ======================================== */
-    async function calculatePurchasesFromLedger(
-      start: Date,
-      end: Date
-    ): Promise<{
-      totalPurchases: number;
-      purchasesCount: number;
-      purchaseEntries: any[];
-    }> {
-      const inventoryAccounts = await Account.find({
-        outletId: user.outletId,
-        subType: AccountSubType.INVENTORY,
-      }).select('_id').lean();
-
-      if (inventoryAccounts.length === 0) {
-        return { totalPurchases: 0, purchasesCount: 0, purchaseEntries: [] };
-      }
-
-      // Inventory purchases are capitalized; this total is informational only.
-      const purchaseEntries = await LedgerEntry.find({
-        outletId: user.outletId,
-        accountId: { $in: inventoryAccounts.map(a => a._id) },
-        referenceType: 'PURCHASE',
-        date: { $gte: start, $lt: end },
-      }).lean();
-
-      const totalPurchases = purchaseEntries.reduce(
-        (sum, entry) => sum + (entry.debit || 0) - (entry.credit || 0),
-        0
-      );
-
-      // Count unique purchase transactions (by referenceId)
-      const uniquePurchaseIds = new Set(
-        purchaseEntries
-          .map(e => e.referenceId?.toString())
-          .filter(Boolean)
-      );
-      const purchasesCount = uniquePurchaseIds.size;
-
-      return { totalPurchases, purchasesCount, purchaseEntries };
-    }
-
-    /* ========================================
        NEW: Calculate Expenses from Ledger Entries
        
        Logic:
@@ -499,17 +449,9 @@ export async function POST(req: NextRequest) {
       periodEnd
     );
 
-    /* ========================================
-       PURCHASES (from Ledger Entries)
-       
-       NEW APPROACH: Calculate from ledger entries with referenceType="PURCHASE"
-       This represents actual cash payments made for purchases during the period
-       ======================================== */
-    const {
-      totalPurchases,
-      purchasesCount,
-      purchaseEntries
-    } = await calculatePurchasesFromLedger(periodStart, periodEnd);
+    const { bills: allPurchases, totalPurchases, purchaseInventoryMovement, purchasesFromLedger, purchaseLedgerEntries } =
+      await getClosingPurchases(user.outletId, periodStart, periodEnd);
+    const purchasesCount = allPurchases.length;
 
     /* ========================================
        EXPENSES (from Ledger Entries)
@@ -528,12 +470,6 @@ export async function POST(req: NextRequest) {
        
        Get counts from source documents for reference/verification
        ======================================== */
-    const allPurchases = await Purchase.find({
-      outletId: user.outletId,
-      purchaseDate: { $gte: periodStart, $lt: periodEnd },
-      status: { $ne: 'CANCELLED' },
-    }).lean();
-
     const allExpenses = await Expense.find({
       outletId: user.outletId,
       expenseDate: { $gte: periodStart, $lt: periodEnd },
@@ -647,7 +583,8 @@ export async function POST(req: NextRequest) {
 
       // Costs (from Ledger Entries)
       totalCOGS,        // From ledger COGS entries
-      totalPurchases,   // From ledger entries with referenceType="PURCHASE"
+      totalPurchases,   // Gross bill total on the purchase register
+      purchaseInventoryMovement,
       totalExpenses,    // From ledger entries with "Expense payment" narration
 
       // Profit (calculated from net revenue and ledger-based costs)
@@ -693,7 +630,7 @@ export async function POST(req: NextRequest) {
         discounts: totalDiscount,
         cogs: totalCOGS,
         purchases: totalPurchases,
-        purchasesNote: 'Capitalized inventory purchases; shown for information and not deducted from profit',
+        purchasesNote: 'Gross purchase register amount by bill date',
         expenses: totalExpenses,
         expensesNote: 'Net operating expense postings from the ledger',
         grossProfit,
@@ -708,9 +645,9 @@ export async function POST(req: NextRequest) {
       },
       transactionCounts: {
         sales: salesCount,
-        purchasesFromLedger: purchasesCount,
+        purchasesFromLedger,
         expensesFromLedger: expensesCount,
-        purchaseLedgerEntries: purchaseEntries.length,
+        purchaseLedgerEntries,
         expenseLedgerEntries: expenseEntries.length,
       },
       documentCounts: {
@@ -723,12 +660,12 @@ export async function POST(req: NextRequest) {
         unpaidPurchasesCount: unpaidPurchases.length,
         unpaidPurchasesTotal,
         accountsPayable,
-        note: 'Unpaid purchases are tracked in Accounts Payable but not deducted from profit until paid (reflected in ledger)',
+        note: 'Outstanding purchase balances are tracked in Accounts Payable.',
       },
       ledgerCalculationDetails: {
-        purchaseCalculation: `Found ${purchaseEntries.length} ledger entries with referenceType="PURCHASE" totaling ${totalPurchases}`,
+        purchaseCalculation: `${purchasesCount} purchase bills totaling ${totalPurchases}; net purchase inventory postings ${purchaseInventoryMovement}`,
         expenseCalculation: `Found ${expenseEntries.length} ledger entries with "Expense payment" narration totaling ${totalExpenses}`,
-        verificationNote: 'Purchases and expenses are calculated from actual ledger entries representing cash flows',
+        verificationNote: 'Purchase bills are grouped by bill date and inventory postings by ledger date.',
       },
     });
 

@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { connectDB } from '@/lib/db/mongodb';
 import Closing from '@/lib/models/Closing';
 import Sale from '@/lib/models/Sale';
+import { purchaseRegisterStatuses } from '@/lib/services/purchaseRegister';
 import Purchase from '@/lib/models/Purchase';
 import Expense from '@/lib/models/Expense';
 import Product from '@/lib/models/ProductEnhanced';
@@ -76,7 +77,7 @@ export async function GET(
         $gte: new Date(closing.periodStart),
         $lt: new Date(closing.periodEnd),
       },
-      status: { $ne: 'CANCELLED' },
+      status: closing.purchaseInventoryMovement === undefined ? { $ne: 'CANCELLED' } : { $in: purchaseRegisterStatuses },
     })
       .select('purchaseNumber purchaseDate supplierName amountPaid grandTotal')
       .lean();
@@ -139,6 +140,7 @@ export async function GET(
       // Costs
       totalCOGS: closing.totalCOGS ?? 0,
       totalPurchases: closing.totalPurchases || 0,
+      purchaseInventoryMovement: closing.purchaseInventoryMovement,
       totalExpenses: closing.totalExpenses || 0,
       totalCosts: (closing.totalCOGS ?? 0) + (closing.totalExpenses || 0),
       

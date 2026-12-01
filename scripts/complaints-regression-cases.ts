@@ -218,6 +218,19 @@ export async function runComplaintTests({ test, request, cookie, outlet, otherOu
     assert.equal(r.body.supplier.name, 'Opening test'); assert.equal(r.body.supplier.currentBalance, 0);
     assert.equal(await supplierLedgerBalance(outlet._id, new mongoose.Types.ObjectId(s._id)), 0);
   });
+  await test('supplier ledger list renders numeric openings for legacy suppliers', async () => {
+    const legacy = await Supplier.create({ outletId: outlet._id, code: 'NO-OPEN', name: 'Legacy without opening' });
+    const posted = await call('/api/suppliers', { code: 'POSTED-DR', name: 'Posted debit opening', openingBalance: 12.34, openingBalanceType: 'DR' });
+    assert.equal(posted.response.status, 201, JSON.stringify(posted.body));
+    const ids = [legacy._id, posted.body.supplier._id];
+    await Supplier.updateMany({ _id: { $in: ids } }, { $unset: { openingBalance: 1 } });
+    const result = await get('/api/reports/supplier-ledger');
+    assertOk(result);
+    const rows = result.body.suppliers;
+    assert.equal(rows.find(row => row._id === String(legacy._id)).openingBalance, 0);
+    assert.equal(rows.find(row => row._id === String(ids[1])).openingBalance, -12.34);
+    assert.equal(await Supplier.countDocuments({ _id: { $in: ids }, openingBalance: { $exists: false } }), 2);
+  });
   await test('reversed legacy supplier opening is shown as zero and not reversed twice', async () => {
     const created = await call('/api/suppliers', { code: 'LEGACY-OPENING', name: 'Legacy opening', openingBalance: 80 });
     assert.equal(created.response.status, 201, JSON.stringify(created.body));

@@ -7,7 +7,6 @@ import {
   DollarSign,
   TrendingUp,
   Clock,
-  CheckCircle,
   Info,
   Wallet,
   ShoppingCart,
@@ -41,6 +40,8 @@ interface PreviewData {
   totalRevenue: number;
   totalCOGS: number;
   totalPurchases: number;
+  purchaseInventoryMovement: number;
+  purchasesCount: number;
   totalExpenses: number;
   
   grossProfit: number;
@@ -104,7 +105,7 @@ export default function ClosingPreview({
   const cashMovement = preview.projectedClosingCash - preview.openingCash;
   const bankMovement = preview.projectedClosingBank - preview.openingBank;
   const netMovement = preview.totalClosingBalance - preview.totalOpeningBalance;
-  const totalCosts = preview.totalCOGS + preview.totalPurchases + preview.totalExpenses;
+  const totalCosts = preview.totalCOGS + preview.totalExpenses;
 
   return (
     <div className="space-y-4">
@@ -139,7 +140,7 @@ export default function ClosingPreview({
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4 text-purple-400" />
           <span className="text-xs font-bold text-purple-400 uppercase tracking-wide">
-            All data calculated from ledger entries
+            Ledger balances and purchase register
           </span>
         </div>
       </div>
@@ -233,13 +234,6 @@ export default function ClosingPreview({
             )}
             
             <div className="flex justify-between items-center">
-              <span className="text-xs text-gray-600">Purchases</span>
-              <span className="text-sm font-semibold text-gray-400">
-                {preview.totalPurchases.toLocaleString("en-QA", { minimumFractionDigits: 0 })}
-              </span>
-            </div>
-            
-            <div className="flex justify-between items-center">
               <span className="text-xs text-gray-600">Expenses</span>
               <span className="text-sm font-semibold text-gray-400">
                 {preview.totalExpenses.toLocaleString("en-QA", { minimumFractionDigits: 0 })}
@@ -302,7 +296,7 @@ export default function ClosingPreview({
                   </div>
                 </div>
                 <p className="text-[9px] text-gray-600 ml-6">
-                  Revenue - (COGS + Purchases + Expenses)
+                  Revenue − COGS − Expenses
                 </p>
               </div>
               <span className={`text-2xl font-black ${preview.netProfit >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -407,18 +401,17 @@ export default function ClosingPreview({
         </div>
       </div>
 
-      {/* Success Indicator */}
-      <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl">
-        <div className="flex items-center gap-3">
-          <CheckCircle className="h-5 w-5 text-emerald-400" />
-          <div>
-            <h5 className="text-sm font-bold text-emerald-400">Ready to Close</h5>
-            <p className="text-xs text-emerald-300/70 mt-1">
-              All validations passed. Profit calculation: Revenue - (COGS + Purchases + Expenses)
-            </p>
-          </div>
+      <section className="p-4 bg-[#0f0f0f] rounded-xl space-y-2">
+        <h5 className="text-sm font-bold text-gray-300">Purchases</h5>
+        <div className="flex justify-between gap-4 text-sm">
+          <span>Purchase register ({preview.purchasesCount} bills, by bill date)</span>
+          <span>{preview.totalPurchases.toLocaleString("en-QA", { minimumFractionDigits: 2 })}</span>
         </div>
-      </div>
+        <div className="flex justify-between gap-4 text-sm">
+          <span>Net inventory postings for purchases (by posting date)</span>
+          <span>{preview.purchaseInventoryMovement.toLocaleString("en-QA", { minimumFractionDigits: 2 })}</span>
+        </div>
+      </section>
     </div>
   );
 }

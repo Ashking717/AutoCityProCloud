@@ -10,6 +10,7 @@ import Voucher from '@/lib/models/Voucher';
 import { verifyToken } from '@/lib/auth/jwt';
 import { connectDB } from '@/lib/db/mongodb';
 import { hasPermission } from '@/lib/types/roles';
+import { supplierOpeningLedgerStates } from '@/lib/services/supplierLedgerBalance';
 
 function round(value: number) {
   return Number(value.toFixed(2));
@@ -52,6 +53,7 @@ export async function GET(request: NextRequest) {
     };
 
     if (!supplierId) {
+      const openings = await supplierOpeningLedgerStates(outletId);
       const balanceMap = new Map<string, number>();
       for (const entry of entries) {
         const id = supplierForEntry(entry);
@@ -63,6 +65,7 @@ export async function GET(request: NextRequest) {
           const docs = (purchases as any[]).filter((purchase) => String(purchase.supplierId) === String(supplier._id) && purchase.status !== 'CANCELLED');
           return {
             ...supplier,
+            openingBalance: openings.get(String(supplier._id))?.amount ?? Number(supplier.openingBalance ?? 0),
             totalPurchases: round(docs.reduce((sum, purchase) => sum + Number(purchase.grandTotal || 0) - Number(purchase.returnedTotal || 0) - Number(purchase.settlementDiscountTotal || 0), 0)),
             totalPaid: round(docs.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), 0)),
             balance: round(balanceMap.get(String(supplier._id)) || 0),

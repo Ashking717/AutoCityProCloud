@@ -38,12 +38,13 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
   const isDark = useTimeBasedTheme();
   const [loading, setLoading] = useState(false);
   const [pendingExpenseKey] = useState(() => crypto.randomUUID());
+  const [suppliers, setSuppliers] = useState<Array<{ _id: string; name: string; code: string }>>([]);
   const [expenseAccounts, setExpenseAccounts] = useState<any[]>([]);
   const [paymentAccounts, setPaymentAccounts] = useState<any[]>([]);
 
   const [formData, setFormData] = useState({
     category: 'UTILITY', paymentMethod: 'CASH', paymentAccountId: '',
-    vendorName: '', vendorPhone: '', vendorEmail: '', referenceNumber: '',
+    supplierId: '', vendorName: '', vendorPhone: '', vendorEmail: '', referenceNumber: '',
     taxAmount: 0, notes: '', isRecurring: false, recurringFrequency: 'MONTHLY',
   });
   const [items, setItems] = useState([{ id: 'init-0', description: '', accountId: '', amount: 0, notes: '' }]);
@@ -91,7 +92,13 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
   };
   const inputClass = "w-full px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-ac-link outline-none";
 
-  useEffect(() => { fetchAccounts(); }, []);
+  useEffect(() => {
+    fetchAccounts();
+    fetch('/api/suppliers?forExpenses=true').then(async response => {
+      if (!response.ok) throw new Error();
+      setSuppliers((await response.json()).suppliers);
+    }).catch(() => toast.error('Could not load saved suppliers'));
+  }, []);
 
   const fetchAccounts = async () => {
     try {
@@ -210,9 +217,17 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
                 Payment Method <span className="text-ac-negative">*</span>
               </label>
               <select id="expense-payment-method" value={formData.paymentMethod} onChange={e => handlePaymentMethodChange(e.target.value)}
+                aria-describedby="expense-voucher-description"
                 className={inputClass} style={inputStyle} required>
                 {PAYMENT_METHODS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
               </select>
+              <p id="expense-voucher-description" className="mt-1 text-xs text-ac-muted">
+                {formData.paymentMethod === 'CREDIT'
+                  ? 'Saving posts a journal voucher and records the amount owed in Accounts Payable.'
+                  : formData.supplierId
+                    ? 'Saving posts the supplier bill and a payment voucher for the amount paid.'
+                    : 'Saving posts a payment voucher using the selected payment account.'}
+              </p>
             </div>
           </div>
 
@@ -232,13 +247,20 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
             </div>
           )}
 
-          {/* Vendor Info */}
+          <div>
+            <label htmlFor="expense-supplier" className="block text-sm font-medium mb-2" style={{ color: th.label }}>Vendor</label>
+            <select id="expense-supplier" value={formData.supplierId} className={inputClass} style={inputStyle}
+              onChange={e => setFormData({ ...formData, supplierId: e.target.value })}>
+              <option value="">Enter a vendor manually</option>
+              {suppliers.map(supplier => <option key={supplier._id} value={supplier._id}>{supplier.name} ({supplier.code})</option>)}
+            </select>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { label: 'Vendor Name', key: 'vendorName', type: 'text', placeholder: 'e.g., Kahramaa' },
               { label: 'Reference #', key: 'referenceNumber', type: 'text', placeholder: 'Bill/Invoice number' },
               { label: 'Tax Amount', key: 'taxAmount', type: 'number', placeholder: '0.00' },
-            ].map(f => (
+            ].filter(f => f.key !== 'vendorName' || !formData.supplierId).map(f => (
               <div key={f.key}>
                 <label className="block text-sm font-medium mb-2" style={{ color: th.label }}>{f.label}</label>
                 <input type={f.type} value={(formData as any)[f.key]}

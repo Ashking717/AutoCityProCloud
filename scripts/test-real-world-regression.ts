@@ -15,6 +15,7 @@ import Closing from '@/lib/models/Closing';
 import ProductLocationStock from '@/lib/models/ProductLocationStock';
 import Sale, { PaymentMethod } from '@/lib/models/Sale';
 import StockLocation from '@/lib/models/StockLocation';
+import Supplier from '@/lib/models/Supplier';
 import User from '@/lib/models/User';
 import Voucher, { ReferenceType, VoucherType } from '@/lib/models/Voucher';
 import { seedSystemAccounts } from '@/lib/accounting/seedSystemAccounts';
@@ -1244,6 +1245,136 @@ async function main() {
     assert.deepEqual(entries.map(e => e.debit - e.credit), [-1800, 1800]);
     assert.equal(await Voucher.countDocuments({ 'metadata.originalVoucherId': String(voucher._id) }), 1);
     assert.equal((await Voucher.findById(voucher._id)).status, 'posted');
+  });
+
+  for (const booking of [
+    { method: 'CREDIT', paid: 0, type: VoucherType.JOURNAL },
+    { method: 'CASH', paid: 125, type: VoucherType.PAYMENT },
+    { method: 'CASH', paid: 500, type: VoucherType.PAYMENT },
+  ]) {
+    await test(`expense booking with ${booking.paid} of 500 paid posts a ${booking.type} voucher`, async () => {
+      const rent = await Account.findOne({ outletId: outlet._id, code: 'EXP-002' });
+      const cash = await Account.findOne({ outletId: outlet._id, subType: AccountSubType.CASH });
+      const payable = await Account.findOne({ outletId: outlet._id, subType: AccountSubType.ACCOUNTS_PAYABLE });
+      const create = {
+        method: 'POST',
+        headers: { cookie, 'content-type': 'application/json', 'idempotency-key': id() },
+        body: JSON.stringify({ category: 'RENT', paymentMethod: booking.method, amountPaid: booking.paid,
+          items: [{ accountId: rent._id, description: 'Rent', amount: 500 }] }),
+      };
+      const created = await request('/api/expenses', create);
+      assert.equal(created.response.status, 201, created.body.error);
+      const { expense, voucherId } = created.body;
+      assert.equal((await request('/api/expenses', create)).body.voucherId, voucherId);
+      const voucher = await Voucher.findById(voucherId);
+      assert.equal(voucher.voucherType, booking.type);
+      assert.equal(voucher.status, 'posted');
+      assert.equal(String(voucher.referenceId), expense._id);
+      const entries = await LedgerEntry.find({ voucherId });
+      const net = (account, lines) => lines.filter(e => String(e.accountId) === String(account._id))
+        .reduce((sum, e) => sum + e.debit - e.credit, 0);
+      const due = 500 - booking.paid;
+      assert.equal(net(rent, entries), 500);
+      assert.equal(net(cash, entries), 0 - booking.paid);
+      assert.equal(net(payable, entries), 0 - due);
+      if (due > 0) {
+        const pay = {
+          method: 'POST',
+          headers: { cookie, 'content-type': 'application/json', 'idempotency-key': id() },
+          body: JSON.stringify({ action: 'pay', paymentMethod: 'CASH', amount: due }),
+        };
+        const path = `/api/expenses/${expense._id}`;
+        const settled = await request(path, pay);
+        assert.equal(settled.response.status, 200, settled.body.error);
+        assert.equal(settled.body.expense.balanceDue, 0);
+        assert.equal(settled.body.expense.status, 'PAID');
+        assert.equal((await request(path, pay)).body.voucherId, settled.body.voucherId);
+        assert.equal((await Voucher.findById(settled.body.voucherId)).voucherType, VoucherType.PAYMENT);
+        const paymentLines = await LedgerEntry.find({ voucherId: settled.body.voucherId });
+        assert.equal(net(payable, paymentLines), due);
+        assert.equal(net(cash, paymentLines), -due);
+        assert.equal(net(rent, paymentLines), 0);
+      }
+    });
+  }
+
+  await test('supplier expense bills and immediate, later and allocated payments reconcile to the supplier statement', async () => {
+    const supplier = await Supplier.create({ outletId: outlet._id, name: 'Rent vendor', code: 'RENT-VENDOR', email: 'rent@example.test' });
+    const rent = await Account.findOne({ outletId: outlet._id, code: 'EXP-002' });
+    const get = async (path: string) => {
+      const res = await request(path, { headers: { cookie } });
+      assert.equal(res.response.status, 200, res.body.error);
+      return res.body;
+    };
+    const post = (path: string, body: any, key = id()) => request(path, {
+      method: 'POST', headers: { cookie, 'content-type': 'application/json', 'idempotency-key': key },
+      body: JSON.stringify(body),
+    });
+    const statement = () => get(`/api/reports/supplier-ledger?supplierId=${supplier._id}&fromDate=2010-01-01&toDate=2099-12-31`);
+    const bill = { supplierId: supplier._id, vendorName: 'Ignored client name', category: 'RENT',
+      paymentMethod: 'CASH', amountPaid: 100, items: [{ accountId: rent._id, description: 'Office rent', amount: 500 }] };
+    const key = id();
+    const { response, body } = await post('/api/expenses', bill, key);
+    assert.equal(response.status, 201, body.error);
+    assert.equal(body.expense.vendorName, supplier.name);
+    assert.equal(body.expense.vendorEmail, supplier.email);
+    const path = `/api/expenses/${body.expense._id}`;
+    assert.equal((await post('/api/expenses', bill, key)).body.expense._id, body.expense._id);
+    assert.equal((await Voucher.findById(body.expense.voucherId)).totalCredit, 500);
+    assert.equal((await Voucher.findById(body.expense.payments[0].voucherId)).totalCredit, 100);
+    const report = await statement();
+    assert.deepEqual(report.ledgerEntries.map(e => [e.type, e.debit, e.credit]), [['EXPENSE', 0, 500], ['EXPENSE_PAYMENT', 100, 0]]);
+    assert.equal(report.summary.closingBalance, 400);
+    assert.equal(report.expenseBills[0].balance, 400);
+    assert.equal(report.unallocatedBalance, 0);
+    const row = (await get('/api/reports/supplier-ledger')).suppliers.find(s => s._id === String(supplier._id));
+    assert.deepEqual([row.totalPurchases, row.totalExpenses, row.totalPaid, row.balance], [0, 500, 100, 400]);
+    assert.equal((await get('/api/suppliers')).suppliers.find(s => s._id === String(supplier._id)).currentBalance, 400);
+
+    const payment = await post(path, { action: 'pay', amount: 150, paymentMethod: 'CASH' });
+    assert.equal(payment.response.status, 200, payment.body.error);
+    assert.equal((await statement()).summary.closingBalance, 250);
+    const supplierPay = `/api/suppliers/${supplier._id}/payments`;
+    const paymentKey = id();
+    const cleared = await post(supplierPay, { amount: 250, paymentMethod: 'CASH' }, paymentKey);
+    assert.equal(cleared.response.status, 201, cleared.body.error);
+    assert.equal(cleared.body.payment.expenseAllocations[0].balanceDue, 0);
+    assert.equal((await post(supplierPay, { amount: 250, paymentMethod: 'CASH' }, paymentKey)).body.payment.idempotent, true);
+    assert.equal((await get(path)).expense.status, 'PAID');
+    for (const voucherId of [body.expense.voucherId, payment.body.voucherId, cleared.body.payment.voucherId]) {
+      const reversal = await request('/api/vouchers', { method: 'PATCH',
+        headers: { cookie, 'content-type': 'application/json' }, body: JSON.stringify({ voucherId, action: 'cancel' }) });
+      assert.equal(reversal.response.status, 400, reversal.body?.error);
+    }
+    const settled = await statement();
+    assert.deepEqual([settled.summary.closingBalance, settled.expenseBills[0].balance, settled.unallocatedBalance], [0, 0, 0]);
+    assert.equal((await Supplier.findById(supplier._id)).currentBalance, 0);
+    const cancelled = await post(path, { action: 'cancel' });
+    assert.equal(cancelled.response.status, 200, cancelled.body.error);
+    const afterCancel = await statement();
+    assert.deepEqual([afterCancel.summary.closingBalance, afterCancel.expenseBills[0].balance, afterCancel.unallocatedBalance], [-250, 0, -250]);
+    assert.equal((await Voucher.findById(cleared.body.payment.voucherId)).status, 'posted');
+  });
+
+  await test('expense vendor picker and booking isolate outlets and preserve free-text vendors', async () => {
+    const supplier = await Supplier.create({ outletId: otherOutlet._id, code: 'FOREIGN-RENT', name: 'Outside vendor' });
+    const inactive = await Supplier.create({ outletId: outlet._id, code: 'INACTIVE-RENT', name: 'Inactive vendor', isActive: false });
+    const choices = await request('/api/suppliers?forExpenses=true', { headers: { cookie } });
+    assert.equal(choices.response.status, 200);
+    assert.ok(choices.body.suppliers.some(s => s.code === 'RENT-VENDOR'));
+    assert.ok(!choices.body.suppliers.some(s => ['INACTIVE-RENT', 'FOREIGN-RENT'].includes(s.code)));
+    const rent = await Account.findOne({ outletId: outlet._id, code: 'EXP-002' });
+    const bill = { vendorName: 'Rent vendor', category: 'RENT', paymentMethod: 'CREDIT', amountPaid: 0,
+      items: [{ accountId: rent._id, description: 'Manual vendor', amount: 15 }] };
+    for (const supplierId of [supplier._id, inactive._id, 'bad-id', '']) {
+      const result = await request('/api/expenses', { method: 'POST',
+        headers: { cookie, 'content-type': 'application/json', 'idempotency-key': id() },
+        body: JSON.stringify({ ...bill, supplierId }) });
+      assert.equal(result.response.status, supplierId ? 400 : 201, result.body.error);
+      if (!supplierId) assert.ok(!result.body.expense.supplierId);
+    }
+    const summary = await request('/api/reports/supplier-ledger', { headers: { cookie } });
+    assert.equal(summary.body.suppliers.find(s => s.code === 'RENT-VENDOR').totalExpenses, 0);
   });
 
   await test('closing preview reconciles purchase bills and dated inventory postings independently', async () => {

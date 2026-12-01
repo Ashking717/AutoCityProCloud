@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
 
 import Account, { AccountSubType } from '@/lib/models/Account';
+import Expense from '@/lib/models/Expense';
 import Supplier from '@/lib/models/Supplier';
 import '@/lib/models/User';
 import ActivityLog from '@/lib/models/ActivityLog';
@@ -178,6 +179,15 @@ export async function PATCH(request: NextRequest) {
     } else if (body.action === 'cancel') {
       const existing = await Voucher.findOne({ _id: body.voucherId, outletId: user.outletId });
       if (!existing) return NextResponse.json({ error: 'Voucher not found' }, { status: 404 });
+      if ((existing.referenceType === 'EXPENSE' || existing.referenceType === 'EXPENSE_PAYMENT') && existing.referenceId &&
+        await Expense.exists({ _id: existing.referenceId, outletId: user.outletId, supplierId: { $exists: true } })) {
+        return NextResponse.json({ error: 'Cancel this booking from Expenses to keep the expense and its payments together' }, { status: 400 });
+      }
+      if (existing.metadata?.source === 'SUPPLIER_BALANCE_PAYMENT' &&
+        await Expense.exists({ outletId: user.outletId, status: { $ne: 'CANCELLED' },
+          payments: { $elemMatch: { voucherId: existing._id, supplierAllocation: true } } })) {
+        return NextResponse.json({ error: 'This supplier payment is allocated to an expense bill and cannot be reversed separately' }, { status: 400 });
+      }
       if (existing.metadata?.source === 'SUPPLIER_SALE_OFFSET') return NextResponse.json({ error: 'Correct or cancel this transaction from Sales to preserve its supplier balance' }, { status: 400 });
       if (existing.metadata?.source === 'PURCHASE_SUPPLIER_REASSIGNMENT') return NextResponse.json({ error: 'Change the supplier or cancel the bill from Purchase corrections; this allocation voucher cannot be cancelled separately' }, { status: 400 });
       if (existing.status === 'draft') {

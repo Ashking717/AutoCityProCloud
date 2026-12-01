@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
 
 import ActivityLog from '@/lib/models/ActivityLog';
+import Expense from '@/lib/models/Expense';
 import Purchase from '@/lib/models/Purchase';
 import Supplier from '@/lib/models/Supplier';
 import Voucher from '@/lib/models/Voucher';
@@ -116,6 +117,25 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
           balanceDue: purchase.balanceDue,
         });
       }
+      const expenseAllocations = [];
+      if (remaining > 0) {
+        const expenses = await Expense.find({ outletId, supplierId: supplier._id, isPostedToGL: true,
+          status: { $in: ['PENDING', 'PARTIALLY_PAID'] }, balanceDue: { $gt: 0 } })
+          .sort({ expenseDate: 1, createdAt: 1, _id: 1 }).session(session!);
+        for (const expense of expenses) {
+          const allocation = round(Math.min(expense.balanceDue, remaining));
+          expense.amountPaid = round(expense.amountPaid + allocation);
+          expense.balanceDue = round(expense.balanceDue - allocation);
+          expense.status = expense.balanceDue === 0 ? 'PAID' : 'PARTIALLY_PAID';
+          expense.payments ||= [];
+          expense.payments.push({ paymentKey: `${postingKey}:allocation:${expense._id}`, amount: allocation,
+            method, reference: body.referenceNumber, voucherId: result.voucherId, date, supplierAllocation: true });
+          await expense.save({ session });
+          expenseAllocations.push({ expenseId: expense._id, expenseNumber: expense.expenseNumber, amount: allocation, balanceDue: expense.balanceDue });
+          remaining = round(remaining - allocation);
+          if (remaining === 0) break;
+        }
+      }
       await ActivityLog.create([{
         userId,
         username: user.email,
@@ -130,6 +150,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         amount,
         newBalance: round(supplier.currentBalance),
         allocations,
+        expenseAllocations,
         unallocatedAmount: remaining,
       };
     });

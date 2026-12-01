@@ -49,6 +49,10 @@ export default function SupplierLedgerPage() {
       if (res.ok) {
         const data = await res.json();
         setSuppliers(data.suppliers || []);
+        const linkedId = new URLSearchParams(window.location.search).get('supplierId');
+        if (linkedId && data.suppliers?.some((s: { _id: string }) => s._id === linkedId)) {
+          await fetchLedger(linkedId);
+        }
       } else {
         const message = (await res.json()).error || 'Failed to fetch suppliers'; setError(message); toast.error(message);
       }
@@ -85,6 +89,9 @@ export default function SupplierLedgerPage() {
 
   const handleBack = () => {
     ++ledgerRequest.current;
+    if (new URLSearchParams(window.location.search).has('supplierId')) {
+      router.replace('/autocityPro/reports/supplier-ledger', { scroll: false });
+    }
     setSelectedSupplier(null);
     setLedgerData(null); setError(''); setLoading(false);
   };
@@ -168,7 +175,11 @@ export default function SupplierLedgerPage() {
                         <p className="text-ac-text font-medium break-words tabular-nums">{formatCurrency(supplier.totalPurchases)}</p>
                       </div>
                       <div>
-                        <p className="text-ac-muted mb-1">Paid</p>
+                        <p className="text-ac-muted">Expenses</p>
+                        <p className="text-ac-text font-medium tabular-nums">{formatCurrency(supplier.totalExpenses || 0)}</p>
+                      </div>
+                      <div>
+                        <p className="text-ac-muted mb-1">Paid on bills</p>
                         <p className="text-ac-positive font-medium break-words tabular-nums">{formatCurrency(supplier.totalPaid)}</p>
                       </div>
                       <div>
@@ -190,7 +201,8 @@ export default function SupplierLedgerPage() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Supplier</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Opening</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Purchases</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Paid</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Expenses</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Paid on bills</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Payable</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Action</th>
                   </tr>
@@ -198,11 +210,11 @@ export default function SupplierLedgerPage() {
                 <tbody className="divide-y divide-ac-border">
                   {loading ? (
                     <tr>
-                      <td colSpan={6} className="px-6 py-12 text-center text-ac-muted">Loading suppliers...</td>
+                      <td colSpan={7} className="px-6 py-12 text-center text-ac-muted">Loading suppliers...</td>
                     </tr>
                   ) : suppliers.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-6 py-12 text-center text-ac-muted">No suppliers found</td>
+                      <td colSpan={7} className="px-6 py-12 text-center text-ac-muted">No suppliers found</td>
                     </tr>
                   ) : (
                     suppliers.map((supplier) => (
@@ -213,6 +225,7 @@ export default function SupplierLedgerPage() {
                         </td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {Number(supplier.openingBalance ?? 0).toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {supplier.totalPurchases.toFixed(2)}</td>
+                        <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {Number(supplier.totalExpenses || 0).toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-positive">QAR {supplier.totalPaid.toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right">
                           <span className={`font-semibold ${supplier.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
@@ -318,8 +331,9 @@ export default function SupplierLedgerPage() {
             <>
               <section className="bg-ac-panel text-ac-text rounded-xl p-4 mb-6 overflow-x-auto">
                 <h2 className="font-semibold mb-2">Bill balances as of {dateRange.toDate}</h2>
-                <table className="w-full text-sm text-left"><thead><tr><th className="p-2">Purchase</th><th className="p-2">Supplier bill</th><th className="p-2 text-right">Payable / credit</th></tr></thead>
-                  <tbody>{(ledgerData.bills || []).map((bill: any) => <tr key={bill.purchaseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/purchases/${bill.purchaseId}`}>{bill.purchaseNumber}</a></td><td className="p-2">{bill.supplierBillNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}</tbody>
+                <table className="w-full text-sm text-left"><thead><tr><th className="p-2">Bill</th><th className="p-2">Supplier bill</th><th className="p-2 text-right">Payable / credit</th></tr></thead>
+                  <tbody>{(ledgerData.bills || []).map((bill: any) => <tr key={bill.purchaseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/purchases/${bill.purchaseId}`}>{bill.purchaseNumber}</a></td><td className="p-2">{bill.supplierBillNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}
+                    {(ledgerData.expenseBills || []).map((bill: any) => <tr key={bill.expenseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/expenses/${bill.expenseId}`}>{bill.expenseNumber}</a></td><td className="p-2">{bill.referenceNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}</tbody>
                 </table>
                 <p className="mt-3 text-sm text-ac-muted">Opening balances, journals and payments not allocated to a bill: QAR {Number(ledgerData.unallocatedBalance || 0).toFixed(2)}</p>
               </section>

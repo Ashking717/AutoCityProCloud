@@ -13,6 +13,7 @@ import {
   postExpenseAccounting,
   postExpensePaymentAccounting,
 } from '@/lib/services/transactionalAccountingService';
+import { refreshExpenseSupplierBalance } from '@/lib/services/supplierLedgerBalance';
 import { reversePostedVoucher } from '@/lib/services/voucherPostingService';
 import { hasPermission } from '@/lib/types/roles';
 
@@ -96,7 +97,7 @@ async function cancelExpense(request: NextRequest, params: { id: string }, body:
         await reversePostedVoucher(expense.voucherId, outletId, userId, body.reason || 'Expense cancelled', session);
       }
       for (const payment of expense.payments || []) {
-        if (payment.voucherId) {
+        if (payment.voucherId && !payment.supplierAllocation) {
           await reversePostedVoucher(payment.voucherId, outletId, userId, body.reason || 'Expense cancelled', session);
         }
       }
@@ -104,6 +105,7 @@ async function cancelExpense(request: NextRequest, params: { id: string }, body:
       expense.cancelledAt = new Date();
       expense.cancelledBy = userId;
       await expense.save({ session });
+      await refreshExpenseSupplierBalance(expense, session!);
       await ActivityLog.create([{
         userId,
         username: user.email,
@@ -234,6 +236,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         await expense.save({ session });
         responseData = { expense, ...payment };
       }
+      await refreshExpenseSupplierBalance(expense, session!);
       await ActivityLog.create([{
         userId,
         username: user.email,

@@ -4,6 +4,8 @@ import mongoose from 'mongoose';
 
 import Account, { AccountSubType, AccountType } from '@/lib/models/Account';
 import ActivityLog from '@/lib/models/ActivityLog';
+import Supplier from '@/lib/models/Supplier';
+import { refreshExpenseSupplierBalance } from '@/lib/services/supplierLedgerBalance';
 import Expense from '@/lib/models/Expense';
 import { verifyToken } from '@/lib/auth/jwt';
 import { connectDB } from '@/lib/db/mongodb';
@@ -66,6 +68,13 @@ export async function POST(request: NextRequest) {
       if (prior) {
         responseData = { expense: prior, voucherId: prior.voucherId, idempotent: true };
         return;
+      }
+
+      let supplier;
+      if (body.supplierId) {
+        if (!mongoose.isObjectIdOrHexString(body.supplierId)) throw new Error('Invalid supplier');
+        supplier = await Supplier.findOne({ _id: body.supplierId, outletId, isActive: { $ne: false } }).session(session!);
+        if (!supplier) throw new Error('Supplier must be active and belong to this outlet');
       }
 
       const itemIds = body.items.map((item: any) => String(item.accountId || ''));
@@ -142,9 +151,10 @@ export async function POST(request: NextRequest) {
         paymentAccount: paymentAccount?._id,
         amountPaid,
         balanceDue,
-        vendorName: body.vendorName,
-        vendorPhone: body.vendorPhone,
-        vendorEmail: body.vendorEmail,
+        supplierId: supplier?._id,
+        vendorName: supplier ? supplier.name : body.vendorName,
+        vendorPhone: supplier ? supplier.phone : body.vendorPhone,
+        vendorEmail: supplier ? supplier.email : body.vendorEmail,
         referenceNumber: body.referenceNumber,
         dueDate,
         notes: body.notes,
@@ -160,6 +170,7 @@ export async function POST(request: NextRequest) {
       expense.voucherId = accounting.voucherId;
       expense.isPostedToGL = true;
       await expense.save({ session });
+      await refreshExpenseSupplierBalance(expense, session!);
       await ActivityLog.create([{
         userId,
         username: user.email,

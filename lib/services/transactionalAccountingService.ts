@@ -343,15 +343,13 @@ export async function postExpenseAccounting(
     debit: round(Number(item.amount || 0)),
   }));
   if (tax > 0) entries.push({ accountId: requireAccount(accounts, AccountSubType.VAT_RECEIVABLE), debit: tax });
-  if (paid > 0) {
-    entries.push({
-      accountId: expense.paymentAccount || paymentAccount(accounts, expense.paymentMethod),
-      credit: paid,
-    });
+  const payableAmount = expense.supplierId ? total : due;
+  if (paid > 0 && !expense.supplierId) {
+    entries.push({ accountId: expense.paymentAccount || paymentAccount(accounts, expense.paymentMethod), credit: paid });
   }
-  if (due > 0) entries.push({ accountId: requireAccount(accounts, AccountSubType.ACCOUNTS_PAYABLE), credit: due });
+  if (payableAmount > 0) entries.push({ accountId: requireAccount(accounts, AccountSubType.ACCOUNTS_PAYABLE), credit: payableAmount });
   const result = await createPostedVoucher({
-    voucherType: VoucherType.PAYMENT,
+    voucherType: !expense.supplierId && paid > 0 ? VoucherType.PAYMENT : VoucherType.JOURNAL,
     date: expense.expenseDate,
     narration: expense.vendorName
       ? `Expense ${expense.expenseNumber} - ${expense.vendorName}`
@@ -364,6 +362,15 @@ export async function postExpenseAccounting(
     outletId,
     createdBy: userId,
   }, session);
+  if (expense.supplierId && paid > 0) {
+    const payment = { amount: paid, method: expense.paymentMethod, accountId: expense.paymentAccount,
+      date: expense.expenseDate, paymentKey: `expense:${expense._id}:payment:initial` };
+    const settlement = await postExpensePaymentAccounting(expense, payment, userId, session);
+    expense.payments ||= [];
+    if (!expense.payments.some((existing: { paymentKey: string }) => existing.paymentKey === payment.paymentKey)) {
+      expense.payments.push({ ...payment, voucherId: settlement.voucherId });
+    }
+  }
   return { voucherId: result.voucher._id as mongoose.Types.ObjectId, voucherNumber: result.voucher.voucherNumber };
 }
 

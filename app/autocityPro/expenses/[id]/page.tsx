@@ -47,7 +47,7 @@ interface Expense {
   _id: string; expenseNumber: string; expenseDate: string; category: string;
   items: ExpenseItem[]; subtotal: number; taxAmount: number; grandTotal: number;
   paymentMethod: string; paymentAccount?: { _id: string; code: string; name: string; };
-  amountPaid: number; balanceDue: number; vendorName?: string; vendorPhone?: string;
+  amountPaid: number; balanceDue: number; supplierId?: string; vendorName?: string; vendorPhone?: string;
   vendorEmail?: string; referenceNumber?: string; notes?: string; status: string;
   isPostedToGL: boolean; voucherId?: string;
   createdBy: { name?: string; email?: string; username?: string; };
@@ -469,7 +469,7 @@ export default function ExpenseDetailPage() {
                   </h2>
                   <div className="mb-4 p-3 rounded-lg border" style={{ background: th.voucherBg, borderColor: th.voucherBorder }}>
                     <p className="text-sm" style={{ color: th.voucherText }}>
-                      <span className="font-semibold">Voucher:</span> {voucher.voucherNumber}
+                      <span className="font-semibold capitalize">{voucher.voucherType} voucher</span> {voucher.voucherNumber}
                     </p>
                     <p className="text-xs mt-1" style={{ color: th.voucherSub }}>{voucher.narration}</p>
                   </div>
@@ -547,6 +547,7 @@ export default function ExpenseDetailPage() {
                     <div>
                       <p className="mb-1" style={{ color: th.textSecondary }}>Vendor Name</p>
                       <p className="font-medium" style={{ color: th.textPrimary }}>{expense.vendorName}</p>
+                      {expense.supplierId && <a className="text-sm text-ac-link underline" href={`/autocityPro/reports/supplier-ledger?supplierId=${expense.supplierId}`}>View supplier ledger</a>}
                     </div>
                     {expense.vendorPhone && (
                       <div className="flex items-center space-x-2">

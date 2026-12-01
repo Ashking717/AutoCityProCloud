@@ -12,6 +12,7 @@ import { connectDB } from '@/lib/db/mongodb';
 import { createPostedVoucher } from '@/lib/services/voucherPostingService';
 import Voucher, { ReferenceType, VoucherType } from '@/lib/models/Voucher';
 import { hasPermission } from '@/lib/types/roles';
+import Expense from '@/lib/models/Expense';
 import { supplierOpeningLedgerStates } from '@/lib/services/supplierLedgerBalance';
 import { signedSupplierOpening } from '@/lib/utils/supplierOpening';
 
@@ -25,6 +26,11 @@ export async function GET(request: NextRequest) {
     const token = cookies().get('auth-token')?.value;
     if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     const user = verifyToken(token);
+    if (request.nextUrl.searchParams.get('forExpenses') === 'true') {
+      if (!user.outletId || !hasPermission(user.role, 'canManageAccounting')) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      const suppliers = await Supplier.find({ outletId: user.outletId, isActive: { $ne: false } }).select('name code').sort({ name: 1, code: 1 }).lean();
+      return NextResponse.json({ suppliers });
+    }
     if (request.nextUrl.searchParams.get('forSales') === 'true') {
       if (!user.outletId || !hasPermission(user.role, 'canProcessSales')) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
       const suppliers = await Supplier.find({ outletId: user.outletId, isActive: true }).select('name code phone').sort({ name: 1 }).lean();
@@ -37,11 +43,13 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Outlet is required' }, { status: 400 });
     }
     const outletId = new mongoose.Types.ObjectId(user.outletId);
-    const [suppliers, purchases, apAccount] = await Promise.all([
+    const [suppliers, purchases, apAccount, expenses] = await Promise.all([
       Supplier.find({ outletId, isActive: { $ne: false } }).sort({ name: 1 }).lean(),
       Purchase.find({ outletId }).select('_id supplierId grandTotal returnedTotal settlementDiscountTotal status').lean(),
       Account.findOne({ outletId, subType: AccountSubType.ACCOUNTS_PAYABLE, isActive: true }).lean(),
+      Expense.find({ outletId, supplierId: { $exists: true } }).select('supplierId').lean(),
     ]);
+    const expenseToSupplier = new Map(expenses.map(e => [String(e._id), String(e.supplierId)]));
     const purchaseToSupplier = new Map((purchases as any[]).map((purchase) => [String(purchase._id), String(purchase.supplierId)]));
     const supplierIds = new Set((suppliers as any[]).map((supplier) => String(supplier._id)));
     const balanceBySupplier = new Map<string, number>();
@@ -51,7 +59,7 @@ export async function GET(request: NextRequest) {
         .lean();
       for (const entry of entries as any[]) {
         const reference = String(entry.referenceId || '');
-        const supplierId = purchaseToSupplier.get(reference) || (supplierIds.has(reference) ? reference : undefined);
+        const supplierId = purchaseToSupplier.get(reference) || expenseToSupplier.get(reference) || (supplierIds.has(reference) ? reference : undefined);
         if (!supplierId) continue;
         balanceBySupplier.set(
           supplierId,

@@ -31,6 +31,7 @@ export interface IExpense extends Document {
   balanceDue: number;
   
   // Vendor (if applicable)
+  supplierId?: mongoose.Types.ObjectId;
   vendorName?: string;
   vendorPhone?: string;
   vendorEmail?: string;
@@ -61,6 +62,7 @@ export interface IExpense extends Document {
   nextDueDate?: Date;
   operationKey?: string;
   payments?: Array<{
+    supplierAllocation?: boolean;
     paymentKey: string;
     amount: number;
     method: 'CASH' | 'PETTY_CASH' | 'BANK_TRANSFER' | 'CARD' | 'CHEQUE';
@@ -109,6 +111,7 @@ const ExpenseSchema = new Schema<IExpense>(
     amountPaid: { type: Number, required: true, default: 0 },
     balanceDue: { type: Number, required: true, default: 0 },
     
+    supplierId: { type: Schema.Types.ObjectId, ref: 'Supplier' },
     vendorName: { type: String },
     vendorPhone: { type: String },
     vendorEmail: { type: String },
@@ -141,6 +144,7 @@ const ExpenseSchema = new Schema<IExpense>(
     operationKey: { type: String, trim: true },
     payments: [{
       _id: false,
+      supplierAllocation: Boolean,
       paymentKey: { type: String, required: true },
       amount: { type: Number, required: true, min: 0.01 },
       method: { type: String, enum: ['CASH', 'PETTY_CASH', 'BANK_TRANSFER', 'CARD', 'CHEQUE'], required: true },
@@ -156,6 +160,7 @@ const ExpenseSchema = new Schema<IExpense>(
 );
 
 // Indexes
+ExpenseSchema.index({ outletId: 1, supplierId: 1 }, { partialFilterExpression: { supplierId: { $type: 'objectId' } } });
 ExpenseSchema.index({ outletId: 1, expenseDate: -1 });
 ExpenseSchema.index({ outletId: 1, category: 1 });
 ExpenseSchema.index({ outletId: 1, status: 1 });

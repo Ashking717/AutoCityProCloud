@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import Account, { AccountSubType } from '@/lib/models/Account';
 import LedgerEntry from '@/lib/models/LedgerEntry';
+import Expense from '@/lib/models/Expense';
+import Supplier from '@/lib/models/Supplier';
 import Purchase from '@/lib/models/Purchase';
 import Voucher from '@/lib/models/Voucher';
 
@@ -27,6 +29,13 @@ export async function supplierLedgerBalance(outletId: mongoose.Types.ObjectId, s
   const account: any = await Account.findOne({ outletId, subType: AccountSubType.ACCOUNTS_PAYABLE }).session(session || null).lean();
   if (!account) throw new Error('Accounts Payable system account is missing');
   const purchases = await Purchase.find({ outletId, supplierId }).select('_id').session(session || null).lean();
-  const entries = await LedgerEntry.find({ outletId, accountId: account._id, referenceId: { $in: [supplierId, ...purchases.map(p => p._id)] } }).select('debit credit').session(session || null).lean();
+  const expenses = await Expense.distinct('_id', { outletId, supplierId }).session(session || null);
+  const entries = await LedgerEntry.find({ outletId, accountId: account._id, referenceId: { $in: [supplierId, ...purchases.map(p => p._id), ...expenses] } }).select('debit credit').session(session || null).lean();
   return Number(entries.reduce((sum, entry) => sum + Number(entry.credit) - Number(entry.debit), 0).toFixed(2));
+}
+
+export async function refreshExpenseSupplierBalance(expense: { outletId: mongoose.Types.ObjectId; supplierId?: mongoose.Types.ObjectId }, session: mongoose.ClientSession) {
+  if (!expense.supplierId) return;
+  const balance = await supplierLedgerBalance(expense.outletId, expense.supplierId, session);
+  await Supplier.updateOne({ _id: expense.supplierId, outletId: expense.outletId }, { $set: { currentBalance: balance } }, { session });
 }

@@ -38,10 +38,10 @@ export default function ProductCard({
   const th = {
     cardBg:        'transparent',
     cardHover:     isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-    textPrimary:   isDark ? '#ffffff'   : '#111827',
-    textSecondary: isDark ? '#d1d5db'   : '#374151',
-    textMuted:     isDark ? '#9ca3af'   : '#6b7280',
-    textFaint:     isDark ? '#6b7280'   : '#9ca3af',
+    textPrimary:   'var(--ac-text)',
+    textSecondary: 'var(--ac-muted)',
+    textMuted:     'var(--ac-muted)',
+    textFaint:     'var(--ac-muted)',
     vehiclePillBg: isDark ? 'rgba(10,10,10,0.50)' : 'rgba(0,0,0,0.04)',
     vehiclePillBorder: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)',
   };
@@ -60,7 +60,7 @@ export default function ProductCard({
       {/* Top row: name + stock */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex items-start gap-2 flex-1 min-w-0">
-          {product.isVehicle && <Car className="h-4 w-4 text-[color:var(--autocity-accent)] flex-shrink-0 mt-0.5" />}
+          {product.isVehicle && <Car className="h-4 w-4 text-ac-link flex-shrink-0 mt-0.5" />}
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold truncate transition-colors" style={{ color: th.textPrimary }}>
               {product.name}
@@ -104,7 +104,7 @@ export default function ProductCard({
         >
           <div className="text-xs space-y-1">
             <div className="flex items-center font-medium" style={{ color: th.textSecondary }}>
-              <Car className="h-3 w-3 mr-1 text-[color:var(--autocity-accent)]" />
+              <Car className="h-3 w-3 mr-1 text-ac-link" />
               <span>{product.carMake}</span>
               {product.carModel && <span className="ml-1">• {product.carModel}</span>}
             </div>
@@ -145,7 +145,7 @@ export default function ProductCard({
           )}
           <button
             onClick={e => { e.stopPropagation(); onEdit(product); }}
-            className="p-2 rounded-lg bg-[color:var(--autocity-accent-10)] text-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-20)] active:scale-95 transition-all"
+            className="p-2 rounded-lg bg-[color:var(--autocity-accent-10)] text-ac-link hover:bg-[color:var(--autocity-accent-20)] active:scale-95 transition-all"
             title="Edit"
           >
             <Edit className="h-4 w-4" />

@@ -75,7 +75,7 @@ export function useAppearanceMode() {
     }, 60_000);
 
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === APPEARANCE_MODE_STORAGE_KEY) syncMode();
+      if (event.key === APPEARANCE_MODE_STORAGE_KEY || event.key === null) syncMode();
     };
 
     window.addEventListener("storage", handleStorage);

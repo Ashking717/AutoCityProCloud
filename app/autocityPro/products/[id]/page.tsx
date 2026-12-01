@@ -151,26 +151,24 @@ export default function ProductDetailPage() {
   const [initialLoadComplete, setInitialLoadComplete] = useState(false);
 
   const th = {
-    pageBg: isDark ? "#050505" : "#f3f4f6",
-    pageBgTo: isDark ? "#0A0A0A" : "#ffffff",
+    pageBg: "var(--ac-page)",
+    pageBgTo: "var(--ac-page)",
     headerBg: isDark
       ? "linear-gradient(135deg,var(--autocity-header-from-dark),var(--autocity-header-via-dark),var(--autocity-header-to-dark))"
       : "linear-gradient(135deg,var(--autocity-header-from-light),var(--autocity-header-via-light),var(--autocity-header-to-light))",
-    mobileHeaderBg: isDark
-      ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"
-      : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    textPrimary: isDark ? "#ffffff" : "#111827",
-    textSecondary: isDark ? "#d1d5db" : "#374151",
-    textMuted: isDark ? "#9ca3af" : "#6b7280",
-    textFaint: isDark ? "#6b7280" : "#9ca3af",
-    cardBg: isDark ? "linear-gradient(135deg,#0A0A0A,#050505)" : "linear-gradient(135deg,#ffffff,#f9fafb)",
-    cardBgSolid: isDark ? "#0A0A0A" : "#ffffff",
+    mobileHeaderBg: "var(--ac-panel)",
+    textPrimary: "var(--ac-text)",
+    textSecondary: "var(--ac-muted)",
+    textMuted: "var(--ac-muted)",
+    textFaint: "var(--ac-muted)",
+    cardBg: "var(--ac-panel)",
+    cardBgSolid: "var(--ac-panel)",
     softBg: isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)",
     softBgStrong: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.06)",
     border: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
     borderSoft: isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)",
-    inputBg: isDark ? "#050505" : "#ffffff",
-    inputBorder: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.12)",
+    inputBg: "var(--ac-raised)",
+    inputBorder: "var(--ac-border)",
     headerText: isDark ? "#ffffff" : "var(--autocity-header-text-light)",
     headerSub: isDark ? "rgba(255,255,255,0.80)" : "var(--autocity-header-sub-light)",
     headerButtonBg: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
@@ -526,7 +524,7 @@ export default function ProductDetailPage() {
             </p>
             <button
               onClick={() => router.push("/autocityPro/products")}
-              className="px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold hover:opacity-90 transition-opacity"
+              className="px-6 py-3 bg-ac-action rounded-xl text-ac-on-accent font-semibold hover:opacity-90 transition-opacity"
             >
               Back to Products
             </button>
@@ -686,7 +684,7 @@ export default function ProductDetailPage() {
                     {product.isVehicle && (
                       <>
                         <span className="text-white/40">•</span>
-                        <Car className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                        <Car className="h-3 w-3 text-ac-link" />
                         <span className="text-white/80 text-sm">Vehicle</span>
                       </>
                     )}
@@ -769,7 +767,7 @@ export default function ProductDetailPage() {
                         {product.name}
                       </h2>
                       {product.isVehicle && (
-                        <Car className="h-4 w-4 text-[color:var(--autocity-accent)]" />
+                        <Car className="h-4 w-4 text-ac-link" />
                       )}
                     </div>
                     <p className="text-gray-400 text-sm">
@@ -826,7 +824,7 @@ export default function ProductDetailPage() {
                           <button
                             onClick={handlePrintBarcode}
                             disabled={generatingBarcode}
-                            className="p-2 rounded-lg bg-[color:var(--autocity-accent-10)] text-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-20)] transition-colors disabled:opacity-50"
+                            className="p-2 rounded-lg bg-[color:var(--autocity-accent-10)] text-ac-link hover:bg-[color:var(--autocity-accent-20)] transition-colors disabled:opacity-50"
                             title={hasDistinctBarcode ? "Print barcode label" : "Generate and print barcode label"}
                           >
                             {generatingBarcode ? (
@@ -844,7 +842,7 @@ export default function ProductDetailPage() {
                       <div>
                         <p className="text-xs text-gray-500">Category</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <Tag className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                          <Tag className="h-3 w-3 text-ac-link" />
                           <span className="text-white">
                             {product.category?.name || "Uncategorized"}
                           </span>
@@ -862,7 +860,7 @@ export default function ProductDetailPage() {
                     {product.isVehicle && (
                       <div className="bg-[color:var(--autocity-accent-05)] border border-[color:var(--autocity-accent-10)] rounded-xl p-4 space-y-3">
                         <div className="flex items-center gap-2 mb-2">
-                          <Car className="h-4 w-4 text-[color:var(--autocity-accent)]" />
+                          <Car className="h-4 w-4 text-ac-link" />
                           <h3 className="font-semibold text-white">
                             Vehicle Details
                           </h3>
@@ -959,7 +957,7 @@ export default function ProductDetailPage() {
                       <div className="flex items-center justify-between gap-3">
                         <h3 className="font-semibold text-white">Stock Levels</h3>
                         {locationStocks.length > 0 && (
-                          <span className="rounded-full px-2 py-1 text-xs font-medium text-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)]">
+                          <span className="rounded-full px-2 py-1 text-xs font-medium text-ac-link bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)]">
                             {locationStocks.length} location{locationStocks.length === 1 ? "" : "s"}
                           </span>
                         )}
@@ -994,7 +992,7 @@ export default function ProductDetailPage() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Warehouse className="h-4 w-4 text-[color:var(--autocity-accent)]" />
+                          <Warehouse className="h-4 w-4 text-ac-link" />
                           <h3 className="font-semibold text-white">Location Stock</h3>
                         </div>
                         <span className="text-xs text-gray-400">
@@ -1025,7 +1023,7 @@ export default function ProductDetailPage() {
                                       </p>
                                     )}
                                   </div>
-                                  <span className="rounded-lg bg-[color:var(--autocity-accent-10)] px-3 py-1 text-sm font-bold text-[color:var(--autocity-accent)]">
+                                  <span className="rounded-lg bg-[color:var(--autocity-accent-10)] px-3 py-1 text-sm font-bold text-ac-link">
                                     {location.quantity || 0}
                                   </span>
                                 </div>
@@ -1091,7 +1089,7 @@ export default function ProductDetailPage() {
                   onClick={() => router.push(`/autocityPro/products/${productId}/edit`)}
                   className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all group"
                 >
-                  <Edit className="h-5 w-5 text-[color:var(--autocity-accent)] mb-2 group-hover:scale-110 transition-transform" />
+                  <Edit className="h-5 w-5 text-ac-link mb-2 group-hover:scale-110 transition-transform" />
                   <p className="text-sm font-medium text-white">Edit Product</p>
                 </button>
                 <button
@@ -1229,7 +1227,7 @@ export default function ProductDetailPage() {
                   <button
                     onClick={handleAdjustStock}
                     disabled={stockAdjustment.quantity <= 0}
-                    className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Update Stock
                   </button>
@@ -1324,13 +1322,13 @@ export default function ProductDetailPage() {
                           <div className="mt-2 flex flex-wrap gap-2">
                             {item.locationName && (
                               <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-xs text-gray-400">
-                                <Warehouse className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                                <Warehouse className="h-3 w-3 text-ac-link" />
                                 {item.locationName}
                               </span>
                             )}
                             {item.fromLocationName && item.toLocationName && (
                               <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-xs text-gray-400">
-                                <RefreshCw className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                                <RefreshCw className="h-3 w-3 text-ac-link" />
                                 {item.fromLocationName} → {item.toLocationName}
                               </span>
                             )}
@@ -1454,7 +1452,7 @@ export default function ProductDetailPage() {
                     router.push(`/autocityPro/products/${productId}/edit`);
                     setShowMobileMenu(false);
                   }}
-                  className="w-full p-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-2xl text-white font-semibold hover:from-[#d63d3d] hover:to-[#b53535] transition-all flex items-center justify-between shadow-lg active:scale-95"
+                  className="w-full p-4 bg-ac-action rounded-2xl text-ac-on-accent font-semibold hover:opacity-90 transition-all flex items-center justify-between shadow-lg active:scale-95"
                 >
                   <span>Edit Product</span>
                   <Edit className="h-5 w-5" />
@@ -1568,7 +1566,7 @@ export default function ProductDetailPage() {
                 onClick={() => setActiveTab("details")}
                 className={`flex flex-col items-center p-2 rounded-xl transition-all ${
                   activeTab === "details"
-                    ? "bg-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)]"
+                    ? "bg-[color:var(--autocity-accent-20)] text-ac-link"
                     : "text-gray-400"
                 }`}
               >
@@ -1579,7 +1577,7 @@ export default function ProductDetailPage() {
                 onClick={() => setActiveTab("stock")}
                 className={`flex flex-col items-center p-2 rounded-xl transition-all ${
                   activeTab === "stock"
-                    ? "bg-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)]"
+                    ? "bg-[color:var(--autocity-accent-20)] text-ac-link"
                     : "text-gray-400"
                 }`}
               >
@@ -1590,7 +1588,7 @@ export default function ProductDetailPage() {
                 onClick={() => setActiveTab("sales")}
                 className={`flex flex-col items-center p-2 rounded-xl transition-all ${
                   activeTab === "sales"
-                    ? "bg-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)]"
+                    ? "bg-[color:var(--autocity-accent-20)] text-ac-link"
                     : "text-gray-400"
                 }`}
               >

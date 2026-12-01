@@ -51,37 +51,37 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
     overlay:      isDark ? 'rgba(0,0,0,0.50)'                                              : 'rgba(0,0,0,0.40)',
-    modalBg:      isDark ? '#1e293b'                                                        : '#ffffff',
-    modalBorder:  isDark ? '#334155'                                                        : 'rgba(0,0,0,0.10)',
-    headerBg:     isDark ? '#1e293b'                                                        : '#ffffff',
-    headerBorder: isDark ? '#334155'                                                        : 'rgba(0,0,0,0.08)',
-    title:        isDark ? '#ffffff'                                                        : '#111827',
-    label:        isDark ? '#cbd5e1'                                                        : '#374151',
+    modalBg: 'var(--ac-panel)',
+    modalBorder: 'var(--ac-border)',
+    headerBg: 'var(--ac-panel)',
+    headerBorder: 'var(--ac-border)',
+    title: 'var(--ac-text)',
+    label: 'var(--ac-text)',
     // Inputs
-    inputBg:      isDark ? '#334155'                                                        : '#ffffff',
-    inputBorder:  isDark ? '#475569'                                                        : 'rgba(0,0,0,0.12)',
-    inputText:    isDark ? '#f1f5f9'                                                        : '#111827',
-    inputPH:      isDark ? '#94a3b8'                                                        : '#9ca3af',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    inputPH: 'var(--ac-muted)',
     // Item card
-    itemCardBg:   isDark ? 'rgba(51,65,85,0.30)'                                           : 'rgba(0,0,0,0.03)',
-    itemCardBorder: isDark ? '#475569'                                                      : 'rgba(0,0,0,0.08)',
-    itemLabel:    isDark ? '#94a3b8'                                                        : '#6b7280',
+    itemCardBg: 'var(--ac-raised)',
+    itemCardBorder: 'var(--ac-border)',
+    itemLabel: 'var(--ac-muted)',
     // Total banner
-    totalBg:      isDark ? 'rgba(234,88,12,0.20)'                                          : 'rgba(254,215,170,0.50)',
-    totalBorder:  isDark ? 'rgba(194,65,12,0.50)'                                          : 'rgba(234,88,12,0.25)',
-    totalLabel:   isDark ? '#cbd5e1'                                                        : '#92400e',
-    totalValue:   isDark ? '#fb923c'                                                        : '#c2410c',
+    totalBg: 'var(--ac-raised)',
+    totalBorder: 'var(--ac-border)',
+    totalLabel: 'var(--ac-text)',
+    totalValue: 'var(--ac-link)',
     // Footer
-    footerBorder: isDark ? '#334155'                                                        : 'rgba(0,0,0,0.08)',
-    cancelBg:     isDark ? '#334155'                                                        : '#f3f4f6',
+    footerBorder: 'var(--ac-border)',
+    cancelBg: 'var(--ac-raised)',
     cancelHoverBg: isDark ? '#475569'                                                       : '#e5e7eb',
-    cancelText:   isDark ? '#ffffff'                                                        : '#374151',
+    cancelText: 'var(--ac-text)',
     // Close btn
-    closeBg:      isDark ? 'rgba(255,255,255,0.05)'                                        : 'rgba(0,0,0,0.05)',
-    closeText:    isDark ? '#94a3b8'                                                        : '#6b7280',
+    closeBg: 'var(--ac-raised)',
+    closeText: 'var(--ac-muted)',
     // Checkbox
-    checkboxBg:   isDark ? '#334155'                                                        : '#ffffff',
-    checkboxBorder: isDark ? '#475569'                                                      : 'rgba(0,0,0,0.20)',
+    checkboxBg: 'var(--ac-raised)',
+    checkboxBorder: 'var(--ac-border)',
   };
 
   const inputStyle = {
@@ -89,7 +89,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
     border: `1px solid ${th.inputBorder}`,
     color: th.inputText,
   };
-  const inputClass = "w-full px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none";
+  const inputClass = "w-full px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-ac-link outline-none";
 
   useEffect(() => { fetchAccounts(); }, []);
 
@@ -183,9 +183,9 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
           style={{ background: th.headerBg, borderColor: th.headerBorder }}>
           <h3 className="text-xl font-semibold flex items-center gap-2" style={{ color: th.title }}>
             Record New Expense
-            {isDark ? <Moon className="h-4 w-4 text-[color:var(--autocity-accent)]" /> : <Sun className="h-4 w-4 text-[color:var(--autocity-accent)]" />}
+            {isDark ? <Moon className="h-4 w-4 text-ac-link" /> : <Sun className="h-4 w-4 text-ac-link" />}
           </h3>
-          <button onClick={onClose} className="p-2 rounded-lg transition-colors"
+          <button aria-label="Close" onClick={onClose} className="p-2 rounded-lg transition-colors"
             style={{ background: th.closeBg, color: th.closeText }}
             onMouseEnter={e => (e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)')}
             onMouseLeave={e => (e.currentTarget.style.background = th.closeBg)}>
@@ -198,7 +198,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label htmlFor="expense-category" className="block text-sm font-medium mb-2" style={{ color: th.label }}>
-                Expense Category <span className="text-red-400">*</span>
+                Expense Category <span className="text-ac-negative">*</span>
               </label>
               <select id="expense-category" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })}
                 className={inputClass} style={inputStyle} required>
@@ -207,7 +207,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
             </div>
             <div>
               <label htmlFor="expense-payment-method" className="block text-sm font-medium mb-2" style={{ color: th.label }}>
-                Payment Method <span className="text-red-400">*</span>
+                Payment Method <span className="text-ac-negative">*</span>
               </label>
               <select id="expense-payment-method" value={formData.paymentMethod} onChange={e => handlePaymentMethodChange(e.target.value)}
                 className={inputClass} style={inputStyle} required>
@@ -220,7 +220,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
           {formData.paymentMethod !== 'CREDIT' && (
             <div>
               <label htmlFor="expense-payment-account" className="block text-sm font-medium mb-2" style={{ color: th.label }}>
-                Payment Account <span className="text-red-400">*</span>
+                Payment Account <span className="text-ac-negative">*</span>
               </label>
               <select id="expense-payment-account" value={formData.paymentAccountId} onChange={e => setFormData({ ...formData, paymentAccountId: e.target.value })}
                 className={inputClass} style={inputStyle} required>
@@ -253,10 +253,10 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="block text-sm font-medium" style={{ color: th.label }}>
-                Expense Items <span className="text-red-400">*</span>
+                Expense Items <span className="text-ac-negative">*</span>
               </span>
               <button type="button" onClick={addItem}
-                className="px-3 py-1.5 bg-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-strong)] text-white rounded-lg text-sm flex items-center space-x-1 transition-colors">
+                className="px-3 py-1.5 bg-ac-action text-ac-on-accent hover:opacity-90 rounded-lg text-sm flex items-center space-x-1 transition-colors">
                 <Plus className="w-4 h-4" /><span>Add Item</span>
               </button>
             </div>
@@ -267,8 +267,8 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
                 <div className="flex items-start justify-between">
                   <span className="text-sm font-medium" style={{ color: th.itemLabel }}>Item {index + 1}</span>
                   {items.length > 1 && (
-                    <button type="button" onClick={() => removeItem(index)}
-                      className="p-1 hover:bg-red-900/20 text-red-400 rounded transition-colors">
+                    <button aria-label="Remove item" type="button" onClick={() => removeItem(index)}
+                      className="p-1 hover:bg-red-900/20 text-ac-negative rounded transition-colors">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   )}
@@ -276,10 +276,10 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <input type="text" value={item.description}
                     onChange={e => updateItem(index, 'description', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none"
+                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-ac-link outline-none"
                     style={inputStyle} placeholder="Description (e.g., Electricity Bill - Dec 2024)" required />
                   <select value={item.accountId} onChange={e => updateItem(index, 'accountId', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none"
+                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-ac-link outline-none"
                     style={inputStyle} required>
                     <option value="">Select expense account</option>
                     {expenseAccounts.map(a => <option key={a._id} value={a._id}>{a.code} - {a.name}</option>)}
@@ -288,11 +288,11 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
                 <div className="grid grid-cols-2 gap-3">
                   <input type="number" step="0.01" value={item.amount}
                     onChange={e => updateItem(index, 'amount', Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none"
+                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-ac-link outline-none"
                     style={inputStyle} placeholder="Amount" required />
                   <input type="text" value={item.notes}
                     onChange={e => updateItem(index, 'notes', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none"
+                    className="w-full px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-ac-link outline-none"
                     style={inputStyle} placeholder="Notes (optional)" />
                 </div>
               </div>
@@ -304,14 +304,14 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
             <label className="flex items-center space-x-2 cursor-pointer">
               <input type="checkbox" checked={formData.isRecurring}
                 onChange={e => setFormData({ ...formData, isRecurring: e.target.checked })}
-                className="w-4 h-4 text-[color:var(--autocity-accent)] rounded focus:ring-[color:var(--autocity-accent)]"
+                className="w-4 h-4 text-ac-link rounded focus:ring-ac-link"
                 style={{ background: th.checkboxBg, borderColor: th.checkboxBorder }} />
               <span className="text-sm" style={{ color: th.label }}>Recurring Expense</span>
             </label>
             {formData.isRecurring && (
               <select value={formData.recurringFrequency}
                 onChange={e => setFormData({ ...formData, recurringFrequency: e.target.value })}
-                className="px-3 py-1.5 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none"
+                className="px-3 py-1.5 rounded-lg text-sm focus:ring-2 focus:ring-ac-link outline-none"
                 style={inputStyle}>
                 {['WEEKLY','MONTHLY','QUARTERLY','YEARLY'].map(f => <option key={f} value={f}>{f.charAt(0) + f.slice(1).toLowerCase()}</option>)}
               </select>
@@ -322,7 +322,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
           <div>
             <label htmlFor="expense-notes" className="block text-sm font-medium mb-2" style={{ color: th.label }}>Notes</label>
             <textarea id="expense-notes" value={formData.notes} onChange={e => setFormData({ ...formData, notes: e.target.value })}
-              rows={3} className="w-full px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] outline-none resize-none"
+              rows={3} className="w-full px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-ac-link outline-none resize-none"
               style={inputStyle} placeholder="Additional notes or comments..." />
           </div>
 
@@ -344,7 +344,7 @@ export default function CreateExpenseForm({ onClose, onSuccess }: CreateExpenseF
               Cancel
             </button>
             <button type="submit" disabled={loading}
-              className="px-6 py-2.5 bg-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-strong)] text-white rounded-lg font-medium disabled:opacity-50 flex items-center space-x-2 transition-colors">
+              className="px-6 py-2.5 bg-ac-action text-ac-on-accent hover:opacity-90 rounded-lg font-medium disabled:opacity-50 flex items-center space-x-2 transition-colors">
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{loading ? 'Creating...' : 'Create Expense'}</span>
             </button>

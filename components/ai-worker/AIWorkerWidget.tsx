@@ -148,7 +148,7 @@ function ModelSelector({
 
   const selectedMeta = models.find(m => m.key === selectedModel) ?? models[1];
   const isGold       = (key: string) => key === models[models.length - 1].key;
-  const accentColor  = (key: string) => isGold(key) ? '#f59e0b' : 'var(--autocity-accent)';
+  const accentColor  = (key: string) => isGold(key) ? 'var(--ac-warning)' : 'var(--ac-link)';
 
   return (
     <div className="flex-shrink-0" style={{ borderBottom: `1px solid ${th.headerBorder}` }}>
@@ -177,7 +177,7 @@ function ModelSelector({
             </span>
             {selectedMeta.badge && (
               <span className="text-[9px] font-black px-1 py-0.5 rounded"
-                style={{ background: accentColor(selectedModel), color: '#fff', letterSpacing: '0.04em' }}>
+                style={{ background: 'var(--ac-raised)', color: accentColor(selectedModel), letterSpacing: '0.04em' }}>
                 {selectedMeta.badge}
               </span>
             )}
@@ -225,7 +225,7 @@ function ModelSelector({
                     </span>
                     {model.badge && (
                       <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md"
-                        style={{ background: accent, color: '#fff', letterSpacing: '0.05em' }}>
+                        style={{ background: 'var(--ac-raised)', color: accent, letterSpacing: '0.05em' }}>
                         {model.badge}
                       </span>
                     )}
@@ -233,7 +233,7 @@ function ModelSelector({
                   <button onClick={() => { onSelect(model.key); setSelectorOpen(false); setExpandedKey(null); }}
                     className="flex items-center justify-center w-8 h-8 mr-2 rounded-lg flex-shrink-0 transition-all active:scale-95"
                     style={{
-                      background: active ? accent : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'),
+                      background: active ? 'var(--ac-action)' : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'),
                       border: active ? 'none' : `1px solid ${isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)'}`,
                     }}>
                     <Check size={11} style={{ color: active ? '#fff' : (isDark ? '#6b7280' : '#9ca3af') }} />
@@ -325,60 +325,58 @@ export function AIWorkerWidget({
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th: Record<string, string> = {
-    fabBgActive:         isDark ? '#0A0A0A'                            : '#ffffff',
-    fabBorderActive:     isDark ? 'rgba(255,255,255,0.10)'             : 'rgba(0,0,0,0.08)',
-    fabBgIdle:           'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))',
+    fabBgActive:         'var(--ac-panel)',
+    fabBorderActive:     'var(--ac-border)',
+    fabBgIdle:           'var(--ac-action)',
     fabShadow:           isDark ? 'var(--autocity-accent-25)'               : 'var(--autocity-accent-20)',
-    panelBg:             isDark
-      ? 'linear-gradient(160deg, #0A0A0A 0%, #050505 60%, #0A0A0A 100%)'
-      : 'linear-gradient(160deg, #ffffff 0%, #f9fafb 60%, #ffffff 100%)',
-    panelBorder:         isDark ? 'rgba(255,255,255,0.08)'             : 'rgba(0,0,0,0.08)',
+    panelBg:             'var(--ac-panel)',
+    panelBorder:         'var(--ac-border)',
     panelShadow:         isDark ? 'rgba(0,0,0,0.80)'                   : 'rgba(0,0,0,0.15)',
-    headerBorder:        isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.06)',
-    headerTitle:         isDark ? '#ffffff'                            : '#111827',
-    headerSub:           isDark ? '#6b7280'                            : '#9ca3af',
+    headerBorder:        'var(--ac-border)',
+    headerTitle:         'var(--ac-text)',
+    headerSub:           'var(--ac-muted)',
     headerBtnHover:      isDark ? 'rgba(255,255,255,0.08)'             : 'rgba(0,0,0,0.08)',
-    headerBtnText:       isDark ? '#9ca3af'                            : '#6b7280',
-    clearBarBg:          isDark ? '#0A0A0A'                            : '#f9fafb',
-    clearBarBorder:      isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.06)',
-    clearBarText:        isDark ? '#9ca3af'                            : '#6b7280',
-    userBubbleBg:        'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))',
+    headerBtnText:       'var(--ac-muted)',
+    clearBarBg:          'var(--ac-raised)',
+    clearBarBorder:      'var(--ac-border)',
+    clearBarText:        'var(--ac-muted)',
+    userBubbleBg:        'var(--ac-action)',
     userBubbleText:      '#ffffff',
-    aiBubbleBg:          isDark ? 'rgba(255,255,255,0.05)'             : 'rgba(0,0,0,0.04)',
+    aiBubbleBg:          'var(--ac-raised)',
     aiBubbleBorder:      isDark ? 'rgba(255,255,255,0.08)'             : 'rgba(0,0,0,0.08)',
-    aiBubbleText:        isDark ? '#e5e7eb'                            : '#111827',
+    aiBubbleText:        'var(--ac-text)',
     errBubbleBg:         isDark ? 'var(--autocity-accent-08)'               : 'var(--autocity-accent-06)',
     errBubbleBorder:     isDark ? 'var(--autocity-accent-20)'               : 'var(--autocity-accent-15)',
-    errBubbleText:       isDark ? '#fca5a5'                            : '#b91c1c',
+    errBubbleText:       'var(--ac-negative)',
     avatarBg:            isDark ? 'var(--autocity-accent-12)'               : 'var(--autocity-accent-08)',
     avatarBorder:        isDark ? 'var(--autocity-accent-25)'               : 'var(--autocity-accent-20)',
     avatarIcon:          'var(--autocity-accent)',
     dotBg:               isDark ? 'rgba(255,255,255,0.20)'             : 'rgba(0,0,0,0.15)',
     chipBg:              isDark ? 'rgba(255,255,255,0.04)'             : 'rgba(0,0,0,0.03)',
     chipBorder:          isDark ? 'rgba(255,255,255,0.08)'             : 'rgba(0,0,0,0.08)',
-    chipText:            isDark ? '#9ca3af'                            : '#6b7280',
+    chipText:            'var(--ac-muted)',
     chipHoverBorder:     isDark ? 'var(--autocity-accent-30)'               : 'var(--autocity-accent-25)',
-    chipHoverText:       isDark ? '#e5e7eb'                            : '#111827',
+    chipHoverText:       'var(--ac-text)',
     chipHoverBg:         isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.05)',
     chipScanBorder:      isDark ? 'var(--autocity-accent-25)'               : 'var(--autocity-accent-20)',
-    chipScanText:        'var(--autocity-accent)',
+    chipScanText:        'var(--ac-link)',
     chipScanBg:          isDark ? 'var(--autocity-accent-08)'               : 'var(--autocity-accent-05)',
     scanBannerBg:        isDark ? 'var(--autocity-accent-06)'               : 'var(--autocity-accent-04)',
     scanBannerBorder:    isDark ? 'var(--autocity-accent-18)'               : 'var(--autocity-accent-15)',
-    scanBannerText:      isDark ? '#fca5a5'                            : '#b91c1c',
+    scanBannerText:      'var(--ac-link)',
     voiceBannerBg:       isDark ? 'rgba(239,68,68,0.08)'               : 'rgba(239,68,68,0.06)',
     voiceBannerBorder:   isDark ? 'rgba(239,68,68,0.20)'               : 'rgba(239,68,68,0.15)',
-    voiceBannerText:     isDark ? '#fca5a5'                            : '#b91c1c',
+    voiceBannerText:     'var(--ac-negative)',
     inputBarBorder:      isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.06)',
-    inputBg:             isDark ? 'rgba(255,255,255,0.05)'             : 'rgba(0,0,0,0.04)',
-    inputBorder:         isDark ? 'rgba(255,255,255,0.10)'             : 'rgba(0,0,0,0.10)',
-    inputText:           isDark ? '#f9fafb'                            : '#111827',
+    inputBg:             'var(--ac-raised)',
+    inputBorder:         'var(--ac-border)',
+    inputText:           'var(--ac-text)',
     inputFocusBorder:    'var(--autocity-accent-50)',
     inputFocusRing:      'var(--autocity-accent-15)',
     voiceBtnBg:          isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.05)',
     voiceBtnBorder:      isDark ? 'rgba(255,255,255,0.10)'             : 'rgba(0,0,0,0.10)',
-    voiceBtnIcon:        isDark ? '#9ca3af'                            : '#6b7280',
-    sendBtnBg:           'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))',
+    voiceBtnIcon:        'var(--ac-muted)',
+    sendBtnBg:           'var(--ac-action)',
     sendBtnDisabled:     isDark ? 'rgba(255,255,255,0.06)'             : 'rgba(0,0,0,0.05)',
     sendBtnDisabledIcon: isDark ? '#4b5563'                            : '#d1d5db',
     scrollTrack:         isDark ? '#050505'                            : '#f1f5f9',
@@ -483,7 +481,7 @@ export function AIWorkerWidget({
               <RotateCcw size={13} />
             </button>
           )}
-          <button onClick={toggleOpen}
+          <button onClick={toggleOpen} aria-label={isOpen ? "Close AutoCity AI" : "Open AutoCity AI"} aria-expanded={isOpen}
             className="w-7 h-7 rounded-lg flex items-center justify-center transition-all"
             style={{ color: th.headerBtnText }}
             onMouseEnter={e => (e.currentTarget.style.background = th.headerBtnHover)}
@@ -509,7 +507,7 @@ export function AIWorkerWidget({
           <span className="text-xs" style={{ color: th.clearBarText }}>Clear conversation?</span>
           <div className="flex gap-3">
             <button onClick={() => setShowClear(false)} className="text-xs" style={{ color: th.clearBarText }}>Cancel</button>
-            <button onClick={() => { clearHistory(); setShowClear(false); }} className="text-xs font-semibold" style={{ color: 'var(--autocity-accent)' }}>Clear</button>
+            <button onClick={() => { clearHistory(); setShowClear(false); }} className="text-xs font-semibold" style={{ color: 'var(--ac-link)' }}>Clear</button>
           </div>
         </div>
       )}
@@ -599,7 +597,7 @@ export function AIWorkerWidget({
           </div>
           <span className="text-xs flex-1" style={{ color: th.voiceBannerText }}>Live voice · Realtime API</span>
           <button onClick={() => voice.stop()} className="text-xs font-semibold px-2 py-0.5 rounded-lg text-white"
-            style={{ background: 'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))' }}>End</button>
+            style={{ background: 'var(--ac-action)' }}>End</button>
         </div>
       )}
 
@@ -611,7 +609,7 @@ export function AIWorkerWidget({
             style={{ background: 'var(--autocity-accent)', animation: 'ai-mic-pulse 1s ease-in-out infinite' }} />
           <span className="text-xs flex-1" style={{ color: th.voiceBannerText }}>Recording… tap mic to send</span>
           <button onClick={() => voice.stop()} className="text-xs font-semibold px-2 py-0.5 rounded-lg text-white"
-            style={{ background: 'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))' }}>Send</button>
+            style={{ background: 'var(--ac-action)' }}>Send</button>
         </div>
       )}
 
@@ -633,10 +631,10 @@ export function AIWorkerWidget({
           <button onClick={() => voice.start()} disabled={isLoading || micBusy}
             className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-40 active:scale-95"
             style={micActive
-              ? { background: 'linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))', animation: 'ai-mic-pulse 1.2s ease-in-out infinite' }
+              ? { background: 'var(--ac-action)', animation: 'ai-mic-pulse 1.2s ease-in-out infinite' }
               : { background: th.voiceBtnBg, border: `1px solid ${th.voiceBtnBorder}` }}
             title={micTitle}>
-            {micBusy ? <Radio size={15} style={{ color: 'var(--autocity-accent)', animation: 'ai-spin-slow 1.5s linear infinite' }} />
+            {micBusy ? <Radio size={15} style={{ color: 'var(--ac-link)', animation: 'ai-spin-slow 1.5s linear infinite' }} />
               : micActive ? <MicOff size={16} className="text-white" />
               : <Mic size={16} style={{ color: th.voiceBtnIcon }} />}
           </button>
@@ -672,7 +670,7 @@ export function AIWorkerWidget({
 
       {/* Desktop FAB */}
       {!isMobile && (
-        <button onClick={toggleOpen}
+        <button onClick={toggleOpen} aria-label={isOpen ? "Close AutoCity AI" : "Open AutoCity AI"} aria-expanded={isOpen}
           className="fixed bottom-6 right-5 z-50 flex items-center justify-center rounded-2xl transition-all duration-300 group"
           style={{
             width: 52, height: 52,
@@ -693,7 +691,7 @@ export function AIWorkerWidget({
 
       {/* Mobile FAB */}
       {isMobile && (
-        <button onClick={toggleOpen}
+        <button onClick={toggleOpen} aria-label={isOpen ? "Close AutoCity AI" : "Open AutoCity AI"} aria-expanded={isOpen}
           className="flex items-center justify-center rounded-2xl transition-all duration-300 group"
           style={{
             width: 52, height: 52,
@@ -716,7 +714,7 @@ export function AIWorkerWidget({
       {!isMobile && isOpen && (
         <div className="fixed bottom-[72px] right-5 z-50 flex flex-col rounded-2xl overflow-hidden"
           style={{
-            width: 390, height: 580,
+            width: 390, height: "min(580px, calc(100dvh - 90px))",
             background: th.panelBg,
             border:     `1px solid ${th.panelBorder}`,
             boxShadow:  `0 24px 64px ${th.panelShadow}`,

@@ -1,0 +1,55 @@
+.messages-container-height { height: calc(100dvh); height: calc(var(--vvh, 100dvh) - 2rem); }
+@media (min-width: 768px) { .messages-container-height { height: 100dvh; height: var(--vvh, 100dvh); } }
+
+/* ── Bubble animations ── */
+@keyframes msgEnterSent {
+  0%   { opacity:0; transform:translateY(18px) scale(0.88); }
+  60%  { opacity:1; transform:translateY(-3px) scale(1.02); }
+  80%  { transform:translateY(1px) scale(0.99); }
+  100% { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes msgEnterReceived {
+  0%   { opacity:0; transform:translateX(-14px) scale(0.88); }
+  60%  { opacity:1; transform:translateX(3px) scale(1.02); }
+  80%  { transform:translateX(-1px) scale(0.99); }
+  100% { opacity:1; transform:translateX(0) scale(1); }
+}
+.msg-enter-sent     { animation: msgEnterSent     0.32s cubic-bezier(0.34,1.56,0.64,1) both; }
+.msg-enter-received { animation: msgEnterReceived 0.32s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+@keyframes msgStagger { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+.msg-stagger { animation: msgStagger 0.25s ease-out both; }
+
+.bubble-pop { transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1); }
+.bubble-pop:active { transform: scale(0.96); }
+
+/* ── Bubble tails — received color driven by CSS variable ── */
+.bubble-tail-sent::after {
+  content:''; position:absolute; bottom:0; right:-6px;
+  border-left:7px solid #005C4B; border-top:6px solid transparent; border-bottom:0;
+  animation: tailAppear 0.2s ease-out both;
+}
+.bubble-tail-received::after {
+  content:''; position:absolute; bottom:0; left:-6px;
+  border-right:7px solid var(--ac-panel);
+  border-top:6px solid transparent; border-bottom:0;
+  animation: tailAppear 0.2s ease-out 0.05s both;
+}
+@keyframes tailAppear { from{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
+
+/* ── Typing indicator ── */
+@keyframes typingBounce {
+  0%,60%,100% { transform:translateY(0); opacity:0.4; }
+  30%          { transform:translateY(-6px); opacity:1; }
+}
+.typing-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#9ca3af; animation:typingBounce 1.2s ease-in-out infinite; }
+@keyframes typingBubbleIn { from{opacity:0;transform:translateY(10px) scale(0.9)} to{opacity:1;transform:translateY(0) scale(1)} }
+.typing-bubble { animation: typingBubbleIn 0.25s ease-out both; }
+
+/* ── Check pop ── */
+@keyframes checkPop { 0%{transform:scale(0) rotate(-20deg);opacity:0} 60%{transform:scale(1.3) rotate(5deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
+.check-pop { animation: checkPop 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Send button ── */
+@keyframes sendBtnAppear { from{transform:scale(0) rotate(-45deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+.send-btn-anim { animation: sendBtnAppear 0.2s cubic-bezier(0.34,1.56,0.64,1) both; }

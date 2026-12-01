@@ -69,25 +69,25 @@ interface User {
 const PaymentWarning = ({ total, paymentMethod, amountPaid, formatCurrency }: { total: number; paymentMethod: string; amountPaid: number; formatCurrency: (n: number) => string }) => {
   if (paymentMethod === "credit" && amountPaid === 0) return (
     <div className="p-3 bg-orange-500/10 border border-orange-500/20 rounded-xl mb-4">
-      <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-orange-400 mt-0.5 flex-shrink-0" /><div>
-        <p className="text-orange-400 text-sm font-semibold">Full Credit Purchase</p>
-        <p className="text-orange-300 text-xs mt-1">You'll need to record payments later to clear the balance.</p>
+      <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-ac-warning mt-0.5 flex-shrink-0" /><div>
+        <p className="text-ac-warning text-sm font-semibold">Full Credit Purchase</p>
+        <p className="text-ac-warning text-xs mt-1">You'll need to record payments later to clear the balance.</p>
       </div></div>
     </div>
   );
   if (amountPaid > 0 && amountPaid < total) return (
     <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl mb-4">
-      <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-blue-400 mt-0.5 flex-shrink-0" /><div>
-        <p className="text-blue-400 text-sm font-semibold">Partial Payment</p>
-        <p className="text-blue-300 text-xs mt-1">Paying {formatCurrency(amountPaid)} now. Balance of {formatCurrency(total - amountPaid)} will be on credit.</p>
+      <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-ac-info mt-0.5 flex-shrink-0" /><div>
+        <p className="text-ac-info text-sm font-semibold">Partial Payment</p>
+        <p className="text-ac-info text-xs mt-1">Paying {formatCurrency(amountPaid)} now. Balance of {formatCurrency(total - amountPaid)} will be on credit.</p>
       </div></div>
     </div>
   );
   if (amountPaid >= total && total > 0) return (
     <div className="p-3 bg-green-500/10 border border-green-500/20 rounded-xl mb-4">
-      <div className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-400 mt-0.5 flex-shrink-0" /><div>
-        <p className="text-green-400 text-sm font-semibold">Full Payment</p>
-        <p className="text-green-300 text-xs mt-1">Purchase will be fully paid with no outstanding balance.</p>
+      <div className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-ac-positive mt-0.5 flex-shrink-0" /><div>
+        <p className="text-ac-positive text-sm font-semibold">Full Payment</p>
+        <p className="text-ac-positive text-xs mt-1">Purchase will be fully paid with no outstanding balance.</p>
       </div></div>
     </div>
   );
@@ -155,7 +155,7 @@ export default function NewPurchasePage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:           isDark ? '#050505'                                                    : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     desktopHeaderBg:  isDark ? 'linear-gradient(135deg,var(--autocity-header-from-dark),var(--autocity-header-via-dark),var(--autocity-header-to-dark))'           : 'linear-gradient(135deg,var(--autocity-header-from-light),var(--autocity-header-via-light),var(--autocity-header-to-light))',
     desktopHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                                 : 'rgba(0,0,0,0.08)',
     headerTitle:      isDark ? '#ffffff'                                                    : 'var(--autocity-header-text-light)',
@@ -164,41 +164,41 @@ export default function NewPurchasePage() {
     headerStatBorder: isDark ? 'rgba(255,255,255,0.10)'                                    : 'var(--autocity-accent-20)',
     headerStatLabel:  isDark ? 'rgba(255,255,255,0.60)'                                    : 'var(--autocity-header-sub-light)',
     headerStatValue:  isDark ? '#ffffff'                                                    : 'var(--autocity-header-text-light)',
-    mobileHeaderBg:   isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'          : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
-    mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                                  : 'rgba(0,0,0,0.08)',
-    mobileHeaderTitle: isDark ? '#ffffff'                                                   : '#111827',
-    mobileHeaderSub:  isDark ? 'rgba(255,255,255,0.60)'                                    : '#6b7280',
-    mobileBtnBg:      isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    mobileBtnText:    isDark ? 'rgba(255,255,255,0.80)'                                    : '#374151',
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     cardBg:           isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    cardBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
+    cardBorder: 'var(--ac-border)',
     cardBorderHover:  isDark ? 'var(--autocity-accent-30)'                                      : 'var(--autocity-accent-25)',
-    itemBg:           isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.04)',
-    itemBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    textPrimary:      isDark ? '#ffffff'                                                    : '#111827',
-    textSecondary:    isDark ? '#9ca3af'                                                    : '#6b7280',
-    textMuted:        isDark ? '#6b7280'                                                    : '#9ca3af',
-    inputBg:          isDark ? 'rgba(255,255,255,0.05)'                                    : '#ffffff',
-    inputBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.12)',
-    inputText:        isDark ? '#ffffff'                                                    : '#111827',
-    inputPH:          isDark ? '#6b7280'                                                    : '#9ca3af',
+    itemBg: 'var(--ac-raised)',
+    itemBorder: 'var(--ac-border)',
+    textPrimary: 'var(--ac-text)',
+    textSecondary: 'var(--ac-muted)',
+    textMuted: 'var(--ac-muted)',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    inputPH: 'var(--ac-muted)',
     divider:          isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.06)',
     dividerStrong:    isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.10)',
     modalOverlay:     isDark ? 'rgba(0,0,0,0.80)'                                          : 'rgba(0,0,0,0.50)',
     modalBg:          isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'                   : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    modalTitle:       isDark ? '#ffffff'                                                    : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:     isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    modalCloseText:   isDark ? '#9ca3af'                                                    : '#6b7280',
-    summaryRowBorder: isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.06)',
-    summaryTopBorder: isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.10)',
+    modalCloseText: 'var(--ac-muted)',
+    summaryRowBorder: 'var(--ac-border)',
+    summaryTopBorder: 'var(--ac-border)',
     pctBtnBg:         isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    pctBtnBorder:     isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.10)',
-    pctBtnText:       isDark ? '#ffffff'                                                    : '#374151',
-    emptyIcon:        isDark ? '#4b5563'                                                    : '#d1d5db',
-    emptyText:        isDark ? '#9ca3af'                                                    : '#6b7280',
+    pctBtnBorder: 'var(--ac-border)',
+    pctBtnText: 'var(--ac-text)',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     cartBottomBg:     isDark ? 'rgba(10,10,10,0.50)'                                       : 'rgba(255,255,255,0.80)',
-    cartBottomBorder: isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
+    cartBottomBorder: 'var(--ac-border)',
   };
 
   const inputStyle = {
@@ -206,7 +206,7 @@ export default function NewPurchasePage() {
     border: `1px solid ${th.inputBorder}`,
     color: th.inputText,
   };
-  const inputClass = "focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/50 focus:border-[color:var(--autocity-accent-50)]";
+  const inputClass = "focus:outline-none focus:ring-2 focus:ring-ac-link focus:border-[color:var(--autocity-accent-50)]";
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -622,7 +622,7 @@ export default function NewPurchasePage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -642,7 +642,7 @@ export default function NewPurchasePage() {
                   title="Scan Invoice">
                   <ScanLine className="h-5 w-5" />
                 </button>
-                <button onClick={() => setShowCart(true)} className="relative p-2 rounded-lg bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white shadow-lg active:scale-95 transition-all">
+                <button onClick={() => setShowCart(true)} className="relative p-2 rounded-lg bg-ac-action text-ac-on-accent shadow-lg active:scale-95 transition-all">
                   <ShoppingCart className="h-5 w-5" />
                   {cart.length > 0 && (
                     <span className="absolute -top-1 -right-1 h-5 w-5 bg-green-500 rounded-full text-xs font-bold flex items-center justify-center">{cart.length}</span>
@@ -660,7 +660,7 @@ export default function NewPurchasePage() {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3" style={{ color: th.headerTitle }}>
-                  <ShoppingCart className="h-8 w-8 text-[color:var(--autocity-accent)]" />
+                  <ShoppingCart className="h-8 w-8 text-ac-link" />
                   New Purchase
                   
                 </h1>
@@ -683,7 +683,7 @@ export default function NewPurchasePage() {
                 </button>
                 {[
                   { label: 'Cart Items', value: cart.length, valueClass: '' },
-                  { label: 'Total Amount', value: formatCurrency(totals.total), valueClass: 'text-[color:var(--autocity-accent)]' },
+                  { label: 'Total Amount', value: formatCurrency(totals.total), valueClass: 'text-ac-link' },
                 ].map(stat => (
                   <div key={stat.label} className="backdrop-blur-sm rounded-xl px-6 py-3 border"
                     style={{ background: th.headerStatBg, borderColor: th.headerStatBorder }}>
@@ -717,7 +717,7 @@ export default function NewPurchasePage() {
               <div className="rounded-2xl shadow-lg p-4 md:p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold flex items-center" style={{ color: th.textPrimary }}>
-                    <Search className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />
+                    <Search className="h-5 w-5 mr-2 text-ac-link" />
                     Search Products
                     {productsLoading && <span className="ml-3 text-xs animate-pulse" style={{ color: th.textSecondary }}>Loading...</span>}
                   </h2>
@@ -741,7 +741,7 @@ export default function NewPurchasePage() {
                       <span className="hidden sm:inline">Scan</span>
                     </button>
                     <button onClick={async () => { await fetchNextSKU(); setShowAddProduct(true); }}
-                      className="flex items-center gap-2 px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-[color:var(--autocity-accent)] rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-all text-sm font-medium">
+                      className="flex items-center gap-2 px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-ac-link rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-all text-sm font-medium">
                       <Plus className="h-4 w-4" /><span className="hidden sm:inline">Add Product</span>
                     </button>
                   </div>
@@ -783,7 +783,7 @@ export default function NewPurchasePage() {
                       </select>
                     </div>
                     {hasProductFilters && (
-                      <button type="button" onClick={clearProductFilters} className="mt-3 text-xs text-[color:var(--autocity-accent)] hover:underline">Clear product filters</button>
+                      <button type="button" onClick={clearProductFilters} className="mt-3 text-xs text-ac-link hover:underline">Clear product filters</button>
                     )}
                   </div>
                 )}
@@ -795,7 +795,7 @@ export default function NewPurchasePage() {
                         <Search className="h-12 w-12 mx-auto mb-3" style={{ color: th.emptyIcon }} />
                         <p style={{ color: th.textSecondary }}>No products match the selected search and filters.</p>
                         <button onClick={async () => { await fetchNextSKU(); setShowAddProduct(true); }}
-                          className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-[color:var(--autocity-accent)] rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-all text-sm font-medium">
+                          className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-ac-link rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-all text-sm font-medium">
                           <Plus className="h-4 w-4" />Create New Product
                         </button>
                       </div>
@@ -821,7 +821,7 @@ export default function NewPurchasePage() {
                               {(product.yearFrom || product.yearTo) && <p className="text-[11px]" style={{ color: th.textSecondary }}>Years: {product.yearFrom || "—"} – {product.yearTo || "—"}</p>}
                             </div>
                             <div className="flex items-center justify-between pt-2 mt-2 border-t" style={{ borderColor: th.divider }}>
-                              <span className="text-[color:var(--autocity-accent)] font-bold">{formatCurrency(product.costPrice || product.sellingPrice)}</span>
+                              <span className="text-ac-link font-bold">{formatCurrency(product.costPrice || product.sellingPrice)}</span>
                               <div className="text-right">
                                 <span className="text-xs" style={{ color: th.textMuted }}>
                                   Stock: {formatProductQuantity(product.currentStock, product.unit)}
@@ -857,7 +857,7 @@ export default function NewPurchasePage() {
               {/* Desktop Cart */}
               <div className="hidden md:block rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <ShoppingCart className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Cart ({cart.length} items)
+                  <ShoppingCart className="h-5 w-5 mr-2 text-ac-link" />Cart ({cart.length} items)
                 </h2>
                 <div className="space-y-3 max-h-96 overflow-y-auto pr-2">
                   {cart.length === 0 ? (
@@ -896,7 +896,7 @@ export default function NewPurchasePage() {
                               )
                             )}
                           </div>
-                          <button onClick={() => removeFromCart(index)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all ml-2">
+                          <button aria-label="Remove item" onClick={() => removeFromCart(index)} className="p-2 rounded-lg bg-red-500/10 text-ac-negative hover:bg-red-500/20 transition-all ml-2">
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
@@ -937,7 +937,7 @@ export default function NewPurchasePage() {
               {/* Supplier */}
               <div className="rounded-2xl shadow-lg p-4 md:p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <Users className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Supplier
+                  <Users className="h-5 w-5 mr-2 text-ac-link" />Supplier
                 </h2>
                 <select value={selectedSupplier?._id ? String(selectedSupplier._id) : ""}
                   onChange={e => setSelectedSupplier(suppliers.find(s => s && s._id && String(s._id) === e.target.value) || null)}
@@ -955,7 +955,7 @@ export default function NewPurchasePage() {
                   </div>
                 )}
                 <button onClick={() => { setPendingSupplierKey(null); setShowAddSupplier(true); }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-[color:var(--autocity-accent-30)] text-[color:var(--autocity-accent)] rounded-xl hover:border-[color:var(--autocity-accent-50)] hover:bg-[color:var(--autocity-accent-05)] transition-all active:scale-95">
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-[color:var(--autocity-accent-30)] text-ac-link rounded-xl hover:border-[color:var(--autocity-accent-50)] hover:bg-[color:var(--autocity-accent-05)] transition-all active:scale-95">
                   <Plus className="h-4 w-4" /><span className="font-medium">Quick Add Supplier</span>
                 </button>
               </div>
@@ -963,7 +963,7 @@ export default function NewPurchasePage() {
               {/* Payment */}
               <div className="rounded-2xl shadow-lg p-4 md:p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <CreditCard className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Payment
+                  <CreditCard className="h-5 w-5 mr-2 text-ac-link" />Payment
                 </h2>
                 <div className="space-y-3">
                   <div>
@@ -977,7 +977,7 @@ export default function NewPurchasePage() {
                   </div>
                   <div>
                     <label className="text-sm mb-2 block" style={{ color: th.textSecondary }}>
-                      Amount Paid Now{paymentMethod === "credit" && <span className="text-orange-400 text-xs ml-2">(Leave 0 for full credit)</span>}
+                      Amount Paid Now{paymentMethod === "credit" && <span className="text-ac-warning text-xs ml-2">(Leave 0 for full credit)</span>}
                     </label>
                     <div className="relative">
                       <input type="number" value={amountPaid}
@@ -986,7 +986,7 @@ export default function NewPurchasePage() {
                         className={`w-full px-4 py-3 rounded-xl ${inputClass}`} style={inputStyle} />
                       {amountPaid < totals.total && totals.total > 0 && (
                         <button onClick={() => setAmountPaid(totals.total)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)] rounded-lg text-xs font-medium hover:bg-[color:var(--autocity-accent-20)] transition-all">
+                          className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)] text-ac-link rounded-lg text-xs font-medium hover:bg-[color:var(--autocity-accent-20)] transition-all">
                           Pay Full
                         </button>
                       )}
@@ -999,7 +999,7 @@ export default function NewPurchasePage() {
               {/* Summary */}
               <div className="rounded-2xl shadow-lg p-4 md:p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <Calculator className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Summary
+                  <Calculator className="h-5 w-5 mr-2 text-ac-link" />Summary
                 </h2>
                 <PaymentWarning total={totals.total} paymentMethod={paymentMethod} amountPaid={amountPaid} formatCurrency={formatCurrency} />
                 <div className="space-y-3">
@@ -1014,21 +1014,21 @@ export default function NewPurchasePage() {
                   ))}
                   <div className="flex justify-between items-center py-3 border-t" style={{ borderColor: th.summaryTopBorder }}>
                     <span className="font-bold text-lg" style={{ color: th.textPrimary }}>Total:</span>
-                    <span className="text-[color:var(--autocity-accent)] font-bold text-xl">{formatCurrency(totals.total)}</span>
+                    <span className="text-ac-link font-bold text-xl">{formatCurrency(totals.total)}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-t" style={{ borderColor: th.summaryRowBorder }}>
                     <span style={{ color: th.textSecondary }}>Paid:</span>
-                    <span className="text-green-400 font-semibold">{formatCurrency(totals.totalPaid)}</span>
+                    <span className="text-ac-positive font-semibold">{formatCurrency(totals.totalPaid)}</span>
                   </div>
                   <div className="flex justify-between items-center py-2">
                     <span className="font-semibold" style={{ color: th.textPrimary }}>Balance:</span>
-                    <span className={`font-bold ${totals.total - totals.totalPaid > 0 ? 'text-orange-400' : 'text-green-400'}`}>
+                    <span className={`font-bold ${totals.total - totals.totalPaid > 0 ? 'text-ac-warning' : 'text-ac-positive'}`}>
                       {formatCurrency(totals.total - totals.totalPaid)}
                     </span>
                   </div>
                 </div>
                 <button onClick={handleSubmit} disabled={loading || cart.length === 0 || !selectedSupplier}
-                  className="w-full mt-6 py-3 md:py-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg active:scale-95">
+                  className="w-full mt-6 py-3 md:py-4 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg active:scale-95">
                   {loading
                     ? <span className="flex items-center justify-center gap-2"><div className="animate-spin rounded-full h-5 w-5 border-2 border-white/30 border-t-white" />Processing...</span>
                     : <span className="flex items-center justify-center gap-2"><CheckCircle className="h-5 w-5" />Complete Purchase</span>
@@ -1065,9 +1065,9 @@ export default function NewPurchasePage() {
             <div className="rounded-2xl shadow-2xl max-w-md w-full border" style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex justify-between items-center px-4 md:px-6 py-4 border-b" style={{ borderColor: th.divider }}>
                 <h2 className="text-lg md:text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                  <Package className="h-5 w-5 text-[color:var(--autocity-accent)]" />Quick Add Category
+                  <Package className="h-5 w-5 text-ac-link" />Quick Add Category
                 </h2>
-                <button onClick={() => { setShowQuickAddCategory(false); setNewCategoryName(""); }}
+                <button aria-label="Close" onClick={() => { setShowQuickAddCategory(false); setNewCategoryName(""); }}
                   className="p-2 rounded-xl active:scale-95 transition-all" style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                   <X className="h-5 w-5 md:h-6 md:w-6" />
                 </button>
@@ -1085,7 +1085,7 @@ export default function NewPurchasePage() {
                   <button onClick={() => { setShowQuickAddCategory(false); setNewCategoryName(""); }}
                     className="px-4 py-2 rounded-xl transition-colors active:scale-95 border" style={{ borderColor: th.dividerStrong, color: th.textSecondary }}>Cancel</button>
                   <button onClick={handleQuickAddCategory}
-                    className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 transition-opacity active:scale-95">Add Category</button>
+                    className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-opacity active:scale-95">Add Category</button>
                 </div>
               </div>
             </div>
@@ -1099,9 +1099,9 @@ export default function NewPurchasePage() {
               style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: th.divider }}>
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                  <ShoppingCart className="h-5 w-5 text-[color:var(--autocity-accent)]" />Cart ({cart.length})
+                  <ShoppingCart className="h-5 w-5 text-ac-link" />Cart ({cart.length})
                 </h2>
-                <button onClick={() => setShowCart(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => setShowCart(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
               </div>
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -1141,7 +1141,7 @@ export default function NewPurchasePage() {
                             )
                           )}
                         </div>
-                        <button onClick={() => removeFromCart(index)} className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 active:scale-95 transition-all flex-shrink-0">
+                        <button aria-label="Remove item" onClick={() => removeFromCart(index)} className="p-2 rounded-lg bg-red-500/10 text-ac-negative hover:bg-red-500/20 active:scale-95 transition-all flex-shrink-0">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
@@ -1176,7 +1176,7 @@ export default function NewPurchasePage() {
                             </div>
                           </div>
                           <button onClick={() => setEditingItem(null)}
-                            className="w-full px-4 py-2 bg-green-500/10 border border-green-500/20 text-green-400 rounded-lg font-medium active:scale-95 transition-all flex items-center justify-center gap-2">
+                            className="w-full px-4 py-2 bg-green-500/10 border border-green-500/20 text-ac-positive rounded-lg font-medium active:scale-95 transition-all flex items-center justify-center gap-2">
                             <Save className="h-4 w-4" />Save Changes
                           </button>
                         </div>
@@ -1196,7 +1196,7 @@ export default function NewPurchasePage() {
                           </div>
                           <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: th.divider }}>
                             <button onClick={() => setEditingItem(item.productId)}
-                              className="px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg text-xs font-medium active:scale-95 transition-all flex items-center gap-1">
+                              className="px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 text-ac-info rounded-lg text-xs font-medium active:scale-95 transition-all flex items-center gap-1">
                               <Edit2 className="h-3 w-3" />Edit
                             </button>
                             <div className="text-right">
@@ -1214,10 +1214,10 @@ export default function NewPurchasePage() {
                 <div className="border-t p-4 backdrop-blur-xl" style={{ borderColor: th.cartBottomBorder, background: th.cartBottomBg }}>
                   <div className="flex items-center justify-between mb-3">
                     <span style={{ color: th.textSecondary }}>Total Amount:</span>
-                    <span className="text-[color:var(--autocity-accent)] font-bold text-xl">{formatCurrency(totals.total)}</span>
+                    <span className="text-ac-link font-bold text-xl">{formatCurrency(totals.total)}</span>
                   </div>
                   <button onClick={() => { setShowCart(false); setShowPayment(true); }}
-                    className="w-full py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold active:scale-95 transition-all shadow-lg">
+                    className="w-full py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold active:scale-95 transition-all shadow-lg">
                     Proceed to Payment
                   </button>
                 </div>
@@ -1233,7 +1233,7 @@ export default function NewPurchasePage() {
               style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Complete Purchase</h2>
-                <button onClick={() => setShowPayment(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => setShowPayment(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
               </div>
               <div className="space-y-4">
@@ -1252,7 +1252,7 @@ export default function NewPurchasePage() {
                     </div>
                   )}
                   <button onClick={() => { setShowPayment(false); setPendingSupplierKey(null); setShowAddSupplier(true); }}
-                    className="w-full mt-3 flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-[color:var(--autocity-accent-30)] text-[color:var(--autocity-accent)] rounded-xl hover:border-[color:var(--autocity-accent-50)] active:scale-95 transition-all">
+                    className="w-full mt-3 flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-[color:var(--autocity-accent-30)] text-ac-link rounded-xl hover:border-[color:var(--autocity-accent-50)] active:scale-95 transition-all">
                     <Plus className="h-4 w-4" /><span className="text-sm font-medium">Add New Supplier</span>
                   </button>
                 </div>
@@ -1267,7 +1267,7 @@ export default function NewPurchasePage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2" style={{ color: th.textSecondary }}>
-                    Amount Paid Now{paymentMethod === "credit" && <span className="text-orange-400 text-xs ml-2">(Leave 0 for full credit)</span>}
+                    Amount Paid Now{paymentMethod === "credit" && <span className="text-ac-warning text-xs ml-2">(Leave 0 for full credit)</span>}
                   </label>
                   <input type="number" value={amountPaid}
                     onChange={e => { const v = parseFloat(e.target.value) || 0; if (v > totals.total) { toast.error("Amount cannot exceed total"); setAmountPaid(totals.total); } else setAmountPaid(v); }}
@@ -1290,14 +1290,14 @@ export default function NewPurchasePage() {
                       </div>
                     ))}
                     <div className="flex justify-between pt-2 border-t font-semibold" style={{ borderColor: th.dividerStrong }}>
-                      <span style={{ color: th.textPrimary }}>Total:</span><span className="text-[color:var(--autocity-accent)]">{formatCurrency(totals.total)}</span>
+                      <span style={{ color: th.textPrimary }}>Total:</span><span className="text-ac-link">{formatCurrency(totals.total)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span style={{ color: th.textSecondary }}>Paid:</span><span className="text-green-400">{formatCurrency(totals.totalPaid)}</span>
+                      <span style={{ color: th.textSecondary }}>Paid:</span><span className="text-ac-positive">{formatCurrency(totals.totalPaid)}</span>
                     </div>
                     <div className="flex justify-between font-semibold">
                       <span style={{ color: th.textPrimary }}>Balance:</span>
-                      <span className={totals.total - totals.totalPaid > 0 ? 'text-orange-400' : 'text-green-400'}>
+                      <span className={totals.total - totals.totalPaid > 0 ? 'text-ac-warning' : 'text-ac-positive'}>
                         {formatCurrency(totals.total - totals.totalPaid)}
                       </span>
                     </div>
@@ -1308,7 +1308,7 @@ export default function NewPurchasePage() {
                     className="px-4 py-3 rounded-xl font-medium active:scale-95 transition-all border"
                     style={{ background: th.modalCloseBg, borderColor: th.dividerStrong, color: th.textSecondary }}>Back</button>
                   <button onClick={handleSubmit} disabled={loading || cart.length === 0 || !selectedSupplier}
-                    className="px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold hover:opacity-90 disabled:opacity-50 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
+                    className="px-4 py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 disabled:opacity-50 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
                     {loading
                       ? <><div className="animate-spin rounded-full h-4 w-4 border-2 border-white/30 border-t-white" />Processing...</>
                       : <><CheckCircle className="h-4 w-4" />Complete</>
@@ -1326,7 +1326,7 @@ export default function NewPurchasePage() {
             <div className="rounded-2xl shadow-2xl max-w-2xl w-full my-8 border transition-colors duration-500" style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex justify-between items-center px-6 py-4 border-b" style={{ borderColor: th.divider }}>
                 <h2 className="text-xl font-bold" style={{ color: th.modalTitle }}>Add Supplier</h2>
-                <button onClick={() => { setShowAddSupplier(false); setPendingSupplierKey(null); }} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => { setShowAddSupplier(false); setPendingSupplierKey(null); }} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-6 w-6" /></button>
               </div>
               <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
@@ -1342,7 +1342,7 @@ export default function NewPurchasePage() {
                   ].map(f => (
                     <div key={f.key} className={f.span ? 'md:col-span-2' : ''}>
                       <label className="block text-sm font-medium mb-2" style={{ color: th.textPrimary }}>
-                        {f.label}{f.required && <span className="text-[color:var(--autocity-accent)]"> *</span>}
+                        {f.label}{f.required && <span className="text-ac-link"> *</span>}
                       </label>
                       <input type={f.type}
                         value={(newSupplier as any)[f.key]}
@@ -1361,7 +1361,7 @@ export default function NewPurchasePage() {
                     className="flex-1 px-4 py-3 rounded-xl font-medium active:scale-95 transition-all border"
                     style={{ borderColor: th.dividerStrong, color: th.textSecondary }}>Cancel</button>
                   <button onClick={handleAddSupplier} disabled={supplierSaving}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 transition-all font-semibold shadow-lg active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="flex-1 px-4 py-3 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-all font-semibold shadow-lg active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
                     {supplierSaving ? "Adding..." : "Add Supplier"}
                   </button>
                 </div>

@@ -37,7 +37,7 @@ export default function CustomersPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? "#050505"                                          : "#f3f4f6",
+    pageBg:             "var(--ac-page)",
     headerBgFrom:       isDark ? "var(--autocity-header-from-dark)"                                          : "var(--autocity-header-from-light)",
     headerBgVia:        isDark ? "var(--autocity-header-via-dark)"                                          : "var(--autocity-header-via-light)",
     headerBgTo:         isDark ? "var(--autocity-header-to-dark)"                                          : "var(--autocity-header-to-light)",
@@ -50,35 +50,35 @@ export default function CustomersPage() {
     headerBtnText:      isDark ? "#ffffff"                                          : "#ffffff",
     headerBtnHover:     isDark ? "rgba(255,255,255,0.20)"                           : "var(--autocity-header-sub-light)",
     headerBtnBorder:    isDark ? "rgba(255,255,255,0.20)"                           : "var(--autocity-accent-20)",
-    mobileHdrBg:        isDark ? "linear-gradient(to br,#0A0A0A,#050505,#0A0A0A)"  : "linear-gradient(to br,#ffffff,#f9fafb,#ffffff)",
+    mobileHdrBg:        "var(--ac-panel)",
     mobileHdrBorder:    isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.08)",
     mobileHdrTitle:     isDark ? "#ffffff"                                          : "#111827",
     mobileHdrSub:       isDark ? "rgba(255,255,255,0.60)"                           : "#6b7280",
     mobileBtnBg:        isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.05)",
     mobileBtnText:      isDark ? "rgba(255,255,255,0.80)"                           : "#374151",
     mobileBtnHover:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    searchBg:           isDark ? "rgba(255,255,255,0.05)"                           : "#ffffff",
-    searchBorder:       isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.10)",
-    searchText:         isDark ? "#ffffff"                                          : "#111827",
-    searchPlaceholder:  isDark ? "rgba(255,255,255,0.40)"                           : "#9ca3af",
-    searchIcon:         isDark ? "rgba(255,255,255,0.40)"                           : "#9ca3af",
+    searchBg:           "var(--ac-raised)",
+    searchBorder:       "var(--ac-border)",
+    searchText:         "var(--ac-text)",
+    searchPlaceholder:  "var(--ac-muted)",
+    searchIcon:         "var(--ac-muted)",
     searchFocusBorder:  isDark ? "var(--autocity-accent-50)"                             : "var(--autocity-accent-40)",
     searchFocusRing:    isDark ? "var(--autocity-accent-50)"                             : "var(--autocity-accent-30)",
-    statCardBg:         isDark ? "linear-gradient(to br,#0A0A0A,#050505)"          : "#ffffff",
-    statCardBorder:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
+    statCardBg:         "var(--ac-panel)",
+    statCardBorder:     "var(--ac-border)",
     statIconBg:         isDark ? "var(--autocity-accent-10)"                             : "var(--autocity-accent-08)",
-    statLabel:          isDark ? "#9ca3af"                                          : "#6b7280",
-    statValue:          isDark ? "#ffffff"                                          : "#111827",
+    statLabel:          "var(--ac-muted)",
+    statValue:          "var(--ac-text)",
     statValueGreen:     isDark ? "#86efac"                                          : "#15803d",
     mainCardBg:         isDark ? "linear-gradient(to br,#0A0A0A,#050505)"          : "#ffffff",
     mainCardBorder:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    tblHdrBg:           isDark ? "#050505"                                          : "#f9fafb",
-    tblHdrText:         isDark ? "#cbd5e1"                                          : "#6b7280",
+    tblHdrBg:           "var(--ac-raised)",
+    tblHdrText:         "var(--ac-muted)",
     tblRowHover:        isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.02)",
-    tblRowBorder:       isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    tblCellName:        isDark ? "#ffffff"                                          : "#111827",
-    tblCellCode:        isDark ? "#64748b"                                          : "#9ca3af",
-    tblCellText:        isDark ? "#cbd5e1"                                          : "#374151",
+    tblRowBorder:       "var(--ac-border)",
+    tblCellName:        "var(--ac-text)",
+    tblCellCode:        "var(--ac-muted)",
+    tblCellText:        "var(--ac-muted)",
     iconRed:            isDark ? "var(--autocity-accent)"                                          : "#dc2626",
     iconBlue:           isDark ? "#60a5fa"                                          : "#2563eb",
     iconGreen:          isDark ? "#86efac"                                          : "#15803d",
@@ -91,7 +91,7 @@ export default function CustomersPage() {
     actionBtnRedBorder: isDark ? "rgba(239,68,68,0.20)"                             : "rgba(239,68,68,0.20)",
     actionBtnRedHover:  isDark ? "rgba(239,68,68,0.30)"                             : "rgba(239,68,68,0.08)",
     cardRowHover:       isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.02)",
-    cardBorder:         isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
+    cardBorder:         "var(--ac-border)",
     emptyIcon:          isDark ? "#475569"                                          : "#d1d5db",
     emptyText:          isDark ? "#9ca3af"                                          : "#6b7280",
     emptySubtext:       isDark ? "#64748b"                                          : "#9ca3af",
@@ -153,7 +153,7 @@ export default function CustomersPage() {
               style={{ background: th.islandBg, border: `1px solid ${th.islandBorder}` }}>
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <User className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                  <User className="h-3 w-3 text-ac-link" />
                   <span className="text-xs font-semibold" style={{ color: th.islandText }}>{filteredCustomers.length}</span>
                 </div>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }}></div>
@@ -246,7 +246,7 @@ export default function CustomersPage() {
           {/* Stats Card */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-6">
             {[
-              { icon: <User className="h-5 w-5 text-[color:var(--autocity-accent)]" />, label: "Total Customers", value: customers.length, bg: th.statIconBg },
+              { icon: <User className="h-5 w-5 text-ac-link" />, label: "Total Customers", value: customers.length, bg: th.statIconBg },
               { icon: <FileText className="h-5 w-5" style={{ color: th.iconGreen }} />, label: "Active", value: customers.length, color: th.statValueGreen, bg: isDark ? "rgba(34,197,94,0.10)" : "rgba(34,197,94,0.08)" },
               { icon: <Search className="h-5 w-5" style={{ color: th.iconBlue }} />, label: "Search Results", value: filteredCustomers.length, bg: isDark ? "rgba(59,130,246,0.10)" : "rgba(59,130,246,0.08)" },
             ].map((stat) => (

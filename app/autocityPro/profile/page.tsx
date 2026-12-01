@@ -39,7 +39,7 @@ const FieldCard = ({ label, children, th }: { label: string; children: React.Rea
   </div>
 );
 
-const SectionCard = ({ title, icon: Icon, iconColor = 'text-[color:var(--autocity-accent)]', children, action, th }: { title: string; icon: any; iconColor?: string; children: React.ReactNode; action?: React.ReactNode; th: any }) => (
+const SectionCard = ({ title, icon: Icon, iconColor = 'text-ac-link', children, action, th }: { title: string; icon: any; iconColor?: string; children: React.ReactNode; action?: React.ReactNode; th: any }) => (
   <div className="rounded-2xl p-4 md:p-6 shadow-xl transition-colors duration-500"
     style={{ background: `linear-gradient(135deg,${th.cardBgFrom},${th.cardBgTo})`, border: `1px solid ${th.cardBorder}` }}>
     <div className="flex items-center justify-between mb-4 md:mb-6">
@@ -68,9 +68,9 @@ export default function AdminProfilePage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:           isDark ? '#050505'                                              : '#f3f4f6',
+    pageBg:           'var(--ac-page)',
     // Mobile header
-    mobileHdrBg:      isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'     : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHdrBg:      'var(--ac-panel)',
     mobileHdrBorder:  isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
     mobileHdrTitle:   isDark ? '#ffffff'                                              : '#111827',
     mobileHdrSub:     isDark ? 'rgba(255,255,255,0.60)'                               : '#6b7280',
@@ -88,21 +88,21 @@ export default function AdminProfilePage() {
     badgeBorder:      isDark ? 'rgba(255,255,255,0.15)'                               : 'var(--autocity-accent-20)',
     badgeText:        isDark ? 'rgba(255,255,255,0.70)'                               : 'var(--autocity-header-text-light)',
     // Cards
-    cardBgFrom:       isDark ? '#0f172a'                                              : '#ffffff',
-    cardBgTo:         isDark ? '#1e293b'                                              : '#f9fafb',
-    cardBorder:       isDark ? '#334155'                                              : 'rgba(0,0,0,0.08)',
-    cardTitle:        isDark ? '#ffffff'                                              : '#111827',
+    cardBgFrom:       'var(--ac-panel)',
+    cardBgTo:         'var(--ac-raised)',
+    cardBorder:       'var(--ac-border)',
+    cardTitle:        'var(--ac-text)',
     cardSub:          isDark ? '#94a3b8'                                              : '#6b7280',
     // Info fields
     fieldBg:          isDark ? 'rgba(30,41,59,0.50)'                                  : 'rgba(0,0,0,0.03)',
     fieldBorder:      isDark ? '#334155'                                              : 'rgba(0,0,0,0.06)',
-    fieldLabel:       isDark ? '#94a3b8'                                              : '#9ca3af',
-    fieldValue:       isDark ? '#ffffff'                                              : '#111827',
+    fieldLabel:       'var(--ac-muted)',
+    fieldValue:       'var(--ac-text)',
     fieldDivider:     isDark ? '#334155'                                              : 'rgba(0,0,0,0.06)',
     // Edit inputs
-    inputBg:          isDark ? '#1e293b'                                              : '#f9fafb',
-    inputBorder:      isDark ? '#334155'                                              : 'rgba(0,0,0,0.10)',
-    inputText:        isDark ? '#ffffff'                                              : '#111827',
+    inputBg:          'var(--ac-raised)',
+    inputBorder:      'var(--ac-border)',
+    inputText:        'var(--ac-text)',
     inputPH:          isDark ? '#64748b'                                              : '#9ca3af',
     // Cancel button
     cancelBg:         isDark ? '#1e293b'                                              : 'rgba(0,0,0,0.04)',
@@ -112,15 +112,15 @@ export default function AdminProfilePage() {
     // Section dividers
     divider:          isDark ? '#334155'                                              : 'rgba(0,0,0,0.06)',
     // Password modal
-    modalBg:          isDark ? '#0f172a'                                              : '#ffffff',
-    modalBorder:      isDark ? '#334155'                                              : 'rgba(0,0,0,0.10)',
+    modalBg:          'var(--ac-panel)',
+    modalBorder:      'var(--ac-border)',
     modalHdrBg:       isDark ? 'var(--autocity-accent-30)'                                 : 'var(--autocity-header-from-light)',
     modalHdrBorder:   isDark ? '#334155'                                              : 'rgba(0,0,0,0.06)',
     modalHdrTitle:    isDark ? '#ffffff'                                              : 'var(--autocity-header-text-light)',
     modalLabel:       isDark ? '#d1d5db'                                              : '#374151',
-    modalInputBg:     isDark ? '#1e293b'                                              : '#f9fafb',
+    modalInputBg:     'var(--ac-raised)',
     modalInputBorder: isDark ? '#334155'                                              : 'rgba(0,0,0,0.10)',
-    modalInputText:   isDark ? '#ffffff'                                              : '#111827',
+    modalInputText:   'var(--ac-text)',
     modalToggleText:  isDark ? '#94a3b8'                                              : '#6b7280',
     modalReqBg:       isDark ? 'rgba(30,41,59,0.50)'                                  : 'rgba(0,0,0,0.03)',
     modalReqBorder:   isDark ? '#334155'                                              : 'rgba(0,0,0,0.06)',
@@ -268,8 +268,8 @@ export default function AdminProfilePage() {
                   <h2 className="text-lg md:text-xl font-bold mb-1" style={{ color: th.cardTitle }}>{user.firstName} {user.lastName}</h2>
                   <p className="text-sm mb-4" style={{ color: th.cardSub }}>@{user.username}</p>
                   <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] rounded-full mb-6">
-                    <Shield className="w-4 h-4 text-[color:var(--autocity-accent)]" />
-                    <span className="text-xs md:text-sm font-medium text-[color:var(--autocity-accent)] uppercase">{user.role}</span>
+                    <Shield className="w-4 h-4 text-ac-link" />
+                    <span className="text-xs md:text-sm font-medium text-ac-link uppercase">{user.role}</span>
                   </div>
                   <div className="flex items-center justify-center space-x-2 text-sm">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -285,7 +285,7 @@ export default function AdminProfilePage() {
                 <SectionCard th={th} title="Personal Information" icon={User}
                   action={!editMode && (
                     <button onClick={() => setEditMode(true)}
-                      className="px-3 py-1.5 md:px-4 md:py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] hover:opacity-90 text-white rounded-lg flex items-center space-x-2 transition-all text-sm active:scale-95">
+                      className="px-3 py-1.5 md:px-4 md:py-2 bg-ac-action hover:opacity-90 text-ac-on-accent rounded-lg flex items-center space-x-2 transition-all text-sm active:scale-95">
                       <Edit2 className="w-3 h-3 md:w-4 md:h-4" /><span className="hidden sm:inline">Edit Profile</span><span className="sm:hidden">Edit</span>
                     </button>
                   )}>

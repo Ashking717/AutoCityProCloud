@@ -243,20 +243,20 @@ export default function NewJournalVoucherPage() {
 
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
+      <div className="min-h-screen bg-ac-page">
         {/* Header */}
-        <div className="bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="bg-gradient-to-br from-[var(--autocity-header-from-light)] dark:from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-light)] dark:via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-light)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg">
           <div className="px-4 md:px-8 py-6 md:py-12">
             <div className="flex items-center gap-4 mb-4">
-              <button
+              <button aria-label="Go back"
                 onClick={() => router.back()}
-                className="p-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
+                className="p-2 rounded-xl bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text hover:bg-ac-panel transition-all"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-white">New Journal Voucher</h1>
-                <p className="text-white/80 mt-1">Create a new journal entry</p>
+                <h1 className="text-2xl md:text-3xl font-bold text-ac-text">New Journal Voucher</h1>
+                <p className="text-ac-muted mt-1">Create a new journal entry</p>
               </div>
             </div>
           </div>
@@ -264,31 +264,31 @@ export default function NewJournalVoucherPage() {
 
         <div className="px-4 md:px-8 py-6 max-w-7xl mx-auto">
           {/* Voucher Details Card */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl shadow-xl p-6 mb-6">
+          <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
             <div className="flex items-center gap-2 mb-6">
-              <FileText className="h-5 w-5 text-[color:var(--autocity-accent)]" />
-              <h2 className="text-xl font-bold text-white">Voucher Details</h2>
+              <FileText className="h-5 w-5 text-ac-link" />
+              <h2 className="text-xl font-bold text-ac-text">Voucher Details</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="journal-date" className="block text-sm font-medium text-slate-300 mb-2">
-                  Date <span className="text-red-400">*</span>
+                <label htmlFor="journal-date" className="block text-sm font-medium text-ac-text mb-2">
+                  Date <span className="text-ac-negative">*</span>
                 </label>
                 <div className="relative">
-                  <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
                   <input
                     id="journal-date"
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg text-white focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full pl-10 pr-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg text-ac-text focus:ring-2 focus:ring-ac-link focus:border-transparent"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="journal-ref" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="journal-ref" className="block text-sm font-medium text-ac-text mb-2">
                   Reference Number
                 </label>
                 <input
@@ -297,12 +297,12 @@ export default function NewJournalVoucherPage() {
                   value={referenceNumber}
                   onChange={(e) => setReferenceNumber(e.target.value)}
                   placeholder="Optional reference"
-                  className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg text-white placeholder-slate-500 focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg text-ac-text placeholder-ac-muted focus:ring-2 focus:ring-ac-link focus:border-transparent"
                 />
               </div>
 
               <div>
-                <label htmlFor="journal-type" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="journal-type" className="block text-sm font-medium text-ac-text mb-2">
                   Voucher Type
                 </label>
                 <input
@@ -310,14 +310,14 @@ export default function NewJournalVoucherPage() {
                   type="text"
                   value="Journal Entry"
                   disabled
-                  className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/10 rounded-lg text-slate-400 cursor-not-allowed"
+                  className="w-full px-3 py-2.5 bg-ac-raised border border-ac-border rounded-lg text-ac-muted cursor-not-allowed"
                 />
               </div>
             </div>
 
             <div className="mt-4">
-              <label htmlFor="journal-narration" className="block text-sm font-medium text-slate-300 mb-2">
-                Narration <span className="text-red-400">*</span>
+              <label htmlFor="journal-narration" className="block text-sm font-medium text-ac-text mb-2">
+                Narration <span className="text-ac-negative">*</span>
               </label>
               <textarea
                 id="journal-narration"
@@ -325,28 +325,28 @@ export default function NewJournalVoucherPage() {
                 onChange={(e) => setNarration(e.target.value)}
                 placeholder="Enter voucher narration..."
                 rows={3}
-                className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg text-white placeholder-slate-500 focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent resize-none"
+                className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg text-ac-text placeholder-ac-muted focus:ring-2 focus:ring-ac-link focus:border-transparent resize-none"
               />
             </div>
           </div>
 
-          <label className="block mb-6 text-white">Supplier (optional)
-            <select className="block w-full bg-slate-900 rounded p-3 mt-2" value={supplierId} onChange={e => setSupplierId(e.target.value)}>
+          <label className="block mb-6 text-ac-text">Supplier (optional)
+            <select className="block w-full bg-ac-panel rounded p-3 mt-2" value={supplierId} onChange={e => setSupplierId(e.target.value)}>
               <option value="">No supplier</option>
               {suppliers.map(supplier => <option key={supplier._id} value={supplier._id}>{supplier.name}</option>)}
             </select>
-            <span className="text-sm text-slate-400">Include Accounts Payable to debit or credit this supplier’s ledger.</span>
+            <span className="text-sm text-ac-muted">Include Accounts Payable to debit or credit this supplier’s ledger.</span>
           </label>
           {/* Journal Entries Card */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl shadow-xl p-6 mb-6">
+          <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-[color:var(--autocity-accent)]" />
-                <h2 className="text-xl font-bold text-white">Journal Entries</h2>
+                <BookOpen className="h-5 w-5 text-ac-link" />
+                <h2 className="text-xl font-bold text-ac-text">Journal Entries</h2>
               </div>
               <button
                 onClick={addEntry}
-                className="flex items-center gap-2 px-4 py-2 bg-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-strong)] text-white rounded-lg transition-all active:scale-95"
+                className="flex items-center gap-2 px-4 py-2 bg-ac-action hover:opacity-90 text-ac-on-accent rounded-lg transition-all active:scale-95"
               >
                 <Plus className="h-4 w-4" />
                 <span className="hidden md:inline">Add Entry</span>
@@ -355,23 +355,23 @@ export default function NewJournalVoucherPage() {
 
             {loadingAccounts ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-[color:var(--autocity-accent)]" />
+                <Loader2 className="h-8 w-8 animate-spin text-ac-link" />
               </div>
             ) : (
               <div className="space-y-4">
                 {entries.map((entry, index) => (
                   <div
                     key={entry.id}
-                    className="bg-[#050505] border border-white/10 rounded-xl p-4"
+                    className="bg-ac-panel border border-ac-border rounded-xl p-4"
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <span className="text-sm font-semibold text-slate-400">
+                      <span className="text-sm font-semibold text-ac-muted">
                         Entry {index + 1}
                       </span>
                       {entries.length > 2 && (
-                        <button
+                        <button aria-label="Remove entry"
                           onClick={() => removeEntry(entry.id)}
-                          className="p-1.5 rounded-lg bg-red-900/20 text-red-400 hover:bg-red-900/30 transition-colors"
+                          className="p-1.5 rounded-lg bg-red-500/10 text-ac-negative hover:bg-red-500/10 transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -380,14 +380,14 @@ export default function NewJournalVoucherPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                       <div className="lg:col-span-2">
-                        <label htmlFor={`journal-account-${entry.id}`} className="block text-xs font-medium text-slate-400 mb-2">
-                          Account <span className="text-red-400">*</span>
+                        <label htmlFor={`journal-account-${entry.id}`} className="block text-xs font-medium text-ac-muted mb-2">
+                          Account <span className="text-ac-negative">*</span>
                         </label>
                         <select
                           id={`journal-account-${entry.id}`}
                           value={entry.accountId}
                           onChange={(e) => updateEntry(entry.id, 'accountId', e.target.value)}
-                          className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                         >
                           <option value="">Select account...</option>
                           {accounts.map((account) => (
@@ -399,11 +399,11 @@ export default function NewJournalVoucherPage() {
                       </div>
 
                       <div>
-                        <label htmlFor={`journal-debit-${entry.id}`} className="block text-xs font-medium text-slate-400 mb-2">
+                        <label htmlFor={`journal-debit-${entry.id}`} className="block text-xs font-medium text-ac-muted mb-2">
                           Debit (QAR)
                         </label>
                         <div className="relative">
-                          <DollarSign className="absolute left-3 top-2 h-4 w-4 text-slate-400" />
+                          <DollarSign className="absolute left-3 top-2 h-4 w-4 text-ac-muted" />
                           <input
                             id={`journal-debit-${entry.id}`}
                             type="number"
@@ -412,17 +412,17 @@ export default function NewJournalVoucherPage() {
                             value={entry.debit || ''}
                             onChange={(e) => updateEntry(entry.id, 'debit', parseFloat(e.target.value) || 0)}
                             placeholder="0.00"
-                            className="w-full pl-9 pr-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                            className="w-full pl-9 pr-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor={`journal-credit-${entry.id}`} className="block text-xs font-medium text-slate-400 mb-2">
+                        <label htmlFor={`journal-credit-${entry.id}`} className="block text-xs font-medium text-ac-muted mb-2">
                           Credit (QAR)
                         </label>
                         <div className="relative">
-                          <DollarSign className="absolute left-3 top-2 h-4 w-4 text-slate-400" />
+                          <DollarSign className="absolute left-3 top-2 h-4 w-4 text-ac-muted" />
                           <input
                             id={`journal-credit-${entry.id}`}
                             type="number"
@@ -431,13 +431,13 @@ export default function NewJournalVoucherPage() {
                             value={entry.credit || ''}
                             onChange={(e) => updateEntry(entry.id, 'credit', parseFloat(e.target.value) || 0)}
                             placeholder="0.00"
-                            className="w-full pl-9 pr-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                            className="w-full pl-9 pr-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor={`journal-entry-narration-${entry.id}`} className="block text-xs font-medium text-slate-400 mb-2">
+                        <label htmlFor={`journal-entry-narration-${entry.id}`} className="block text-xs font-medium text-ac-muted mb-2">
                           Entry Narration
                         </label>
                         <input
@@ -446,7 +446,7 @@ export default function NewJournalVoucherPage() {
                           value={entry.narration}
                           onChange={(e) => updateEntry(entry.id, 'narration', e.target.value)}
                           placeholder="Optional"
-                          className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white text-sm placeholder-slate-500 focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm placeholder-ac-muted focus:ring-2 focus:ring-ac-link focus:border-transparent"
                         />
                       </div>
                     </div>
@@ -457,36 +457,36 @@ export default function NewJournalVoucherPage() {
           </div>
 
           {/* Totals Summary */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl shadow-xl p-6 mb-6">
+          <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center p-4 bg-[#050505] rounded-xl border border-white/5">
-                <p className="text-sm text-slate-400 mb-2">Total Debit</p>
-                <p className="text-2xl font-bold text-green-400">
+              <div className="text-center p-4 bg-ac-panel rounded-xl border border-ac-border">
+                <p className="text-sm text-ac-muted mb-2">Total Debit</p>
+                <p className="text-2xl font-bold text-ac-positive">
                   QAR {totalDebit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
 
-              <div className="text-center p-4 bg-[#050505] rounded-xl border border-white/5">
-                <p className="text-sm text-slate-400 mb-2">Total Credit</p>
-                <p className="text-2xl font-bold text-blue-400">
+              <div className="text-center p-4 bg-ac-panel rounded-xl border border-ac-border">
+                <p className="text-sm text-ac-muted mb-2">Total Credit</p>
+                <p className="text-2xl font-bold text-ac-info">
                   QAR {totalCredit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
 
-              <div className={`text-center p-4 rounded-xl border ${isBalanced ? 'bg-green-900/20 border-green-800/50' : 'bg-red-900/20 border-red-800/50'}`}>
-                <p className="text-sm text-slate-400 mb-2">Difference</p>
+              <div className={`text-center p-4 rounded-xl border ${isBalanced ? 'bg-green-500/10 border-green-500/30' : 'bg-red-500/10 border-red-500/30'}`}>
+                <p className="text-sm text-ac-muted mb-2">Difference</p>
                 <div className="flex items-center justify-center gap-2">
                   {isBalanced ? (
-                    <AlertCircle className="h-5 w-5 text-green-400" />
+                    <AlertCircle className="h-5 w-5 text-ac-positive" />
                   ) : (
-                    <AlertCircle className="h-5 w-5 text-red-400" />
+                    <AlertCircle className="h-5 w-5 text-ac-negative" />
                   )}
-                  <p className={`text-2xl font-bold ${isBalanced ? 'text-green-400' : 'text-red-400'}`}>
+                  <p className={`text-2xl font-bold ${isBalanced ? 'text-ac-positive' : 'text-ac-negative'}`}>
                     QAR {Math.abs(difference).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </p>
                 </div>
                 {isBalanced && (
-                  <p className="text-xs text-green-400 mt-1">✓ Balanced</p>
+                  <p className="text-xs text-ac-positive mt-1">✓ Balanced</p>
                 )}
               </div>
             </div>
@@ -497,14 +497,14 @@ export default function NewJournalVoucherPage() {
             <button
               onClick={() => router.back()}
               disabled={loading}
-              className="px-6 py-3 bg-[#0A0A0A] border border-white/10 text-white rounded-lg hover:bg-white/5 transition-all disabled:opacity-50"
+              className="px-6 py-3 bg-ac-panel border border-ac-border text-ac-text rounded-lg hover:bg-ac-raised transition-all disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               onClick={() => handleSubmit('draft')}
               disabled={loading}
-              className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="px-6 py-3 bg-ac-raised hover:bg-ac-panel text-ac-text rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -518,7 +518,7 @@ export default function NewJournalVoucherPage() {
             <button
               onClick={() => handleSubmit('posted')}
               disabled={loading || !isBalanced}
-              className="px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] hover:from-[var(--autocity-accent-strong)] hover:to-[var(--autocity-accent)] text-white rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

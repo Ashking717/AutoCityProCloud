@@ -89,9 +89,9 @@ function normaliseKey(raw: string): string {
 
 function confidenceBadge(c: "high" | "medium" | "low") {
   return {
-    high:   { bg:"bg-green-500/15",  text:"text-green-400",  border:"border-green-500/30",  label:"High" },
-    medium: { bg:"bg-yellow-500/15", text:"text-yellow-400", border:"border-yellow-500/30", label:"Med"  },
-    low:    { bg:"bg-red-500/15",    text:"text-red-400",    border:"border-red-500/30",    label:"Low"  },
+    high:   { bg:"bg-green-500/15",  text:"text-ac-positive",  border:"border-green-500/30",  label:"High" },
+    medium: { bg:"bg-yellow-500/15", text:"text-ac-warning", border:"border-yellow-500/30", label:"Med"  },
+    low:    { bg:"bg-red-500/15",    text:"text-ac-negative",    border:"border-red-500/30",    label:"Low"  },
   }[c];
 }
 
@@ -676,17 +676,17 @@ const handleParse = async () => {
   const th = {
     overlay:      isDark?"rgba(0,0,0,0.85)":"rgba(0,0,0,0.55)",
     modalBg:      isDark?"linear-gradient(180deg,#0D0D0D 0%,#080808 100%)":"linear-gradient(180deg,#ffffff 0%,#f8f9fa 100%)",
-    border:       isDark?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.08)",
-    textPrimary:  isDark?"#ffffff":"#111827",
-    textSecondary:isDark?"#9ca3af":"#6b7280",
-    textMuted:    isDark?"#6b7280":"#9ca3af",
-    inputBg:      isDark?"rgba(255,255,255,0.05)":"#ffffff",
-    inputBorder:  isDark?"rgba(255,255,255,0.10)":"rgba(0,0,0,0.12)",
-    itemBg:       isDark?"rgba(255,255,255,0.04)":"rgba(0,0,0,0.03)",
-    itemBorder:   isDark?"rgba(255,255,255,0.08)":"rgba(0,0,0,0.08)",
+    border: 'var(--ac-border)',
+    textPrimary: 'var(--ac-text)',
+    textSecondary: 'var(--ac-muted)',
+    textMuted: 'var(--ac-muted)',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    itemBg: 'var(--ac-raised)',
+    itemBorder: 'var(--ac-border)',
     itemBorderHover:isDark?"var(--autocity-accent-40)":"var(--autocity-accent-30)",
     divider:      isDark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)",
-    closeBg:      isDark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.06)",
+    closeBg: 'var(--ac-raised)',
     dropzoneBg:   isDark?"var(--autocity-accent-04)":"var(--autocity-accent-03)",
     dropzoneBorder:   isDark?"var(--autocity-accent-25)":"var(--autocity-accent-20)",
     dropzoneActiveBg: isDark?"var(--autocity-accent-10)":"var(--autocity-accent-07)",
@@ -701,11 +701,11 @@ const handleParse = async () => {
     vehicleBg:    isDark?"var(--autocity-accent-05)":"var(--autocity-accent-03)",
     vehicleBorder:isDark?"var(--autocity-accent-20)":"var(--autocity-accent-15)",
     searchModalBg:    isDark?"linear-gradient(180deg,#111111 0%,#090909 100%)":"linear-gradient(180deg,#ffffff 0%,#f8f9fa 100%)",
-    searchModalBorder:isDark?"rgba(255,255,255,0.12)":"rgba(0,0,0,0.10)",
+    searchModalBorder: 'var(--ac-border)',
   };
 
   const iS  = { background:th.inputBg, border:`1px solid ${th.inputBorder}`, color:th.textPrimary };
-  const iC  = "focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/40 focus:border-[color:var(--autocity-accent-50)] rounded-lg px-3 py-2 text-sm w-full";
+  const iC  = "focus:outline-none focus:ring-2 focus:ring-ac-link focus:border-[color:var(--autocity-accent-50)] rounded-lg px-3 py-2 text-sm w-full";
   const lbl = "text-[10px] mb-1 block font-medium";
 
   const visibleSteps: Step[] = ["upload","supplier","products","confirm"];
@@ -721,18 +721,18 @@ const handleParse = async () => {
         style={{background:isDragging?th.dropzoneActiveBg:th.dropzoneBg,borderColor:isDragging?"var(--autocity-accent)":th.dropzoneBorder,cursor:uploadedImages.length>=MAX_IMAGES?"not-allowed":"pointer"}}
       >
         <div className="flex flex-col items-center justify-center py-8 px-6 text-center">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-3" style={{background:"var(--autocity-accent-10)"}}><Image className="h-7 w-7 text-[color:var(--autocity-accent)]"/></div>
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-3" style={{background:"var(--autocity-accent-10)"}}><Image className="h-7 w-7 text-ac-link"/></div>
           <p className="font-semibold text-sm mb-1" style={{color:th.textPrimary}}>{uploadedImages.length===0?"Drop invoice images here":`Drop more images (${uploadedImages.length}/${MAX_IMAGES})`}</p>
           <p className="text-xs" style={{color:th.textSecondary}}>JPEG · PNG · WEBP · max 10MB each · up to {MAX_IMAGES} pages</p>
-          {uploadedImages.length<MAX_IMAGES&&<p className="text-[11px] mt-1.5 text-[color:var(--autocity-accent)]">Click to browse or drag &amp; drop</p>}
+          {uploadedImages.length<MAX_IMAGES&&<p className="text-[11px] mt-1.5 text-ac-link">Click to browse or drag &amp; drop</p>}
         </div>
         {isDragging&&<div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"><div className="scan-line" style={{background:"linear-gradient(transparent,var(--autocity-accent-40),transparent)"}}/></div>}
       </div>
       <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden" onChange={e=>{addImages(Array.from(e.target.files||[]));e.target.value="";}}/>
       <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={e=>{addImages(Array.from(e.target.files||[]));e.target.value="";}}/>
       <div className="grid grid-cols-2 gap-3">
-        <button onClick={e=>{e.stopPropagation();cameraInputRef.current?.click();}} disabled={uploadedImages.length>=MAX_IMAGES} className="flex items-center justify-center gap-2 py-3 rounded-xl border font-medium text-sm transition-all active:scale-95 disabled:opacity-40" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textPrimary}}><Camera className="h-4 w-4 text-[color:var(--autocity-accent)]"/>Take Photo</button>
-        <button onClick={e=>{e.stopPropagation();fileInputRef.current?.click();}} disabled={uploadedImages.length>=MAX_IMAGES} className="flex items-center justify-center gap-2 py-3 rounded-xl border font-medium text-sm transition-all active:scale-95 disabled:opacity-40" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textPrimary}}><FileImage className="h-4 w-4 text-[color:var(--autocity-accent)]"/>Upload Files</button>
+        <button onClick={e=>{e.stopPropagation();cameraInputRef.current?.click();}} disabled={uploadedImages.length>=MAX_IMAGES} className="flex items-center justify-center gap-2 py-3 rounded-xl border font-medium text-sm transition-all active:scale-95 disabled:opacity-40" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textPrimary}}><Camera className="h-4 w-4 text-ac-link"/>Take Photo</button>
+        <button onClick={e=>{e.stopPropagation();fileInputRef.current?.click();}} disabled={uploadedImages.length>=MAX_IMAGES} className="flex items-center justify-center gap-2 py-3 rounded-xl border font-medium text-sm transition-all active:scale-95 disabled:opacity-40" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textPrimary}}><FileImage className="h-4 w-4 text-ac-link"/>Upload Files</button>
       </div>
       {uploadedImages.length>0&&(
         <div className="space-y-2">
@@ -744,7 +744,7 @@ const handleParse = async () => {
             {(showAllPreviews?uploadedImages:uploadedImages.slice(0,3)).map((img,idx)=>(
               <div key={idx} className="relative rounded-xl overflow-hidden border group" style={{borderColor:th.itemBorder,aspectRatio:"4/3"}}>
                 <img src={img.preview} alt={`Page ${idx+1}`} className="w-full h-full object-cover"/>
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><button onClick={e=>{e.stopPropagation();removeImage(idx);}} className="p-1.5 rounded-full bg-red-500/80 text-white active:scale-95"><X className="h-3.5 w-3.5"/></button></div>
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><button aria-label="Remove image" onClick={e=>{e.stopPropagation();removeImage(idx);}} className="p-1.5 rounded-full bg-red-500/80 text-white active:scale-95"><X className="h-3.5 w-3.5"/></button></div>
                 <div className="absolute bottom-1 left-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-black/70 text-white">{idx+1}</div>
               </div>
             ))}
@@ -758,17 +758,17 @@ const handleParse = async () => {
           {showAllPreviews&&uploadedImages.length>3&&<button onClick={()=>setShowAllPreviews(false)} className="text-[11px] w-full text-center" style={{color:th.textMuted}}>Show less ↑</button>}
         </div>
       )}
-      {parseError&&<div className="flex items-start gap-3 p-4 rounded-xl border" style={{background:"rgba(239,68,68,0.08)",borderColor:"rgba(239,68,68,0.25)"}}><AlertCircle className="h-4 w-4 text-red-400 mt-0.5 flex-shrink-0"/><p className="text-sm text-red-400">{parseError}</p></div>}
+      {parseError&&<div className="flex items-start gap-3 p-4 rounded-xl border" style={{background:"rgba(239,68,68,0.08)",borderColor:"rgba(239,68,68,0.25)"}}><AlertCircle className="h-4 w-4 text-ac-negative mt-0.5 flex-shrink-0"/><p className="text-sm text-ac-negative">{parseError}</p></div>}
       <div className="p-4 rounded-xl border" style={{background:th.itemBg,borderColor:th.itemBorder}}>
-        <p className="text-xs font-semibold mb-2 flex items-center gap-1.5" style={{color:th.textSecondary}}><Zap className="h-3.5 w-3.5 text-[color:var(--autocity-accent)]"/>Tips for best results</p>
+        <p className="text-xs font-semibold mb-2 flex items-center gap-1.5" style={{color:th.textSecondary}}><Zap className="h-3.5 w-3.5 text-ac-link"/>Tips for best results</p>
         <ul className="space-y-1">
           {["Upload multiple pages of the same invoice together","Good lighting — avoid shadows and glare","Include part numbers for faster matching","Arabic invoices supported — names auto-translated"].map(tip=>(
-            <li key={tip} className="text-xs flex items-center gap-2" style={{color:th.textMuted}}><span className="w-1 h-1 rounded-full bg-[color:var(--autocity-accent)] flex-shrink-0"/>{tip}</li>
+            <li key={tip} className="text-xs flex items-center gap-2" style={{color:th.textMuted}}><span className="w-1 h-1 rounded-full bg-ac-action flex-shrink-0"/>{tip}</li>
           ))}
         </ul>
       </div>
       <button onClick={handleParse} disabled={uploadedImages.length===0}
-        className="w-full py-3.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+        className="w-full py-3.5 bg-ac-action text-ac-on-accent rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg">
         <ScanLine className="h-5 w-5"/>{uploadedImages.length>1?`Parse ${uploadedImages.length} Pages with AI`:"Parse Invoice with AI"}<ChevronRight className="h-4 w-4"/>
       </button>
     </div>
@@ -779,17 +779,17 @@ const handleParse = async () => {
       <div className="relative w-24 h-24">
         <div className="absolute inset-0 rounded-full border-2 border-[color:var(--autocity-accent-20)] animate-ping"/>
         <div className="absolute inset-2 rounded-full border-2 border-[color:var(--autocity-accent-30)] animate-ping" style={{animationDelay:"0.2s"}}/>
-        <div className="absolute inset-0 flex items-center justify-center rounded-full" style={{background:"var(--autocity-accent-08)",border:"2px solid var(--autocity-accent-30)"}}><ScanLine className="h-9 w-9 text-[color:var(--autocity-accent)] animate-pulse"/></div>
+        <div className="absolute inset-0 flex items-center justify-center rounded-full" style={{background:"var(--autocity-accent-08)",border:"2px solid var(--autocity-accent-30)"}}><ScanLine className="h-9 w-9 text-ac-link animate-pulse"/></div>
       </div>
       <div className="text-center space-y-2">
         <p className="text-lg font-bold" style={{color:th.textPrimary}}>Analysing Invoice…</p>
         <p className="text-sm" style={{color:th.textSecondary}}>{parsingProgress||"Claude Vision is reading your invoice"}</p>
       </div>
-      {uploadedImages.length>1&&<div className="flex items-center gap-2 flex-wrap justify-center">{uploadedImages.map((img,i)=><div key={i} className="w-10 h-10 rounded-lg overflow-hidden border-2 border-[color:var(--autocity-accent-40)] relative"><img src={img.preview} alt="" className="w-full h-full object-cover"/><div className="absolute inset-0 flex items-center justify-center bg-[color:var(--autocity-accent-20)]"><Loader2 className="h-4 w-4 text-[color:var(--autocity-accent)] animate-spin" style={{animationDelay:`${i*0.2}s`}}/></div></div>)}</div>}
+      {uploadedImages.length>1&&<div className="flex items-center gap-2 flex-wrap justify-center">{uploadedImages.map((img,i)=><div key={i} className="w-10 h-10 rounded-lg overflow-hidden border-2 border-[color:var(--autocity-accent-40)] relative"><img src={img.preview} alt="" className="w-full h-full object-cover"/><div className="absolute inset-0 flex items-center justify-center bg-[color:var(--autocity-accent-20)]"><Loader2 className="h-4 w-4 text-ac-link animate-spin" style={{animationDelay:`${i*0.2}s`}}/></div></div>)}</div>}
       <div className="w-full max-w-xs space-y-2.5">
         {["Reading invoice structure","Extracting line items","Translating to English if needed","Checking supplier memory for known items"].map((label,i)=>(
           <div key={label} className="flex items-center gap-3">
-            <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{background:"var(--autocity-accent-15)",border:"1px solid var(--autocity-accent-30)"}}><Loader2 className="h-3 w-3 text-[color:var(--autocity-accent)] animate-spin" style={{animationDelay:`${i*0.15}s`}}/></div>
+            <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{background:"var(--autocity-accent-15)",border:"1px solid var(--autocity-accent-30)"}}><Loader2 className="h-3 w-3 text-ac-link animate-spin" style={{animationDelay:`${i*0.15}s`}}/></div>
             <p className="text-xs" style={{color:th.textSecondary}}>{label}</p>
           </div>
         ))}
@@ -799,8 +799,8 @@ const handleParse = async () => {
 
   const renderSupplier = () => (
     <div className="p-6 space-y-5">
-      {result?.supplierName&&<div className="p-3 rounded-xl border flex items-start gap-3" style={{background:"var(--autocity-accent-06)",borderColor:"var(--autocity-accent-25)"}}><AlertCircle className="h-4 w-4 text-[color:var(--autocity-accent)] mt-0.5 flex-shrink-0"/><div><p className="text-xs font-semibold" style={{color:th.textPrimary}}>Detected from invoice</p><p className="text-sm font-bold text-[color:var(--autocity-accent)]">{result.supplierName}</p>{result.supplierPhone&&<p className="text-xs" style={{color:th.textSecondary}}>{result.supplierPhone}</p>}</div></div>}
-      {uploadedImages.length>1&&result&&<div className="p-3 rounded-xl border flex items-center gap-2" style={{background:"rgba(59,130,246,0.06)",borderColor:"rgba(59,130,246,0.20)"}}><Image className="h-4 w-4 text-blue-400 flex-shrink-0"/><p className="text-xs" style={{color:"#60a5fa"}}>{uploadedImages.length} pages merged — <strong>{result.items.length} unique items</strong> found</p></div>}
+      {result?.supplierName&&<div className="p-3 rounded-xl border flex items-start gap-3" style={{background:"var(--autocity-accent-06)",borderColor:"var(--autocity-accent-25)"}}><AlertCircle className="h-4 w-4 text-ac-link mt-0.5 flex-shrink-0"/><div><p className="text-xs font-semibold" style={{color:th.textPrimary}}>Detected from invoice</p><p className="text-sm font-bold text-ac-link">{result.supplierName}</p>{result.supplierPhone&&<p className="text-xs" style={{color:th.textSecondary}}>{result.supplierPhone}</p>}</div></div>}
+      {uploadedImages.length>1&&result&&<div className="p-3 rounded-xl border flex items-center gap-2" style={{background:"rgba(59,130,246,0.06)",borderColor:"rgba(59,130,246,0.20)"}}><Image className="h-4 w-4 text-ac-info flex-shrink-0"/><p className="text-xs" style={{color:"#60a5fa"}}>{uploadedImages.length} pages merged — <strong>{result.items.length} unique items</strong> found</p></div>}
       <div className="grid grid-cols-2 gap-2">
         {(["select","create"] as const).map(m=>(
           <button key={m} onClick={()=>setSupplierMode(m)} className="py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-all"
@@ -815,7 +815,7 @@ const handleParse = async () => {
             <option value="">— Choose a supplier —</option>
             {suppliers.map(s=><option key={s._id} value={String(s._id)}>{s.name} · {s.phone}</option>)}
           </select>
-          {selectedSupplier&&<div className="p-4 rounded-xl border" style={{background:th.matchedBg,borderColor:th.matchedBorder}}><div className="flex items-center gap-2 mb-1"><CheckCircle className="h-4 w-4 text-green-400"/><p className="font-semibold" style={{color:th.textPrimary}}>{selectedSupplier.name}</p></div><p className="text-xs" style={{color:th.textSecondary}}>{selectedSupplier.phone}</p>{selectedSupplier.email&&<p className="text-xs" style={{color:th.textMuted}}>{selectedSupplier.email}</p>}</div>}
+          {selectedSupplier&&<div className="p-4 rounded-xl border" style={{background:th.matchedBg,borderColor:th.matchedBorder}}><div className="flex items-center gap-2 mb-1"><CheckCircle className="h-4 w-4 text-ac-positive"/><p className="font-semibold" style={{color:th.textPrimary}}>{selectedSupplier.name}</p></div><p className="text-xs" style={{color:th.textSecondary}}>{selectedSupplier.phone}</p>{selectedSupplier.email&&<p className="text-xs" style={{color:th.textMuted}}>{selectedSupplier.email}</p>}</div>}
         </div>
       ):(
         <div className="space-y-3">
@@ -825,13 +825,13 @@ const handleParse = async () => {
             ))}
           </div>
           {selectedSupplier
-            ?<div className="p-3 rounded-xl border flex items-center gap-2" style={{background:th.matchedBg,borderColor:th.matchedBorder}}><CheckCircle className="h-4 w-4 text-green-400 flex-shrink-0"/><p className="text-sm" style={{color:th.textPrimary}}>Saved: <strong>{selectedSupplier.name}</strong></p></div>
+            ?<div className="p-3 rounded-xl border flex items-center gap-2" style={{background:th.matchedBg,borderColor:th.matchedBorder}}><CheckCircle className="h-4 w-4 text-ac-positive flex-shrink-0"/><p className="text-sm" style={{color:th.textPrimary}}>Saved: <strong>{selectedSupplier.name}</strong></p></div>
             :<button onClick={handleSaveNewSupplier} disabled={supplierSaving||!newSupplier.name} className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-40" style={{background:"var(--autocity-accent-12)",border:"1px solid var(--autocity-accent-30)",color:"var(--autocity-accent)"}}>{supplierSaving?<Loader2 className="h-4 w-4 animate-spin"/>:<Plus className="h-4 w-4"/>}Save & Use This Supplier</button>
           }
         </div>
       )}
       <button onClick={()=>setStep("products")} disabled={supplierMode==="create"&&!selectedSupplier}
-        className="w-full py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2">
+        className="w-full py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2">
         Continue to Products<ChevronRight className="h-4 w-4"/>
       </button>
       {!selectedSupplier&&<button onClick={()=>setStep("products")} className="w-full text-xs text-center py-1" style={{color:th.textMuted}}>Skip supplier for now →</button>}
@@ -843,7 +843,7 @@ const handleParse = async () => {
     const upd = (p: Partial<NewProductForm>) => updateNPF(idx, p);
     return (
       <div className="border-t mt-2 pt-3 space-y-3" style={{borderColor:"var(--autocity-accent-20)"}}>
-        <div className="flex items-center justify-between"><p className="text-xs font-bold text-[color:var(--autocity-accent)] flex items-center gap-1.5"><Package className="h-3.5 w-3.5"/>Save to Inventory</p><span className="text-[10px] px-2 py-0.5 rounded-full" style={{background:"var(--autocity-accent-10)",color:"var(--autocity-accent)"}}>Next SKU: {currentNextSKU}</span></div>
+        <div className="flex items-center justify-between"><p className="text-xs font-bold text-ac-link flex items-center gap-1.5"><Package className="h-3.5 w-3.5"/>Save to Inventory</p><span className="text-[10px] px-2 py-0.5 rounded-full" style={{background:"var(--autocity-accent-10)",color:"var(--autocity-accent)"}}>Next SKU: {currentNextSKU}</span></div>
         <div><label className={lbl} style={{color:th.textMuted}}>Product Name *</label><input value={f.name} onChange={e=>upd({name:e.target.value})} style={iS} className={iC} placeholder="Product name (English)"/></div>
         <div><label className={lbl} style={{color:th.textMuted}}>Description</label><textarea value={f.description} onChange={e=>upd({description:e.target.value})} rows={2} style={{...iS,resize:"none"}} className={iC} placeholder="Optional"/></div>
         <div className="grid grid-cols-2 gap-2">
@@ -854,13 +854,13 @@ const handleParse = async () => {
                 <option value="">{categoriesLoading?"Loading…":"Select category…"}</option>
                 {categories.map((c:any)=><option key={c._id} value={String(c._id)}>{c.name}</option>)}
               </select>
-              <button onClick={()=>{setShowAddCategory(v=>!v);setNewCategoryName("");}} className="px-2 rounded-lg flex-shrink-0 active:scale-95" style={{background:"var(--autocity-accent-10)",border:"1px solid var(--autocity-accent-25)",color:"var(--autocity-accent)"}}><Plus className="h-3.5 w-3.5"/></button>
+              <button aria-label="Toggle new category" onClick={()=>{setShowAddCategory(v=>!v);setNewCategoryName("");}} className="px-2 rounded-lg flex-shrink-0 active:scale-95" style={{background:"var(--autocity-accent-10)",border:"1px solid var(--autocity-accent-25)",color:"var(--autocity-accent)"}}><Plus className="h-3.5 w-3.5"/></button>
             </div>
             {showAddCategory&&(
               <div className="mt-1.5 flex gap-1.5">
                 <input value={newCategoryName} onChange={e=>setNewCategoryName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")handleAddCategory();if(e.key==="Escape")setShowAddCategory(false);}} style={iS} className={`${iC} flex-1`} placeholder="New category name…" autoFocus/>
                 <button onClick={handleAddCategory} disabled={savingCategory||!newCategoryName.trim()} className="px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 active:scale-95 disabled:opacity-40 flex-shrink-0" style={{background:"var(--autocity-accent-15)",border:"1px solid var(--autocity-accent-30)",color:"var(--autocity-accent)"}}>{savingCategory?<Loader2 className="h-3.5 w-3.5 animate-spin"/>:<CheckCircle className="h-3.5 w-3.5"/>}{savingCategory?"":"Save"}</button>
-                <button onClick={()=>setShowAddCategory(false)} className="px-2 rounded-lg active:scale-95 flex-shrink-0" style={{background:th.itemBg,border:`1px solid ${th.itemBorder}`,color:th.textMuted}}><X className="h-3.5 w-3.5"/></button>
+                <button aria-label="Close" onClick={()=>setShowAddCategory(false)} className="px-2 rounded-lg active:scale-95 flex-shrink-0" style={{background:th.itemBg,border:`1px solid ${th.itemBorder}`,color:th.textMuted}}><X className="h-3.5 w-3.5"/></button>
               </div>
             )}
           </div>
@@ -872,7 +872,7 @@ const handleParse = async () => {
         </div>
         <div className="flex items-center gap-2.5 p-3 rounded-xl border" style={{background:th.vehicleBg,borderColor:th.vehicleBorder}}>
           <input type="checkbox" id={`veh-${idx}`} checked={f.isVehicle} onChange={e=>upd({isVehicle:e.target.checked})} className="h-4 w-4 accent-[var(--autocity-accent)]"/>
-          <label htmlFor={`veh-${idx}`} className="text-xs font-medium flex items-center gap-1.5 cursor-pointer" style={{color:th.textPrimary}}><Car className="h-3.5 w-3.5 text-[color:var(--autocity-accent)]"/>Vehicle or vehicle part</label>
+          <label htmlFor={`veh-${idx}`} className="text-xs font-medium flex items-center gap-1.5 cursor-pointer" style={{color:th.textPrimary}}><Car className="h-3.5 w-3.5 text-ac-link"/>Vehicle or vehicle part</label>
         </div>
         {f.isVehicle&&(
           <div className="p-3 rounded-xl border space-y-2.5" style={{background:th.vehicleBg,borderColor:th.vehicleBorder}}>
@@ -897,9 +897,9 @@ const handleParse = async () => {
           <div><label className={lbl} style={{color:th.textMuted}}>Min Stock</label><input type="number" value={f.minStock} onChange={e=>upd({minStock:parseFloat(e.target.value)||0})} min={0} style={iS} className={iC}/></div>
           <div><label className={lbl} style={{color:th.textMuted}}>Max Stock</label><input type="number" value={f.maxStock} onChange={e=>upd({maxStock:parseFloat(e.target.value)||0})} min={0} style={iS} className={iC}/></div>
         </div>
-        <div className="flex items-start gap-2 p-2.5 rounded-lg" style={{background:"rgba(59,130,246,0.06)",border:"1px solid rgba(59,130,246,0.15)"}}><AlertCircle className="h-3.5 w-3.5 text-blue-400 flex-shrink-0 mt-0.5"/><p className="text-[10px]" style={{color:"#60a5fa"}}>Product created with <strong>0 opening stock</strong>. Stock added automatically when purchase is confirmed.</p></div>
+        <div className="flex items-start gap-2 p-2.5 rounded-lg" style={{background:"rgba(59,130,246,0.06)",border:"1px solid rgba(59,130,246,0.15)"}}><AlertCircle className="h-3.5 w-3.5 text-ac-info flex-shrink-0 mt-0.5"/><p className="text-[10px]" style={{color:"#60a5fa"}}>Product created with <strong>0 opening stock</strong>. Stock added automatically when purchase is confirmed.</p></div>
         <button onClick={()=>handleSaveNewProduct(idx)} disabled={enrichedItems[idx].saving||!f.name.trim()}
-          className="w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-40" style={{background:"linear-gradient(135deg,var(--autocity-accent),var(--autocity-accent-strong))",color:"#fff"}}>
+          className="w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-40" style={{background:"var(--ac-action)",color:"#fff"}}>
           {enrichedItems[idx].saving?<><Loader2 className="h-4 w-4 animate-spin"/>Saving…</>:<><CheckCircle className="h-4 w-4"/>Save to Inventory & Use</>}
         </button>
       </div>
@@ -913,14 +913,14 @@ const handleParse = async () => {
       <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-sm" style={{background:"rgba(0,0,0,0.75)"}} onClick={e=>{if(e.target===e.currentTarget)closeProductSearch();}}>
         <div className="w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col overflow-hidden" style={{background:th.searchModalBg,borderColor:th.searchModalBorder,maxHeight:"80vh"}}>
           <div className="flex items-center justify-between px-5 py-4 border-b flex-shrink-0" style={{borderColor:th.divider}}>
-            <div><h3 className="font-bold text-base flex items-center gap-2" style={{color:th.textPrimary}}><Search className="h-4 w-4 text-[color:var(--autocity-accent)]"/>Link to Inventory Product</h3><p className="text-xs mt-0.5 truncate max-w-xs" style={{color:th.textSecondary}}>For: <span className="font-medium" style={{color:th.textPrimary}}>{item.resolvedName||item.name||"(unnamed)"}</span></p></div>
-            <button onClick={closeProductSearch} className="p-2 rounded-xl active:scale-95 flex-shrink-0" style={{background:th.closeBg,color:th.textSecondary}}><X className="h-5 w-5"/></button>
+            <div><h3 className="font-bold text-base flex items-center gap-2" style={{color:th.textPrimary}}><Search className="h-4 w-4 text-ac-link"/>Link to Inventory Product</h3><p className="text-xs mt-0.5 truncate max-w-xs" style={{color:th.textSecondary}}>For: <span className="font-medium" style={{color:th.textPrimary}}>{item.resolvedName||item.name||"(unnamed)"}</span></p></div>
+            <button aria-label="Close" onClick={closeProductSearch} className="p-2 rounded-xl active:scale-95 flex-shrink-0" style={{background:th.closeBg,color:th.textSecondary}}><X className="h-5 w-5"/></button>
           </div>
           <div className="px-5 py-3 border-b flex-shrink-0" style={{borderColor:th.divider}}>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{color:th.textMuted}}/>
-              <input ref={searchInputRef} type="text" value={productSearchTerm} onChange={e=>setProductSearchTerm(e.target.value)} placeholder="Search by name, SKU, part number, make, model…" className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/40" style={iS}/>
-              {productSearchTerm&&<button onClick={()=>setProductSearchTerm("")} className="absolute right-3 top-1/2 -translate-y-1/2" style={{color:th.textMuted}}><X className="h-3.5 w-3.5"/></button>}
+              <input ref={searchInputRef} type="text" value={productSearchTerm} onChange={e=>setProductSearchTerm(e.target.value)} placeholder="Search by name, SKU, part number, make, model…" className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ac-link" style={iS}/>
+              {productSearchTerm&&<button aria-label="Clear product search" onClick={()=>setProductSearchTerm("")} className="absolute right-3 top-1/2 -translate-y-1/2" style={{color:th.textMuted}}><X className="h-3.5 w-3.5"/></button>}
             </div>
             {productSearchTerm.length===1&&<p className="text-xs mt-1.5" style={{color:th.textMuted}}>Type 1 more character…</p>}
           </div>
@@ -939,10 +939,10 @@ const handleParse = async () => {
                     style={{background:th.itemBg,borderColor:th.itemBorder}}
                     onMouseEnter={e=>e.currentTarget.style.borderColor=th.itemBorderHover}
                     onMouseLeave={e=>e.currentTarget.style.borderColor=th.itemBorder}>
-                    <div className="flex items-start justify-between gap-2 mb-1.5"><div className="flex-1 min-w-0"><h4 className="font-semibold text-sm truncate" style={{color:th.textPrimary}}>{product.name}</h4><p className="text-xs mt-0.5" style={{color:th.textSecondary}}>SKU: {product.sku}{product.partNumber&&<span className="ml-2">· Part #: {product.partNumber}</span>}</p></div><Link className="h-4 w-4 text-[color:var(--autocity-accent)] flex-shrink-0 mt-0.5"/></div>
+                    <div className="flex items-start justify-between gap-2 mb-1.5"><div className="flex-1 min-w-0"><h4 className="font-semibold text-sm truncate" style={{color:th.textPrimary}}>{product.name}</h4><p className="text-xs mt-0.5" style={{color:th.textSecondary}}>SKU: {product.sku}{product.partNumber&&<span className="ml-2">· Part #: {product.partNumber}</span>}</p></div><Link className="h-4 w-4 text-ac-link flex-shrink-0 mt-0.5"/></div>
                     {(product.carMake||product.carModel)&&<p className="text-xs truncate mb-1" style={{color:th.textSecondary}}>{product.carMake} {product.carModel}{product.yearFrom&&` · ${product.yearFrom}–${product.yearTo||"present"}`}</p>}
                     {product.color&&<p className="text-[11px]" style={{color:th.textSecondary}}>Color: {product.color}</p>}
-                    <div className="flex items-center justify-between pt-2 mt-1.5 border-t" style={{borderColor:th.divider}}><span className="text-[color:var(--autocity-accent)] font-bold text-sm">{product.costPrice?.toFixed(2)||"0.00"}</span><span className="text-xs" style={{color:th.textMuted}}>Stock: {product.currentStock}</span></div>
+                    <div className="flex items-center justify-between pt-2 mt-1.5 border-t" style={{borderColor:th.divider}}><span className="text-ac-link font-bold text-sm">{product.costPrice?.toFixed(2)||"0.00"}</span><span className="text-xs" style={{color:th.textMuted}}>Stock: {product.currentStock}</span></div>
                   </div>
                 ))}
                 {filteredSearchProducts.length>=50&&<p className="text-center text-xs py-2" style={{color:th.textMuted}}>Showing first 50 — refine your search</p>}
@@ -950,7 +950,7 @@ const handleParse = async () => {
             )}
           </div>
           <div className="px-5 py-3 border-t flex-shrink-0" style={{borderColor:th.divider}}>
-            <p className="text-xs text-center" style={{color:th.textMuted}}>Can&apos;t find it? <button onClick={()=>{closeProductSearch();updateItem(productSearchIdx,{newProductExpanded:true});}} className="text-[color:var(--autocity-accent)] font-medium underline underline-offset-2">Create a new product instead</button></p>
+            <p className="text-xs text-center" style={{color:th.textMuted}}>Can&apos;t find it? <button onClick={()=>{closeProductSearch();updateItem(productSearchIdx,{newProductExpanded:true});}} className="text-ac-link font-medium underline underline-offset-2">Create a new product instead</button></p>
           </div>
         </div>
       </div>
@@ -969,7 +969,7 @@ const handleParse = async () => {
     return (
       <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 backdrop-blur-sm" style={{background:"rgba(0,0,0,0.82)"}}>
         <div className="w-full max-w-sm rounded-2xl border shadow-2xl overflow-hidden" style={{background:th.searchModalBg,borderColor:th.searchModalBorder}}>
-          <div className="px-5 py-4 border-b" style={{borderColor:th.divider}}><h3 className="font-bold text-base flex items-center gap-2" style={{color:th.textPrimary}}><AlertTriangle className="h-4 w-4 text-yellow-400"/>Part Number Conflict</h3><p className="text-xs mt-1 leading-relaxed" style={{color:th.textSecondary}}>Two different part numbers found for <span className="font-semibold" style={{color:th.textPrimary}}>{product.name}</span>. Which one should be used?</p></div>
+          <div className="px-5 py-4 border-b" style={{borderColor:th.divider}}><h3 className="font-bold text-base flex items-center gap-2" style={{color:th.textPrimary}}><AlertTriangle className="h-4 w-4 text-ac-warning"/>Part Number Conflict</h3><p className="text-xs mt-1 leading-relaxed" style={{color:th.textSecondary}}>Two different part numbers found for <span className="font-semibold" style={{color:th.textPrimary}}>{product.name}</span>. Which one should be used?</p></div>
           <div className="p-5 space-y-3">
             <button onClick={()=>choose(invoicePN,true)} className="w-full text-left p-4 rounded-xl border transition-all active:scale-[0.98]" style={{background:"var(--autocity-accent-06)",borderColor:"var(--autocity-accent-35)"}}><p className="text-[10px] font-bold uppercase tracking-wide mb-1.5" style={{color:"var(--autocity-accent)"}}>From Invoice / Bill</p><p className="font-bold text-sm font-mono" style={{color:th.textPrimary}}>{invoicePN}</p><p className="text-[11px] mt-1.5" style={{color:th.textMuted}}>Use this &amp; update the inventory record</p></button>
             <button onClick={()=>choose(existingPN,false)} className="w-full text-left p-4 rounded-xl border transition-all active:scale-[0.98]" style={{background:"rgba(34,197,94,0.06)",borderColor:"rgba(34,197,94,0.35)"}}><p className="text-[10px] font-bold uppercase tracking-wide mb-1.5" style={{color:"#4ade80"}}>From Inventory</p><p className="font-bold text-sm font-mono" style={{color:th.textPrimary}}>{existingPN}</p><p className="text-[11px] mt-1.5" style={{color:th.textMuted}}>Keep existing inventory part number unchanged</p></button>
@@ -984,19 +984,19 @@ const handleParse = async () => {
     <div className="flex flex-col min-h-0">
       <div className="px-6 py-3 border-b flex items-center justify-between gap-3 flex-wrap" style={{borderColor:th.divider}}>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full border bg-green-500/15 text-green-400 border-green-500/30">✓ {matchedCount} matched</span>
+          <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full border bg-green-500/15 text-ac-positive border-green-500/30">✓ {matchedCount} matched</span>
           {fromMemCount>0&&<span className="text-[10px] font-semibold px-2.5 py-1 rounded-full border flex items-center gap-1" style={{background:"rgba(139,92,246,0.12)",borderColor:"rgba(139,92,246,0.35)",color:"#a78bfa"}}><Brain className="h-3 w-3"/>{fromMemCount} memory</span>}
-          {newCount>0&&<span className="text-[10px] font-semibold px-2.5 py-1 rounded-full border bg-red-500/15 text-red-400 border-red-500/30">+ {newCount} new</span>}
+          {newCount>0&&<span className="text-[10px] font-semibold px-2.5 py-1 rounded-full border bg-red-500/15 text-ac-negative border-red-500/30">+ {newCount} new</span>}
           {result?.invoiceNumber&&<span className="text-xs font-mono px-2.5 py-1 rounded-full border" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textMuted}}>{result.invoiceNumber}</span>}
         </div>
         <button onClick={()=>setStep("supplier")} className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg border" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textSecondary}}><RotateCcw className="h-3 w-3"/>Back</button>
       </div>
-      {result?.warnings?.length?<div className="mx-6 mt-3 p-3 rounded-xl border" style={{background:"rgba(251,191,36,0.06)",borderColor:"rgba(251,191,36,0.25)"}}><div className="flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-yellow-400 flex-shrink-0 mt-0.5"/><div className="space-y-0.5">{result.warnings.map((w,i)=><p key={i} className="text-xs text-yellow-300">{w}</p>)}</div></div></div>:null}
+      {result?.warnings?.length?<div className="mx-6 mt-3 p-3 rounded-xl border" style={{background:"rgba(251,191,36,0.06)",borderColor:"rgba(251,191,36,0.25)"}}><div className="flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-ac-warning flex-shrink-0 mt-0.5"/><div className="space-y-0.5">{result.warnings.map((w,i)=><p key={i} className="text-xs text-ac-warning">{w}</p>)}</div></div></div>:null}
       <div className="mx-6 mt-3 flex items-center gap-4 text-[10px] flex-wrap" style={{color:th.textMuted}}>
         <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-400 inline-block"/>Matched</span>
         <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-purple-400 inline-block"/>Memory</span>
         <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-400 inline-block"/>Manual</span>
-        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[color:var(--autocity-accent)] inline-block"/>New</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-ac-action inline-block"/>New</span>
       </div>
       <div className="flex-1 overflow-y-auto px-6 py-3 space-y-3" style={{maxHeight:"420px"}}>
         {enrichedItems.map((item,idx)=>{
@@ -1009,25 +1009,25 @@ const handleParse = async () => {
               <div className="px-3 pt-3 flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${item.fromMemory?"bg-purple-400":item.linkStatus==="matched"?"bg-green-400":item.linkStatus==="manual"?"bg-blue-400":"bg-[color:var(--autocity-accent)]"}`}/>
+                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${item.fromMemory?"bg-purple-400":item.linkStatus==="matched"?"bg-green-400":item.linkStatus==="manual"?"bg-blue-400":"bg-ac-action"}`}/>
                     {item.isEditing
                       ?<input value={item.resolvedName} onChange={e=>updateItem(idx,{resolvedName:e.target.value,newProductForm:{...item.newProductForm,name:e.target.value}})} style={iS} className={`${iC} font-semibold`} placeholder="Product name"/>
                       :<span className="text-sm font-semibold truncate" style={{color:th.textPrimary}}>{item.resolvedName||<span style={{color:th.textMuted}}>(unnamed)</span>}</span>
                     }
                     <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${badge.bg} ${badge.text} ${badge.border}`}>{badge.label}</span>
                     {item.fromMemory&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5" style={{background:"rgba(139,92,246,0.15)",border:"1px solid rgba(139,92,246,0.35)",color:"#a78bfa"}}><Brain className="h-2.5 w-2.5"/>Memory</span>}
-                    {!item.fromMemory&&item.linkStatus==="matched"&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400">✓ Matched</span>}
-                    {item.linkStatus==="manual"&&!item.fromMemory&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">⚡ Linked</span>}
-                    {item.linkStatus==="new"&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)]">+ New</span>}
-                    {item.savedProduct&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400">✓ Saved</span>}
+                    {!item.fromMemory&&item.linkStatus==="matched"&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-ac-positive">✓ Matched</span>}
+                    {item.linkStatus==="manual"&&!item.fromMemory&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-ac-info">⚡ Linked</span>}
+                    {item.linkStatus==="new"&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)] text-ac-link">+ New</span>}
+                    {item.savedProduct&&<span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-ac-positive">✓ Saved</span>}
                   </div>
                   {item.resolvedPartNumber&&!item.isEditing&&<p className="text-[11px] font-mono ml-3.5" style={{color:th.textMuted}}>Part #: {item.resolvedPartNumber}</p>}
                   {item.matchedProduct&&!item.isEditing&&<p className="text-[10px] ml-3.5" style={{color:th.textMuted}}>SKU: {item.matchedProduct.sku}{item.matchedProduct.currentStock!=null?` · Stock: ${item.matchedProduct.currentStock}`:""}{item.matchedProduct.costPrice!=null?` · Cost: ${item.matchedProduct.costPrice?.toFixed(2)}`:""}</p>}
                 </div>
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <button onClick={()=>updateItem(idx,{isEditing:!item.isEditing})} className="p-1.5 rounded-lg" style={{background:"var(--autocity-accent-08)",color:"var(--autocity-accent)"}}>{item.isEditing?<CheckCircle className="h-3.5 w-3.5"/>:<Edit3 className="h-3.5 w-3.5"/>}</button>
-                  {isLinked&&<button onClick={()=>unlinkItem(idx)} className="p-1.5 rounded-lg" style={{background:"rgba(251,191,36,0.08)",color:"#fbbf24"}}><Unlink className="h-3.5 w-3.5"/></button>}
-                  <button onClick={()=>removeItem(idx)} className="p-1.5 rounded-lg" style={{background:"rgba(239,68,68,0.08)",color:"#f87171"}}><Trash2 className="h-3.5 w-3.5"/></button>
+                  {isLinked&&<button aria-label="Unlink product" onClick={()=>unlinkItem(idx)} className="p-1.5 rounded-lg" style={{background:"rgba(251,191,36,0.08)",color:"#fbbf24"}}><Unlink className="h-3.5 w-3.5"/></button>}
+                  <button aria-label="Remove item" onClick={()=>removeItem(idx)} className="p-1.5 rounded-lg" style={{background:"rgba(239,68,68,0.08)",color:"#f87171"}}><Trash2 className="h-3.5 w-3.5"/></button>
                 </div>
               </div>
               {item.isEditing?(
@@ -1079,14 +1079,14 @@ const handleParse = async () => {
         <div className="flex items-center justify-between mb-4">
           <div className="space-y-1">
             <p className="text-xs" style={{color:th.textSecondary}}>{enrichedItems.length} item{enrichedItems.length!==1?"s":""}</p>
-            <p className="text-lg font-bold" style={{color:th.textPrimary}}>Est. Total: <span className="text-[color:var(--autocity-accent)]">{calcTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</span></p>
+            <p className="text-lg font-bold" style={{color:th.textPrimary}}>Est. Total: <span className="text-ac-link">{calcTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</span></p>
           </div>
           {result?.grandTotal&&Math.abs(result.grandTotal-calcTotal)>0.5&&(
-            <div className="text-right"><p className="text-[10px]" style={{color:th.textMuted}}>Invoice total</p><p className="text-sm font-semibold text-yellow-400">{result.grandTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</p><p className="text-[10px] text-yellow-500">⚠ Mismatch</p></div>
+            <div className="text-right"><p className="text-[10px]" style={{color:th.textMuted}}>Invoice total</p><p className="text-sm font-semibold text-ac-warning">{result.grandTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</p><p className="text-[10px] text-yellow-500">⚠ Mismatch</p></div>
           )}
         </div>
         <button onClick={()=>setStep("confirm")} disabled={enrichedItems.filter(i=>i.resolvedName.trim()).length===0}
-          className="w-full py-3.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+          className="w-full py-3.5 bg-ac-action text-ac-on-accent rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg">
           <ChevronRight className="h-5 w-5"/>Review & Confirm
         </button>
       </div>
@@ -1100,20 +1100,20 @@ const handleParse = async () => {
         <div className="px-6 py-3 border-b" style={{borderColor:th.divider}}><p className="text-xs" style={{color:th.textSecondary}}>Review before adding to cart</p></div>
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4" style={{maxHeight:"420px"}}>
           <div className="p-4 rounded-xl border" style={{background:th.itemBg,borderColor:th.itemBorder}}>
-            <p className="text-xs font-semibold mb-2 flex items-center gap-1.5" style={{color:th.textMuted}}><UserCheck className="h-3.5 w-3.5 text-[color:var(--autocity-accent)]"/>SUPPLIER</p>
-            {selectedSupplier?<p className="text-sm font-bold" style={{color:th.textPrimary}}>{selectedSupplier.name}</p>:<p className="text-sm text-yellow-400">⚠ No supplier — set it in the purchase form</p>}
+            <p className="text-xs font-semibold mb-2 flex items-center gap-1.5" style={{color:th.textMuted}}><UserCheck className="h-3.5 w-3.5 text-ac-link"/>SUPPLIER</p>
+            {selectedSupplier?<p className="text-sm font-bold" style={{color:th.textPrimary}}>{selectedSupplier.name}</p>:<p className="text-sm text-ac-warning">⚠ No supplier — set it in the purchase form</p>}
           </div>
           {fromMemCount>0&&<div className="p-3 rounded-xl border flex items-center gap-2" style={{background:"rgba(139,92,246,0.06)",borderColor:"rgba(139,92,246,0.25)"}}><Brain className="h-4 w-4 flex-shrink-0" style={{color:"#a78bfa"}}/><p className="text-xs" style={{color:"#a78bfa"}}><strong>{fromMemCount}</strong> item{fromMemCount>1?"s were":" was"} auto-matched from supplier memory</p></div>}
           <div className="space-y-2">
-            <p className="text-xs font-semibold flex items-center gap-1.5" style={{color:th.textMuted}}><Package className="h-3.5 w-3.5 text-[color:var(--autocity-accent)]"/>{valid.length} ITEMS</p>
+            <p className="text-xs font-semibold flex items-center gap-1.5" style={{color:th.textMuted}}><Package className="h-3.5 w-3.5 text-ac-link"/>{valid.length} ITEMS</p>
             {valid.map((item,idx)=>(
               <div key={idx} className="flex items-center justify-between gap-3 p-3 rounded-xl border" style={{background:th.itemBg,borderColor:th.itemBorder}}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${item.fromMemory?"bg-purple-400":item.linkStatus==="matched"?"bg-green-400":item.linkStatus==="manual"?"bg-blue-400":"bg-[color:var(--autocity-accent)]"}`}/>
+                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${item.fromMemory?"bg-purple-400":item.linkStatus==="matched"?"bg-green-400":item.linkStatus==="manual"?"bg-blue-400":"bg-ac-action"}`}/>
                     <p className="text-sm font-medium truncate" style={{color:th.textPrimary}}>{item.resolvedName}</p>
-                    {item.fromMemory&&<Brain className="h-3 w-3 flex-shrink-0 text-purple-400"/>}
-                    {item.savedProduct&&<span className="text-[9px] px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 flex-shrink-0">Saved</span>}
+                    {item.fromMemory&&<Brain className="h-3 w-3 flex-shrink-0 text-ac-info"/>}
+                    {item.savedProduct&&<span className="text-[9px] px-1.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-ac-positive flex-shrink-0">Saved</span>}
                   </div>
                   <p className="text-xs ml-3" style={{color:th.textMuted}}>{item.resolvedQuantity} {item.resolvedUnit} × {item.resolvedUnitPrice.toFixed(2)}{item.resolvedPartNumber?` · Part #: ${item.resolvedPartNumber}`:""}</p>
                 </div>
@@ -1121,12 +1121,12 @@ const handleParse = async () => {
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between p-4 rounded-xl border" style={{background:"var(--autocity-accent-06)",borderColor:"var(--autocity-accent-25)"}}><p className="font-bold" style={{color:th.textPrimary}}>Estimated Total</p><p className="text-xl font-bold text-[color:var(--autocity-accent)]">{calcTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</p></div>
-          {newCount>0&&<div className="p-3 rounded-xl border" style={{background:"rgba(251,191,36,0.06)",borderColor:"rgba(251,191,36,0.20)"}}><p className="text-xs text-yellow-300 flex items-start gap-2"><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-0.5"/>{newCount} item{newCount>1?"s are":" is"} not in inventory. Consider saving them first.</p></div>}
+          <div className="flex items-center justify-between p-4 rounded-xl border" style={{background:"var(--autocity-accent-06)",borderColor:"var(--autocity-accent-25)"}}><p className="font-bold" style={{color:th.textPrimary}}>Estimated Total</p><p className="text-xl font-bold text-ac-link">{calcTotal.toLocaleString("en-QA",{minimumFractionDigits:2})}</p></div>
+          {newCount>0&&<div className="p-3 rounded-xl border" style={{background:"rgba(251,191,36,0.06)",borderColor:"rgba(251,191,36,0.20)"}}><p className="text-xs text-ac-warning flex items-start gap-2"><AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-0.5"/>{newCount} item{newCount>1?"s are":" is"} not in inventory. Consider saving them first.</p></div>}
         </div>
         <div className="border-t px-6 py-4 flex gap-3" style={{borderColor:th.divider}}>
           <button onClick={()=>setStep("products")} className="flex-1 py-3 rounded-xl font-semibold text-sm border transition-all active:scale-95" style={{background:th.itemBg,borderColor:th.itemBorder,color:th.textSecondary}}>← Edit Items</button>
-          <button onClick={handleConfirm} className="flex-1 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold text-sm hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg"><CheckCircle className="h-5 w-5"/>Add {valid.length} to Cart</button>
+          <button onClick={handleConfirm} className="flex-1 py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold text-sm hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg"><CheckCircle className="h-5 w-5"/>Add {valid.length} to Cart</button>
         </div>
       </div>
     );
@@ -1139,7 +1139,7 @@ const handleParse = async () => {
         <div className="w-full max-w-lg rounded-2xl border shadow-2xl flex flex-col overflow-hidden max-h-[92vh]" style={{background:th.modalBg,borderColor:th.border}}>
           <div className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0" style={{borderColor:th.divider}}>
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{background:"var(--autocity-accent-10)"}}><ScanLine className="h-5 w-5 text-[color:var(--autocity-accent)]"/></div>
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{background:"var(--autocity-accent-10)"}}><ScanLine className="h-5 w-5 text-ac-link"/></div>
               <div>
                 <h2 className="font-bold text-base" style={{color:th.textPrimary}}>OCR Invoice Scanner</h2>
                 <p className="text-xs" style={{color:th.textSecondary}}>
@@ -1151,7 +1151,7 @@ const handleParse = async () => {
                 </p>
               </div>
             </div>
-            {step!=="parsing"&&<button onClick={onClose} className="p-2 rounded-xl transition-all active:scale-95" style={{background:th.closeBg,color:th.textSecondary}}><X className="h-5 w-5"/></button>}
+            {step!=="parsing"&&<button aria-label="Close" onClick={onClose} className="p-2 rounded-xl transition-all active:scale-95" style={{background:th.closeBg,color:th.textSecondary}}><X className="h-5 w-5"/></button>}
           </div>
           <div className="flex items-center px-6 py-2 border-b flex-shrink-0" style={{borderColor:th.divider}}>
             {visibleSteps.map((s,i)=>{

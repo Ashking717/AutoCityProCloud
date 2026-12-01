@@ -82,7 +82,7 @@ export default function JobsPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:              isDark ? "#050505"                                                  : "#f3f4f6",
+    pageBg: 'var(--ac-page)',
     // Desktop header
     headerBgFrom:        isDark ? "var(--autocity-header-from-dark)"                                                  : "var(--autocity-header-from-light)",
     headerBgVia:         isDark ? "var(--autocity-header-via-dark)"                                                  : "var(--autocity-header-via-light)",
@@ -93,58 +93,58 @@ export default function JobsPage() {
     headerBtnBg:         isDark ? "#ffffff"                                                  : "var(--autocity-header-text-light)",
     headerBtnText:       isDark ? "var(--autocity-accent)"                                                  : "#ffffff",
     // Mobile header
-    mobileHeaderBg:      isDark ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"         : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    mobileHeaderBorder:  isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.08)",
-    mobileHeaderTitle:   isDark ? "#ffffff"                                                  : "#111827",
-    mobileHeaderSub:     isDark ? "rgba(255,255,255,0.60)"                                  : "#6b7280",
-    mobileBtnBg:         isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.05)",
-    mobileBtnText:       isDark ? "rgba(255,255,255,0.80)"                                  : "#374151",
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     mobileSearchBg:      isDark ? "rgba(255,255,255,0.08)"                                  : "#ffffff",
-    mobileSearchBorder:  isDark ? "rgba(255,255,255,0.12)"                                  : "rgba(0,0,0,0.12)",
-    mobileSearchText:    isDark ? "#ffffff"                                                  : "#111827",
-    mobileSearchPH:      isDark ? "rgba(255,255,255,0.40)"                                  : "#9ca3af",
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText: 'var(--ac-text)',
+    mobileSearchPH: 'var(--ac-muted)',
     // Filter panel
-    filterPanelBg:       isDark ? "#0A0A0A"                                                  : "#ffffff",
-    filterPanelBorder:   isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.08)",
-    filterInputBg:       isDark ? "#111111"                                                  : "#ffffff",
-    filterInputBorder:   isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.10)",
-    filterInputText:     isDark ? "#ffffff"                                                  : "#111827",
-    filterInputPH:       isDark ? "#6b7280"                                                  : "#9ca3af",
-    filterIcon:          isDark ? "#6b7280"                                                  : "#9ca3af",
+    filterPanelBg: 'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterInputBg: 'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
+    filterInputPH: 'var(--ac-muted)',
+    filterIcon: 'var(--ac-muted)',
     // Job cards
-    cardBg:              isDark ? "#0A0A0A"                                                  : "#ffffff",
-    cardBorder:          isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.08)",
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
     cardHoverBorder:     isDark ? "var(--autocity-accent-30)"                                    : "var(--autocity-accent-40)",
-    cardTitle:           isDark ? "#ffffff"                                                  : "#111827",
-    cardSubtext:         isDark ? "#9ca3af"                                                  : "#6b7280",
-    cardMuted:           isDark ? "#6b7280"                                                  : "#9ca3af",
+    cardTitle: 'var(--ac-text)',
+    cardSubtext: 'var(--ac-muted)',
+    cardMuted: 'var(--ac-muted)',
     // Action buttons
     actionBtnBg:         isDark ? "#111111"                                                  : "#f3f4f6",
-    actionBtnBorder:     isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.08)",
-    actionBtnText:       isDark ? "#9ca3af"                                                  : "#6b7280",
+    actionBtnBorder: 'var(--ac-border)',
+    actionBtnText: 'var(--ac-muted)',
     actionBtnHover:      isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.05)",
     // Pagination
     pagBtnBg:            isDark ? "#111111"                                                  : "#ffffff",
-    pagBtnBorder:        isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.08)",
-    pagBtnText:          isDark ? "#ffffff"                                                  : "#111827",
-    pagText:             isDark ? "#ffffff"                                                  : "#374151",
+    pagBtnBorder: 'var(--ac-border)',
+    pagBtnText: 'var(--ac-text)',
+    pagText: 'var(--ac-text)',
     // Empty state
-    emptyIcon:           isDark ? "#374151"                                                  : "#d1d5db",
-    emptyText:           isDark ? "#9ca3af"                                                  : "#6b7280",
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     // Mobile modal
     modalBg:             isDark ? "linear-gradient(180deg,#0A0A0A,#050505)"                 : "linear-gradient(180deg,#ffffff,#f9fafb)",
-    modalBorder:         isDark ? "rgba(255,255,255,0.10)"                                  : "rgba(0,0,0,0.08)",
-    modalTitle:          isDark ? "#ffffff"                                                  : "#111827",
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:        isDark ? "rgba(255,255,255,0.05)"                                  : "rgba(0,0,0,0.05)",
-    modalCloseText:      isDark ? "#9ca3af"                                                  : "#6b7280",
+    modalCloseText: 'var(--ac-muted)',
     modalSelectBg:       isDark ? "#111111"                                                  : "#ffffff",
-    modalSelectBorder:   isDark ? "rgba(255,255,255,0.10)"                                  : "rgba(0,0,0,0.10)",
-    modalSelectText:     isDark ? "#ffffff"                                                  : "#111827",
-    modalLabel:          isDark ? "#d1d5db"                                                  : "#374151",
-    modalSectionBorder:  isDark ? "rgba(255,255,255,0.10)"                                  : "rgba(0,0,0,0.08)",
+    modalSelectBorder: 'var(--ac-border)',
+    modalSelectText: 'var(--ac-text)',
+    modalLabel: 'var(--ac-text)',
+    modalSectionBorder: 'var(--ac-border)',
     clearBtnBg:          isDark ? "#111111"                                                  : "rgba(0,0,0,0.04)",
-    clearBtnBorder:      isDark ? "rgba(255,255,255,0.10)"                                  : "rgba(0,0,0,0.08)",
-    clearBtnText:        isDark ? "#d1d5db"                                                  : "#374151",
+    clearBtnBorder: 'var(--ac-border)',
+    clearBtnText: 'var(--ac-text)',
   };
 
   const selectStyle = {
@@ -211,10 +211,10 @@ export default function JobsPage() {
     if (isDark) {
       switch (status) {
         case "DRAFT":       return "bg-gray-500/20 text-gray-300 border-gray-500/30";
-        case "PENDING":     return "bg-yellow-500/20 text-yellow-300 border-yellow-500/30";
-        case "IN_PROGRESS": return "bg-blue-500/20 text-blue-300 border-blue-500/30";
-        case "COMPLETED":   return "bg-green-500/20 text-green-300 border-green-500/30";
-        case "CANCELLED":   return "bg-red-500/20 text-red-300 border-red-500/30";
+        case "PENDING":     return "bg-yellow-500/20 text-ac-warning border-yellow-500/30";
+        case "IN_PROGRESS": return "bg-blue-500/20 text-ac-info border-blue-500/30";
+        case "COMPLETED":   return "bg-green-500/20 text-ac-positive border-green-500/30";
+        case "CANCELLED":   return "bg-red-500/20 text-ac-negative border-red-500/30";
         default:            return "bg-gray-500/20 text-gray-300 border-gray-500/30";
       }
     } else {
@@ -233,9 +233,9 @@ export default function JobsPage() {
     if (isDark) {
       switch (priority) {
         case "LOW":    return "bg-gray-500/20 text-gray-300";
-        case "MEDIUM": return "bg-blue-500/20 text-blue-300";
-        case "HIGH":   return "bg-orange-500/20 text-orange-300";
-        case "URGENT": return "bg-red-500/20 text-red-300";
+        case "MEDIUM": return "bg-blue-500/20 text-ac-info";
+        case "HIGH":   return "bg-orange-500/20 text-ac-warning";
+        case "URGENT": return "bg-red-500/20 text-ac-negative";
         default:       return "bg-gray-500/20 text-gray-300";
       }
     } else {
@@ -281,7 +281,7 @@ export default function JobsPage() {
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h1 className="text-xl font-bold flex items-center gap-2" style={{ color: th.mobileHeaderTitle }}>
-                  <Wrench className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <Wrench className="h-5 w-5 text-ac-link" />
                   Jobs
                 </h1>
                 <p className="text-xs" style={{ color: th.mobileHeaderSub }}>
@@ -290,19 +290,19 @@ export default function JobsPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <button aria-label="Show filters"
                   onClick={() => setShowMobileFilters(true)}
                   className="relative p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <Filter className="h-4 w-4" />
                   {activeFilterCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-[color:var(--autocity-accent)] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">{activeFilterCount}</span>
+                    <span className="absolute -top-1 -right-1 bg-ac-action text-ac-on-accent text-xs rounded-full h-4 w-4 flex items-center justify-center">{activeFilterCount}</span>
                   )}
                 </button>
                 <button
                   onClick={() => router.push("/autocityPro/jobs/new")}
                   className="flex items-center gap-2 px-4 py-2 text-white rounded-lg text-sm font-semibold active:scale-95 transition-all shadow-lg"
-                  style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                  style={{ background: "var(--ac-action)" }}>
                   <Plus className="h-4 w-4" />
                   New
                 </button>
@@ -316,7 +316,7 @@ export default function JobsPage() {
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 placeholder="Search jobs..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent transition-colors duration-500"
+                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent transition-colors duration-500"
                 style={{ background: th.mobileSearchBg, border: `1px solid ${th.mobileSearchBorder}`, color: th.mobileSearchText }}
               />
             </div>
@@ -361,7 +361,7 @@ export default function JobsPage() {
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                   placeholder="Search jobs..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                   style={selectStyle}
                 />
               </div>
@@ -371,7 +371,7 @@ export default function JobsPage() {
                 { value: convertedFilter, onChange: (v: string) => { setConvertedFilter(v); setPage(1); }, opts: [["all","All Jobs"],["false","Not Converted"],["true","Converted to Sale"]] },
               ].map((s, i) => (
                 <select key={s.opts[0][1]} value={s.value} onChange={e => s.onChange(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent appearance-none"
+                  className="w-full px-3 py-2.5 rounded-lg text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent appearance-none"
                   style={selectStyle}>
                   {s.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
@@ -415,7 +415,7 @@ export default function JobsPage() {
                             {job.priority}
                           </span>
                           {job.convertedToSale && (
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium border ${isDark ? "bg-green-500/20 text-green-300 border-green-500/30" : "bg-green-50 text-green-700 border-green-200"}`}>
+                            <span className={`px-2 py-1 rounded-full text-xs font-medium border ${isDark ? "bg-green-500/20 text-ac-positive border-green-500/30" : "bg-green-50 text-green-700 border-green-200"}`}>
                               ✓ Converted
                             </span>
                           )}
@@ -431,7 +431,7 @@ export default function JobsPage() {
                           </div>
                           {job.vehicleRegistrationNumber && (
                             <div className="flex items-center gap-1">
-                              <span className="font-mono text-[color:var(--autocity-accent)]">{job.vehicleRegistrationNumber}</span>
+                              <span className="font-mono text-ac-link">{job.vehicleRegistrationNumber}</span>
                               {job.vehicleMake && <span className="hidden sm:inline">• {job.vehicleMake} {job.vehicleModel}</span>}
                             </div>
                           )}
@@ -450,7 +450,7 @@ export default function JobsPage() {
                           </div>
                         )}
                         {job.convertedToSale && job.saleInvoiceNumber && (
-                          <div className="mt-2 text-xs text-green-400">→ {job.saleInvoiceNumber}</div>
+                          <div className="mt-2 text-xs text-ac-positive">→ {job.saleInvoiceNumber}</div>
                         )}
                       </div>
 
@@ -530,7 +530,7 @@ export default function JobsPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Filters</h2>
-              <button onClick={() => setShowMobileFilters(false)} className="p-2 rounded-xl active:scale-95"
+              <button aria-label="Close" onClick={() => setShowMobileFilters(false)} className="p-2 rounded-xl active:scale-95"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                 <X className="h-5 w-5" />
               </button>
@@ -559,7 +559,7 @@ export default function JobsPage() {
                 <button
                   onClick={() => setShowMobileFilters(false)}
                   className="flex-1 px-4 py-3 rounded-xl text-white font-semibold"
-                  style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                  style={{ background: "var(--ac-action)" }}>
                   Apply Filters
                 </button>
               </div>

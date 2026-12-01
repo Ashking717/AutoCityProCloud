@@ -61,7 +61,7 @@ export default function InventoryMovementsPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? "#050505"                                          : "#f3f4f6",
+    pageBg:             "var(--ac-page)",
     headerBgFrom:       isDark ? "var(--autocity-header-from-dark)"                                          : "var(--autocity-header-from-light)",
     headerBgVia:        isDark ? "var(--autocity-header-via-dark)"                                          : "var(--autocity-header-via-light)",
     headerBgTo:         isDark ? "var(--autocity-header-to-dark)"                                          : "var(--autocity-header-to-light)",
@@ -74,18 +74,18 @@ export default function InventoryMovementsPage() {
     headerBtnText:      isDark ? "#ffffff"                                          : "var(--autocity-header-text-light)",
     headerBtnHover:     isDark ? "rgba(255,255,255,0.20)"                           : "var(--autocity-accent-15)",
     headerBtnBorder:    isDark ? "rgba(255,255,255,0.20)"                           : "var(--autocity-accent-20)",
-    mobileHdrBg:        isDark ? "linear-gradient(to br,#0A0A0A,#050505,#0A0A0A)"  : "linear-gradient(to br,#ffffff,#f9fafb,#ffffff)",
+    mobileHdrBg:        "var(--ac-panel)",
     mobileHdrBorder:    isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.08)",
     mobileHdrTitle:     isDark ? "#ffffff"                                          : "#111827",
     mobileHdrSub:       isDark ? "rgba(255,255,255,0.60)"                           : "#6b7280",
     mobileBtnBg:        isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.05)",
     mobileBtnText:      isDark ? "rgba(255,255,255,0.80)"                           : "#374151",
     mobileBtnHover:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    searchBg:           isDark ? "rgba(255,255,255,0.05)"                           : "#ffffff",
-    searchBorder:       isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.10)",
-    searchText:         isDark ? "#ffffff"                                          : "#111827",
-    searchPlaceholder:  isDark ? "rgba(255,255,255,0.40)"                           : "#9ca3af",
-    searchIcon:         isDark ? "rgba(255,255,255,0.40)"                           : "#9ca3af",
+    searchBg:           "var(--ac-raised)",
+    searchBorder:       "var(--ac-border)",
+    searchText:         "var(--ac-text)",
+    searchPlaceholder:  "var(--ac-muted)",
+    searchIcon:         "var(--ac-muted)",
     filterBtnActiveBg:  isDark ? "var(--autocity-accent)"                                          : "var(--autocity-accent)",
     filterBtnActiveText:isDark ? "#ffffff"                                          : "#ffffff",
     filterBtnBg:        isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.05)",
@@ -93,21 +93,21 @@ export default function InventoryMovementsPage() {
     filterBtnHover:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
     filterBtnDesktopActive:isDark ? "#ffffff"                                       : "var(--autocity-header-text-light)",
     filterBtnDesktopActiveText:isDark ? "var(--autocity-header-from-dark)"                                   : "#ffffff",
-    statCardBg:         isDark ? "linear-gradient(to br,#0A0A0A,#050505)"          : "#ffffff",
-    statCardBorder:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    statLabel:          isDark ? "#9ca3af"                                          : "#6b7280",
-    statValue:          isDark ? "#ffffff"                                          : "#111827",
+    statCardBg:         "var(--ac-panel)",
+    statCardBorder:     "var(--ac-border)",
+    statLabel:          "var(--ac-muted)",
+    statValue:          "var(--ac-text)",
     statValueGreen:     isDark ? "#86efac"                                          : "#15803d",
     statValueRed:       isDark ? "#f87171"                                          : "#dc2626",
     mainCardBg:         isDark ? "linear-gradient(to br,#0A0A0A,#050505)"          : "#ffffff",
     mainCardBorder:     isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    tblHdrBg:           isDark ? "#050505"                                          : "#f9fafb",
-    tblHdrText:         isDark ? "#cbd5e1"                                          : "#6b7280",
+    tblHdrBg:           "var(--ac-raised)",
+    tblHdrText:         "var(--ac-muted)",
     tblRowHover:        isDark ? "rgba(255,255,255,0.05)"                           : "rgba(0,0,0,0.02)",
-    tblRowBorder:       isDark ? "rgba(255,255,255,0.10)"                           : "rgba(0,0,0,0.08)",
-    tblCellName:        isDark ? "#ffffff"                                          : "#111827",
-    tblCellCode:        isDark ? "#64748b"                                          : "#9ca3af",
-    tblCellText:        isDark ? "#cbd5e1"                                          : "#374151",
+    tblRowBorder:       "var(--ac-border)",
+    tblCellName:        "var(--ac-text)",
+    tblCellCode:        "var(--ac-muted)",
+    tblCellText:        "var(--ac-muted)",
     badgePurchaseBg:    isDark ? "rgba(34,197,94,0.10)"                             : "rgba(34,197,94,0.06)",
     badgePurchaseText:  isDark ? "#86efac"                                          : "#15803d",
     badgePurchaseBorder:isDark ? "rgba(34,197,94,0.20)"                             : "rgba(34,197,94,0.20)",
@@ -213,7 +213,7 @@ export default function InventoryMovementsPage() {
               style={{ background: th.islandBg, border: `1px solid ${th.islandBorder}` }}>
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Package className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                  <Package className="h-3 w-3 text-ac-link" />
                   <span className="text-xs font-semibold" style={{ color: th.islandText }}>{filteredMovements.length}</span>
                 </div>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }}></div>
@@ -339,7 +339,7 @@ export default function InventoryMovementsPage() {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4 mb-6">
             {[
-              { icon: <Package className="h-5 w-5 text-[color:var(--autocity-accent)]" />, label: "Total Movements", value: movements.length, bg: "var(--autocity-accent-10)" },
+              { icon: <Package className="h-5 w-5 text-ac-link" />, label: "Total Movements", value: movements.length, bg: "var(--autocity-accent-10)" },
               { icon: <TrendingUp className="h-5 w-5" style={{ color: th.statValueGreen }} />, label: "Stock In Value", value: `QAR ${totalIn.toLocaleString()}`, color: th.statValueGreen, bg: isDark ? "rgba(34,197,94,0.10)" : "rgba(34,197,94,0.08)" },
               { icon: <TrendingDown className="h-5 w-5" style={{ color: th.statValueRed }} />, label: "Stock Out Value", value: `QAR ${totalOut.toLocaleString()}`, color: th.statValueRed, bg: isDark ? "rgba(239,68,68,0.10)" : "rgba(239,68,68,0.08)" },
               { icon: <FileText className="h-5 w-5" style={{ color: isDark ? "#60a5fa" : "#2563eb" }} />, label: "Net Movement", value: `QAR ${(totalIn - totalOut).toLocaleString()}`, color: totalIn - totalOut >= 0 ? th.statValueGreen : th.statValueRed, bg: isDark ? "rgba(59,130,246,0.10)" : "rgba(59,130,246,0.08)" },

@@ -207,7 +207,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" dir="ltr" style={{ backgroundColor: '#000000' }}>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         {/* ── JSON-LD: Injected BEFORE page paint for fastest indexing ── */}
         {/* Using dangerouslySetInnerHTML in a <script> tag (not Next.js Script)
@@ -223,19 +223,25 @@ export default function RootLayout({
           id="autocity-visual-theme-init"
           dangerouslySetInnerHTML={{
             __html: `
+              var mode;
               try {
+                mode = window.localStorage.getItem('autocity-appearance-mode');
                 var theme = window.localStorage.getItem('autocity-visual-theme');
                 document.documentElement.dataset.visualTheme = theme === 'yellow' || theme === 'orange' ? theme : 'original';
               } catch (_) {
                 document.documentElement.dataset.visualTheme = 'original';
               }
+              var hour = new Date().getHours();
+              var dark = mode === 'dark' || (mode !== 'light' && (hour < 6 || hour >= 18));
+              document.documentElement.dataset.appearance = dark ? 'dark' : 'light';
+              document.documentElement.classList.toggle('dark', dark);
             `,
           }}
         />
 
         {/* ── PWA / Theme ── */}
-        <meta name="theme-color" content="var(--autocity-accent)" />
-        <meta name="msapplication-TileColor" content="var(--autocity-accent)" />
+        <meta name="theme-color" content="#ad3032" />
+        <meta name="msapplication-TileColor" content="#ad3032" />
         <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -344,7 +350,7 @@ export default function RootLayout({
         */}
       </head>
 
-      <body className={`${inter.className} bg-black`} style={{ backgroundColor: '#000000' }}>
+      <body className={inter.className}>
         {/* GTM noscript fallback — place immediately after <body> open */}
         {/*
         <noscript>
@@ -357,12 +363,12 @@ export default function RootLayout({
         </noscript>
         */}
 
-        <Toaster position="top-right" />
+        <Toaster position="top-right" toastOptions={{ style: { background: "var(--ac-panel)", color: "var(--ac-text)", border: "1px solid var(--ac-border)" } }} />
         <VisualThemeProvider />
-         <AIWorkerProvider>
-    {children}
-    <AIWorkerWidgetPortal />
-  </AIWorkerProvider>
+        <AIWorkerProvider>
+          {children}
+          <AIWorkerWidgetPortal />
+        </AIWorkerProvider>
         <SpeedInsights />
       </body>
     </html>

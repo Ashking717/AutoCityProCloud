@@ -117,21 +117,21 @@ export default function ProductsClient({
 
   // ── Theme tokens ─────────────────────────────────────────────────────────────
   const th = {
-    pageBg:            isDark ? '#050505'  : '#f3f4f6',
-    mobileHeaderBg:    isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)' : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    pageBg:            'var(--ac-page)',
+    mobileHeaderBg:    'var(--ac-panel)',
     mobileHeaderBorder:isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)',
     mobileBtnBg:       isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
     mobileBtnText:     isDark ? 'rgba(255,255,255,0.80)' : '#374151',
-    mobileSearchBg:    isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder:isDark ? 'rgba(255,255,255,0.20)' : 'rgba(0,0,0,0.12)',
-    mobileSearchText:  isDark ? '#ffffff' : '#111827',
-    mobileSearchPH:    isDark ? 'rgba(255,255,255,0.70)' : '#9ca3af',
+    mobileSearchBg:    'var(--ac-raised)',
+    mobileSearchBorder:'var(--ac-border)',
+    mobileSearchText:  'var(--ac-text)',
+    mobileSearchPH:    'var(--ac-muted)',
     mobileTitle:       isDark ? '#ffffff' : '#111827',
     mobileSub:         isDark ? 'rgba(255,255,255,0.60)' : '#6b7280',
-    cardBg:     isDark ? 'rgba(10,10,10,0.50)' : 'rgba(255,255,255,0.80)',
-    cardBorder: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)',
-    cardLabel:  isDark ? '#9ca3af' : '#6b7280',
-    cardValue:  isDark ? '#ffffff' : '#111827',
+    cardBg:     'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
+    cardLabel:  'var(--ac-muted)',
+    cardValue:  'var(--ac-text)',
     headerBgFrom:    isDark ? 'var(--autocity-header-from-dark)' : 'var(--autocity-header-from-light)',
     headerBgVia:     isDark ? 'var(--autocity-header-via-dark)' : 'var(--autocity-header-via-light)',
     headerBgTo:      isDark ? 'var(--autocity-header-to-dark)' : 'var(--autocity-header-to-light)',
@@ -152,19 +152,19 @@ export default function ProductsClient({
     filterDivider:isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
     filterBtnBg:  isDark ? 'var(--autocity-accent-10)' : 'var(--autocity-accent-08)',
     filterBtnBorder: isDark ? 'var(--autocity-accent-30)' : 'var(--autocity-accent-20)',
-    containerBg:     isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)' : '#ffffff',
-    containerBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
-    tableHeadBg:     isDark ? '#050505' : '#f3f4f6',
+    containerBg:     'var(--ac-panel)',
+    containerBorder: 'var(--ac-border)',
+    tableHeadBg:     'var(--ac-raised)',
     tableHeadText:   isDark ? '#9ca3af' : '#6b7280',
-    tableRowDivider: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)',
+    tableRowDivider: 'var(--ac-border)',
     tableRowHover:   isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-    cellPrimary:     isDark ? '#ffffff' : '#111827',
-    cellSecondary:   isDark ? '#d1d5db' : '#374151',
-    cellMuted:       isDark ? '#9ca3af' : '#6b7280',
-    cellFaint:       isDark ? '#6b7280' : '#9ca3af',
+    cellPrimary:     'var(--ac-text)',
+    cellSecondary:   'var(--ac-muted)',
+    cellMuted:       'var(--ac-muted)',
+    cellFaint:       'var(--ac-muted)',
     endBorder: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)',
     endText:   isDark ? '#9ca3af' : '#6b7280',
-    overlayBg:     isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)' : 'linear-gradient(180deg,#ffffff,#f9fafb)',
+    overlayBg:     'var(--ac-panel)',
     overlayBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
     overlayTitle:  isDark ? '#ffffff' : '#111827',
     overlayClose:  isDark ? '#9ca3af' : '#6b7280',
@@ -172,15 +172,15 @@ export default function ProductsClient({
     overlayItemBg: isDark ? '#0A0A0A' : 'rgba(0,0,0,0.04)',
     overlayItemBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
     overlayItemText: isDark ? '#d1d5db' : '#374151',
-    modalBg:      isDark ? 'linear-gradient(180deg,#050505,#0A0A0A)' : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:  isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
+    modalBg:      'var(--ac-panel)',
+    modalBorder:  'var(--ac-border)',
     modalTitle:   isDark ? '#ffffff' : '#111827',
     modalText:    isDark ? '#9ca3af' : '#6b7280',
     modalInfoBg:  isDark ? '#0A0A0A' : 'rgba(0,0,0,0.04)',
     modalInfoBorder: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)',
-    modalInputBg: isDark ? '#050505' : '#ffffff',
+    modalInputBg: 'var(--ac-raised)',
     modalInputBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)',
-    modalInputText: isDark ? '#ffffff' : '#111827',
+    modalInputText: 'var(--ac-text)',
     modalInputPH:   isDark ? '#6b7280' : '#9ca3af',
     modalCancelBg:  isDark ? 'transparent' : 'transparent',
     modalCancelBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)',
@@ -736,7 +736,7 @@ export default function ProductsClient({
                   <p className="text-xs transition-colors" style={{ color: th.mobileSub }}>{products.length} of {pagination.total||0} loaded</p>
                 </div>
               </div>
-              <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+              <button aria-label="Product actions" onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                 style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                 <MoreVertical className="h-5 w-5" />
               </button>
@@ -800,7 +800,7 @@ export default function ProductsClient({
                   <Filter className="h-5 w-5" />
                   <span>Filters</span>
                   {(activeFilterCount > 0 || searchTerm) && (
-                    <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-[color:var(--autocity-accent)] text-white text-xs flex items-center justify-center">
+                    <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-ac-action text-ac-on-accent text-xs flex items-center justify-center">
                       {activeFilterCount + (searchTerm ? 1 : 0)}
                     </span>
                   )}
@@ -925,7 +925,7 @@ export default function ProductsClient({
                           </div>
                           <div className="p-4 grid grid-cols-1 gap-3">
                             <div className="relative">
-                              <Car className="absolute left-3 top-3 h-4 w-4 text-[color:var(--autocity-accent)]" />
+                              <Car className="absolute left-3 top-3 h-4 w-4 text-ac-link" />
                               <select value={filterMake} onChange={event => { setFilterMake(event.target.value); setFilterModel(''); }} className="w-full pl-10 pr-3 py-3 text-sm rounded-xl focus:ring-2 focus:ring-[color:var(--autocity-accent)] appearance-none" style={selectStyle}>
                                 <option value="">All Makes</option>
                                 {availableMakes.map(make => <option key={make} value={make}>{make}</option>)}
@@ -940,14 +940,14 @@ export default function ProductsClient({
                               {availableVariants.map(variant => <option key={variant} value={variant}>{variant}</option>)}
                             </select>
                             <div className="relative">
-                              <Palette className="absolute left-3 top-3 h-4 w-4 text-[color:var(--autocity-accent)]" />
+                              <Palette className="absolute left-3 top-3 h-4 w-4 text-ac-link" />
                               <select value={filterColor} onChange={event => setFilterColor(event.target.value)} className="w-full pl-10 pr-3 py-3 text-sm rounded-xl focus:ring-2 focus:ring-[color:var(--autocity-accent)] appearance-none" style={selectStyle}>
                                 <option value="">All Colours</option>
                                 {availableColors.map(color => <option key={color} value={color}>{color}</option>)}
                               </select>
                             </div>
                             <div className="relative">
-                              <Calendar className="absolute left-3 top-3 h-4 w-4 text-[color:var(--autocity-accent)]" />
+                              <Calendar className="absolute left-3 top-3 h-4 w-4 text-ac-link" />
                               <select value={filterYear} onChange={event => setFilterYear(event.target.value)} className="w-full pl-10 pr-3 py-3 text-sm rounded-xl focus:ring-2 focus:ring-[color:var(--autocity-accent)] appearance-none" style={selectStyle}>
                                 <option value="">All Years</option>
                                 {availableYears.map(year => <option key={year} value={year}>{year}</option>)}
@@ -1000,7 +1000,7 @@ export default function ProductsClient({
                 <FileSpreadsheet className="h-5 w-5" /><span>Bulk Import</span>
               </button>
               <button onClick={openAddModal}
-                className="flex items-center space-x-2 rounded-xl px-4 py-2 bg-[color:var(--autocity-accent)] text-white hover:bg-[color:var(--autocity-accent-strong)] transition-colors">
+                className="flex items-center space-x-2 rounded-xl px-4 py-2 bg-ac-action text-ac-on-accent hover:opacity-90 transition-colors">
                 <Plus className="h-5 w-5" /><span className="font-medium">Add Product</span>
               </button>
             </div>
@@ -1050,7 +1050,7 @@ export default function ProductsClient({
                       <Package className="h-12 w-12 mx-auto mb-2" style={{ color: th.cellFaint }} />
                       <p style={{ color: th.cellMuted }}>No products found</p>
                       {(activeFilterCount > 0 || searchTerm) && (
-                        <button onClick={clearFilters} className="mt-2 text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] text-sm transition-colors">Clear filters</button>
+                        <button onClick={clearFilters} className="mt-2 text-ac-link hover:text-[color:var(--autocity-accent-strong)] text-sm transition-colors">Clear filters</button>
                       )}
                     </td></tr>
                   ) : products.map((product, index) => (
@@ -1061,7 +1061,7 @@ export default function ProductsClient({
                       onClick={() => setSelectedProductIndex(index)}>
                       <td className="px-6 py-4">
                         <div className="flex items-center">
-                          {product.isVehicle && <Car className="h-4 w-4 mr-2 text-[color:var(--autocity-accent)] flex-shrink-0" />}
+                          {product.isVehicle && <Car className="h-4 w-4 mr-2 text-ac-link flex-shrink-0" />}
                           <div>
                             <p className="text-sm font-medium" style={{ color: th.cellPrimary }}>{product.name}</p>
                             {product.partNumber && <p className="text-xs" style={{ color: th.cellFaint }}>Part#: {product.partNumber}</p>}
@@ -1074,7 +1074,7 @@ export default function ProductsClient({
                         {product.carMake ? (
                           <div className="space-y-1">
                             <div className="flex items-center font-medium" style={{ color: th.cellSecondary }}>
-                              <Car className="h-3 w-3 mr-1 text-[color:var(--autocity-accent)] flex-shrink-0" />{product.carMake}
+                              <Car className="h-3 w-3 mr-1 text-ac-link flex-shrink-0" />{product.carMake}
                             </div>
                             {product.carModel && <div className="text-xs pl-4" style={{ color: th.cellMuted }}>Model: {product.carModel}{product.variant&&` (${product.variant})`}</div>}
                             {(product.yearFrom||product.yearTo) && <div className="text-xs pl-4" style={{ color: th.cellFaint }}>Year: {formatYearRange(product.yearFrom,product.yearTo)}</div>}
@@ -1111,9 +1111,9 @@ export default function ProductsClient({
                               <QrCode className="h-5 w-5" />
                             )}
                           </button>
-                          <button onClick={e => { e.stopPropagation(); router.push(`/autocityPro/products/${product._id}`); }} className="text-blue-400 hover:text-blue-300 p-2 transition-colors" title="View"><Eye className="h-5 w-5" /></button>
-                          <button onClick={e => { e.stopPropagation(); openEditModal(product); }} className="text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] p-2 transition-colors" title="Edit"><Edit className="h-5 w-5" /></button>
-                          <button onClick={e => { e.stopPropagation(); handleDeleteClick(product); }} className="text-red-400 hover:text-red-300 p-2 transition-colors" title="Delete"><Trash2 className="h-5 w-5" /></button>
+                          <button onClick={e => { e.stopPropagation(); router.push(`/autocityPro/products/${product._id}`); }} className="text-ac-info hover:opacity-80 p-2 transition-colors" title="View"><Eye className="h-5 w-5" /></button>
+                          <button onClick={e => { e.stopPropagation(); openEditModal(product); }} className="text-ac-link hover:text-[color:var(--autocity-accent-strong)] p-2 transition-colors" title="Edit"><Edit className="h-5 w-5" /></button>
+                          <button onClick={e => { e.stopPropagation(); handleDeleteClick(product); }} className="text-ac-negative hover:opacity-80 p-2 transition-colors" title="Delete"><Trash2 className="h-5 w-5" /></button>
                         </div>
                       </td>
                     </tr>
@@ -1132,7 +1132,7 @@ export default function ProductsClient({
                     <Package className="h-12 w-12 mx-auto mb-2" style={{ color: th.cellFaint }} />
                     <p className="text-sm" style={{ color: th.cellMuted }}>No products found</p>
                     {(activeFilterCount > 0 || searchTerm) && (
-                      <button onClick={clearFilters} className="mt-2 text-[color:var(--autocity-accent)] text-sm active:scale-95 transition-all">Clear filters</button>
+                      <button onClick={clearFilters} className="mt-2 text-ac-link text-sm active:scale-95 transition-all">Clear filters</button>
                     )}
                   </div>
                 ) : products.map((product, index) => (
@@ -1155,7 +1155,7 @@ export default function ProductsClient({
           {pagination.hasMore && !isPending && (
             <div className="flex justify-center py-8">
               <button onClick={loadMoreProducts} disabled={isLoadingMore}
-                className="flex items-center space-x-3 px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 shadow-lg active:scale-95">
+                className="flex items-center space-x-3 px-6 py-3 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 shadow-lg active:scale-95">
                 {isLoadingMore ? (
                   <><div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"/><span>Loading...</span></>
                 ) : (
@@ -1182,7 +1182,7 @@ export default function ProductsClient({
             <div className="flex justify-between items-center px-6 py-4" style={{ borderBottom:`1px solid ${th.modalBorder}` }}>
               <div>
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                  <FileDown className="h-5 w-5 text-[color:var(--autocity-accent)]" /> Export CSV
+                  <FileDown className="h-5 w-5 text-ac-link" /> Export CSV
                 </h2>
                 <p className="text-xs mt-0.5" style={{ color: th.modalText }}>All products · sorted by SKU ascending</p>
               </div>
@@ -1256,7 +1256,7 @@ export default function ProductsClient({
                 <button
                   onClick={() => downloadProductsCSV(csvSkuFrom || undefined, csvSkuTo || undefined)}
                   disabled={isExportingCSV || !!(csvSkuFrom && csvSkuTo && parseInt(csvSkuFrom) > parseInt(csvSkuTo))}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl text-sm font-medium hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-xl text-sm font-medium hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
                   {isExportingCSV ? (
                     <><div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" /><span>Exporting…</span></>
                   ) : (
@@ -1320,7 +1320,7 @@ export default function ProductsClient({
               <div className="flex gap-3 pt-4">
                 <button onClick={() => { clearFilters(); setShowFilters(false); }} className="flex-1 px-4 py-3 rounded-xl transition-colors active:scale-95"
                   style={{ background: th.overlayItemBg, border:`1px solid ${th.overlayItemBorder}`, color: th.overlayItemText }}>Clear</button>
-                <button onClick={() => setShowFilters(false)} className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold active:scale-95 transition-all">Apply</button>
+                <button onClick={() => setShowFilters(false)} className="flex-1 px-4 py-3 bg-ac-action rounded-xl text-ac-on-accent font-semibold active:scale-95 transition-all">Apply</button>
               </div>
             </div>
           </div>
@@ -1339,7 +1339,7 @@ export default function ProductsClient({
             </div>
             <div className="space-y-3">
               <button onClick={() => { openAddModal(); setShowMobileMenu(false); }}
-                className="w-full p-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-2xl text-white font-semibold flex items-center justify-between active:scale-95 transition-all">
+                className="w-full p-4 bg-ac-action rounded-2xl text-ac-on-accent font-semibold flex items-center justify-between active:scale-95 transition-all">
                 <span>Add Product</span><Plus className="h-5 w-5" />
               </button>
               {[
@@ -1376,7 +1376,7 @@ export default function ProductsClient({
             style={{ background: th.modalBg, border:`1px solid ${th.modalBorder}` }}>
             <div className="flex justify-between items-center px-4 md:px-6 py-4" style={{ borderBottom:`1px solid ${th.modalBorder}` }}>
               <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                <Tag className="h-5 w-5 text-[color:var(--autocity-accent)]" />Quick Add Category
+                <Tag className="h-5 w-5 text-ac-link" />Quick Add Category
               </h2>
               <button onClick={() => { setShowQuickAddCategory(false); setNewCategoryName(""); }}
                 className="p-2 rounded-xl active:scale-95 transition-all"
@@ -1398,7 +1398,7 @@ export default function ProductsClient({
                   className="px-4 py-2 rounded-xl transition-colors active:scale-95"
                   style={{ border:`1px solid ${th.modalCancelBorder}`, color: th.modalCancelText, background:'transparent' }}>Cancel</button>
                 <button onClick={handleQuickAddCategory}
-                  className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 transition-opacity active:scale-95">Add Category</button>
+                  className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-opacity active:scale-95">Add Category</button>
               </div>
             </div>
           </div>

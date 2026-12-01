@@ -106,9 +106,9 @@ const ALL_NAVIGATION_SECTIONS = [
 const SUPERADMIN_SECTION = {
   title: "Admin",
   items: [
-    { name: "Outlets",       icon: Building,     href: "/autocityPro/settings/outlets/new", roles: ["SUPERADMIN"] },
-    { name: "Users",         icon: Users,        href: "/autocityPro/settings/users",       roles: ["SUPERADMIN"] },
-    { name: "Activity Logs", icon: ActivityIcon, href: "/autocityPro/settings/logs",        roles: ["SUPERADMIN"] },
+    { name: "Outlets",       icon: Building,     href: "/autocityPro/settings/outlets", roles: ["SUPERADMIN"] },
+    { name: "Users",         icon: Users,        href: "/autocityPro/settings",       roles: ["SUPERADMIN"] },
+    { name: "Activity Logs", icon: ActivityIcon, href: "/autocityPro/activity-logs",        roles: ["SUPERADMIN"] },
   ],
 };
 
@@ -136,14 +136,14 @@ const buildKeyMap = (router: ReturnType<typeof useRouter>, onLogout: () => void)
   "Ctrl+,": () => router.push("/autocityPro/settings"),
   "Ctrl+M": () => router.push("/autocityPro/closings"),
   "Ctrl+O": () => router.push("/autocityPro/settings/outlets"),
-  "Ctrl+U": () => router.push("/autocityPro/settings/users"),
+  "Ctrl+U": () => router.push("/autocityPro/settings"),
   "Ctrl+Q": onLogout,
   "Ctrl+Shift+S": () => router.push("/autocityPro/reports/sales"),
   "Ctrl+Shift+B": () => router.push("/autocityPro/reports/balance-sheet"),
   "Ctrl+Shift+T": () => router.push("/autocityPro/reports/stock"),
   "Ctrl+Shift+D": () => router.push("/autocityPro/reports/daybook"),
-  "Ctrl+Shift+F": () => router.push("/autocityPro/reports/cash-flow"),
-  "Ctrl+Alt+L": () => router.push("/autocityPro/settings/logs"),
+  "Ctrl+Shift+F": () => router.push("/autocityPro/reports/cashflow"),
+  "Ctrl+Alt+L": () => router.push("/autocityPro/activity-logs"),
   "Alt+H": () => router.push("/autocityPro/dashboard"),
   "Alt+M": () => router.push("/autocityPro/messages"),
   "Alt+N": () => router.push("/autocityPro/sales/new"),
@@ -151,8 +151,8 @@ const buildKeyMap = (router: ReturnType<typeof useRouter>, onLogout: () => void)
 
 function buildThemeTokens(isDark: boolean) {
   return {
-    sidebarBg:        isDark ? "#050505"                        : "#ffffff",
-    sidebarBorder:    isDark ? "rgba(255,255,255,0.05)"         : "rgba(0,0,0,0.07)",
+    sidebarBg:        "var(--ac-panel)",
+    sidebarBorder:    "var(--ac-border)",
     headerFrom:       isDark ? "var(--autocity-header-from-dark)" : "var(--autocity-header-from-light)",
     headerVia:        isDark ? "var(--autocity-header-via-dark)"  : "var(--autocity-header-via-light)",
     headerTo:         isDark ? "var(--autocity-header-to-dark)"   : "var(--autocity-header-to-light)",
@@ -160,55 +160,53 @@ function buildThemeTokens(isDark: boolean) {
     shortcutBg:       isDark ? "var(--autocity-accent-10)"      : "var(--autocity-accent-08)",
     shortcutBgHover:  isDark ? "var(--autocity-accent-20)"      : "var(--autocity-accent-14)",
     shortcutBorder:   isDark ? "var(--autocity-accent-20)"      : "var(--autocity-accent-30)",
-    profileBg:        isDark ? "#0A0A0A"                        : "#f9fafb",
+    profileBg:        "var(--ac-raised)",
     profileHover:     isDark ? "rgba(255,255,255,0.05)"         : "rgba(0,0,0,0.04)",
-    nameColor:        isDark ? "#ffffff"                        : "#111827",
-    roleColor:        isDark ? "#9ca3af"                        : "#6b7280",
-    chevronColor:     isDark ? "#4b5563"                        : "#9ca3af",
+    nameColor:        "var(--ac-text)",
+    roleColor:        "var(--ac-muted)",
+    chevronColor:     "var(--ac-muted)",
     msgActiveBg:      isDark ? "var(--autocity-accent-20)"      : "var(--autocity-accent-10)",
     msgInactiveBg:    isDark ? "rgba(255,255,255,0.05)"         : "rgba(0,0,0,0.04)",
-    msgText:          isDark ? "#d1d5db"                        : "#374151",
-    sectionLabel:     isDark ? "#9ca3af"                        : "#6b7280",
+    msgText:          "var(--ac-text)",
+    sectionLabel:     "var(--ac-muted)",
     sectionHover:     isDark ? "rgba(255,255,255,0.05)"         : "rgba(0,0,0,0.04)",
-    navItemText:      isDark ? "#d1d5db"                        : "#374151",
+    navItemText:      "var(--ac-text)",
     navItemHoverBg:   isDark ? "rgba(255,255,255,0.05)"         : "rgba(0,0,0,0.04)",
     navItemActiveBg:  isDark ? "var(--autocity-accent-20)"      : "var(--autocity-accent-10)",
     navItemActiveRing: isDark ? "var(--autocity-accent-30)"     : "var(--autocity-accent-25)",
-    iconInactive:     isDark ? "#9ca3af"                        : "#6b7280",
+    iconInactive:     "var(--ac-muted)",
     logoutStripBg:    isDark
       ? "linear-gradient(135deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.01) 100%)"
       : "linear-gradient(135deg,rgba(0,0,0,0.03) 0%,rgba(0,0,0,0.01) 100%)",
     logoutStripBorder: isDark ? "rgba(255,255,255,0.08)"        : "rgba(0,0,0,0.08)",
     logoutBtnBg:       isDark ? "rgba(255,255,255,0.03)"        : "rgba(0,0,0,0.03)",
     logoutBtnBorder:   isDark ? "rgba(255,255,255,0.07)"        : "rgba(0,0,0,0.07)",
-    logoutText:        isDark ? "#d1d5db"                       : "#374151",
+    logoutText:        "var(--ac-text)",
     logoutKbdBg:       isDark ? "rgba(255,255,255,0.05)"        : "rgba(0,0,0,0.05)",
     logoutKbdBorder:   isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.10)",
-    mobileBarBg:       isDark
-      ? "linear-gradient(180deg,rgba(10,10,12,0.55) 0%,rgba(5,5,7,0.85) 100%)"
-      : "linear-gradient(180deg,rgba(255,255,255,0.80) 0%,rgba(248,248,250,0.97) 100%)",
-    mobileBarBorder:   isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.08)",
+    mobileBarBg:       "color-mix(in srgb, var(--ac-panel) 94%, transparent)",
+    mobileBarBorder:   "var(--ac-border)",
     mobileBarShadow:   isDark ? "0 -12px 40px rgba(0,0,0,0.5)" : "0 -4px 24px rgba(0,0,0,0.08)",
-    mobileIconInactive: isDark ? "#9ca3af"                      : "#6b7280",
-    mobileLabelInactive: isDark ? "#6b7280"                     : "#9ca3af",
+    mobileIconInactive: "var(--ac-muted)",
+    mobileLabelInactive: "var(--ac-muted)",
     mobileIndicatorBg:  isDark ? "rgba(255,255,255,0.15)"       : "rgba(0,0,0,0.12)",
-    overlayMenuBg:     isDark ? "#050505"                       : "#ffffff",
+    overlayMenuBg:     "var(--ac-panel)",
     overlayMenuBorder: isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.08)",
     overlayItemBg:     isDark ? "rgba(255,255,255,0.05)"        : "rgba(0,0,0,0.04)",
     overlayItemHover:  isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.07)",
     overlayItemActiveBg: isDark ? "var(--autocity-accent-20)"   : "var(--autocity-accent-10)",
-    overlayText:       isDark ? "#d1d5db"                       : "#374151",
-    overlayRole:       isDark ? "#9ca3af"                       : "#6b7280",
-    modalBg:           isDark ? "#050505"                       : "#ffffff",
+    overlayText:       "var(--ac-text)",
+    overlayRole:       "var(--ac-muted)",
+    modalBg:           "var(--ac-panel)",
     modalBorder:       isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.08)",
-    modalText:         isDark ? "#d1d5db"                       : "#374151",
-    modalLabel:        isDark ? "#9ca3af"                       : "#6b7280",
+    modalText:         "var(--ac-text)",
+    modalLabel:        "var(--ac-muted)",
     modalKbdBg:        isDark ? "rgba(255,255,255,0.05)"        : "rgba(0,0,0,0.05)",
     modalKbdBorder:    isDark ? "rgba(255,255,255,0.10)"        : "rgba(0,0,0,0.10)",
-    modalKbdText:      isDark ? "#9ca3af"                       : "#6b7280",
+    modalKbdText:      "var(--ac-muted)",
     modalRowHover:     isDark ? "rgba(255,255,255,0.05)"        : "rgba(0,0,0,0.03)",
     modalFooterBg:     isDark ? "rgba(0,0,0,0.50)"             : "rgba(0,0,0,0.03)",
-    modalSubText:      isDark ? "#6b7280"                       : "#9ca3af",
+    modalSubText:      "var(--ac-muted)",
     scrollTrack:       isDark ? "rgba(10,10,10,0.3)"            : "rgba(240,240,240,0.8)",
     scrollThumb:       isDark ? "var(--autocity-accent-30)"     : "var(--autocity-accent-25)",
     scrollThumbHover:  isDark ? "var(--autocity-accent-50)"     : "var(--autocity-accent-45)",
@@ -457,7 +455,7 @@ function UserProfileSection({
         <div className="relative">
           <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg ring-2 transition-all"
             style={{
-              background: "linear-gradient(135deg, var(--autocity-accent), var(--autocity-accent-strong))",
+              background: "var(--ac-action)",
               
             }}
           >
@@ -477,7 +475,7 @@ function UserProfileSection({
               </p>
               <p className="text-xs truncate font-medium" style={{ color: th.roleColor }}>{user.role}</p>
             </div>
-            <ChevronRight className="h-4 w-4 group-hover:text-[color:var(--autocity-accent)] group-hover:translate-x-0.5 transition-all"
+            <ChevronRight className="h-4 w-4 group-hover:text-ac-link group-hover:translate-x-0.5 transition-all"
               style={{ color: th.chevronColor }}
             />
           </>
@@ -500,12 +498,12 @@ function UserProfileSection({
           <div className={`flex items-center ${desktopCollapsed ? "" : "space-x-3"}`}>
             <MessageCircle
               className="h-5 w-5 transition-all"
-              style={{ color: pathname === "/autocityPro/messages" ? "var(--autocity-accent)" : th.iconInactive }}
+              style={{ color: pathname === "/autocityPro/messages" ? "var(--ac-link)" : th.iconInactive }}
             />
             {!desktopCollapsed && <span className="font-medium">Chat+</span>}
           </div>
           {unreadCount > 0 && (
-            <span className={`${desktopCollapsed ? "absolute translate-x-3 -translate-y-3 px-1.5" : "px-2"} py-0.5 text-xs font-bold bg-[color:var(--autocity-accent)] text-white rounded-full animate-pulse`}>
+            <span className={`${desktopCollapsed ? "absolute translate-x-3 -translate-y-3 px-1.5" : "px-2"} py-0.5 text-xs font-bold bg-ac-action text-ac-on-accent rounded-full animate-pulse`}>
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
@@ -572,7 +570,7 @@ function NavigationMenu({
                 )}
                 <item.icon
                   className="h-5 w-5 flex-shrink-0 transition-all duration-200 group-hover:scale-110"
-                  style={{ color: isActive ? "var(--autocity-accent)" : th.iconInactive }}
+                  style={{ color: isActive ? "var(--ac-link)" : th.iconInactive }}
                 />
               </button>
             );
@@ -644,7 +642,7 @@ function NavigationMenu({
                     <div className="flex items-center space-x-3 relative z-10">
                       <item.icon
                         className="h-5 w-5 flex-shrink-0 transition-all duration-200"
-                        style={{ color: isActive ? "var(--autocity-accent)" : th.iconInactive }}
+                        style={{ color: isActive ? "var(--ac-link)" : th.iconInactive }}
                       />
                       <span className={`font-medium ${isActive ? "font-semibold" : ""}`}>{item.name}</span>
                     </div>
@@ -717,14 +715,14 @@ function LogoutStrip({
           el.style.color = th.logoutText;
         }}
       >
-        <LogOut className="h-5 w-5 transition-colors duration-200 group-hover:text-[color:var(--autocity-accent)]"
+        <LogOut className="h-5 w-5 transition-colors duration-200 group-hover:text-ac-link"
           style={{ color: th.iconInactive }}
         />
         {!desktopCollapsed && (
           <>
             <span className="font-medium">Logout</span>
             <kbd
-              className="ml-auto px-2 py-1 rounded text-xs font-mono transition-all duration-200 group-hover:text-[color:var(--autocity-accent)]"
+              className="ml-auto px-2 py-1 rounded text-xs font-mono transition-all duration-200 group-hover:text-ac-link"
               style={{
                 background: th.logoutKbdBg,
                 border: `1px solid ${th.logoutKbdBorder}`,
@@ -808,13 +806,13 @@ function MobileBottomBar({
                   )}
                   <item.icon
                     className="h-6 w-6 transition-colors duration-200"
-                    style={{ color: isActive ? "var(--autocity-accent)" : th.mobileIconInactive }}
+                    style={{ color: isActive ? "var(--ac-link)" : th.mobileIconInactive }}
                     strokeWidth={isActive ? 2.5 : 2}
                   />
                 </div>
                 <span
                   className="text-[10px] font-medium mt-0.5 transition-colors duration-200"
-                  style={{ color: isActive ? "var(--autocity-accent)" : th.mobileLabelInactive }}
+                  style={{ color: isActive ? "var(--ac-link)" : th.mobileLabelInactive }}
                 >
                   {item.name}
                 </span>
@@ -844,14 +842,14 @@ function MobileBottomBar({
                       )}
                       <MessageCircle
                         className="h-6 w-6 transition-colors duration-200"
-                        style={{ color: isActive ? "var(--autocity-accent)" : th.mobileIconInactive }}
+                        style={{ color: isActive ? "var(--ac-link)" : th.mobileIconInactive }}
                         strokeWidth={isActive ? 2.5 : 2}
                       />
                       {unreadCount > 0 && (
                         <span
                           className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center text-white text-[10px] font-bold rounded-full px-1"
                           style={{
-                            background: "linear-gradient(135deg,var(--autocity-accent),var(--autocity-accent-strong))",
+                            background: "var(--ac-action)",
                             boxShadow: "0 2px 8px var(--autocity-accent-50)",
                           }}
                         >
@@ -861,7 +859,7 @@ function MobileBottomBar({
                     </div>
                     <span
                       className="text-[10px] font-medium mt-0.5 transition-colors duration-200"
-                      style={{ color: isActive ? "var(--autocity-accent)" : th.mobileLabelInactive }}
+                      style={{ color: isActive ? "var(--ac-link)" : th.mobileLabelInactive }}
                     >
                       Chat+
                     </span>
@@ -975,7 +973,7 @@ function MobileMenuOverlay({
               </div>
             ) : (
               <div className="p-2 rounded-xl" style={{ background: "var(--autocity-accent-10)" }}>
-                <Grid3x3 className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                <Grid3x3 className="h-5 w-5 text-ac-link" />
               </div>
             )}
             <div className="min-w-0">
@@ -1006,7 +1004,7 @@ function MobileMenuOverlay({
             >
               <div className="relative">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg"
-                  style={{ background: "linear-gradient(135deg,var(--autocity-accent),var(--autocity-accent-strong))" }}
+                  style={{ background: "var(--ac-action)" }}
                 >
                   <span className="text-base font-bold text-white">{user.firstName?.[0]}{user.lastName?.[0]}</span>
                 </div>
@@ -1039,13 +1037,13 @@ function MobileMenuOverlay({
                   >
                     <MessageCircle
                       className="h-5 w-5"
-                      style={{ color: pathname === "/autocityPro/messages" ? "var(--autocity-accent)" : th.iconInactive }}
+                      style={{ color: pathname === "/autocityPro/messages" ? "var(--ac-link)" : th.iconInactive }}
                     />
                   </div>
                   <span className="font-medium">Chat+</span>
                 </div>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 text-xs font-bold bg-[color:var(--autocity-accent)] text-white rounded-full animate-pulse">
+                  <span className="px-2 py-0.5 text-xs font-bold bg-ac-action text-ac-on-accent rounded-full animate-pulse">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
@@ -1084,7 +1082,7 @@ function MobileMenuOverlay({
                       >
                         <item.icon
                           className="h-5 w-5"
-                          style={{ color: isActive ? "var(--autocity-accent)" : th.iconInactive }}
+                          style={{ color: isActive ? "var(--ac-link)" : th.iconInactive }}
                         />
                       </div>
                       <span className="font-medium">{item.name}</span>
@@ -1110,7 +1108,7 @@ function MobileMenuOverlay({
           <button
             onClick={onLogout}
             data-sidebar-nav-item="true"
-            className="w-full flex items-center justify-center space-x-2 py-3 text-sm rounded-xl text-[color:var(--autocity-accent)] mt-2 transition-all touch-manipulation"
+            className="w-full flex items-center justify-center space-x-2 py-3 text-sm rounded-xl text-ac-link mt-2 transition-all touch-manipulation"
             style={{ background: "var(--autocity-accent-10)" }}
           >
             <LogOut className="h-5 w-5" />
@@ -1150,7 +1148,7 @@ function KeyboardShortcutsModal({
         >
           <div className="flex items-center space-x-3">
             <div className="p-2 rounded-xl" style={{ background: "var(--autocity-accent-10)" }}>
-              <Keyboard className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+              <Keyboard className="h-5 w-5 text-ac-link" />
             </div>
             <div>
               <h3 className="text-xl font-bold">Keyboard Shortcuts</h3>

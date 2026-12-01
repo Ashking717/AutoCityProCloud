@@ -550,24 +550,25 @@ export default function EditProductModal({
   const displayedCurrentStock = Number(product.currentStock || 0);
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-y-auto">
-      <div className="bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-2xl shadow-2xl max-w-2xl w-full my-8 border border-white/10 max-h-[90vh] overflow-hidden">
-        <div className="flex justify-between items-center px-4 md:px-6 py-4 border-b border-white/5 sticky top-0 bg-[#050505]/95 backdrop-blur-sm z-10">
-          <h2 className="text-lg md:text-xl font-bold text-white">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="edit-product-title" className="bg-ac-panel rounded-2xl shadow-2xl flex w-full max-w-2xl flex-col border border-ac-border max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-hidden">
+        <div className="flex justify-between items-center px-4 md:px-6 py-4 border-b border-ac-border shrink-0 bg-ac-panel">
+          <h2 id="edit-product-title" className="text-lg md:text-xl font-bold text-ac-text">
             Edit Product
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-2 rounded-xl hover:bg-white/5 active:scale-95 transition-all"
+            aria-label="Close product form"
+            className="text-ac-muted hover:text-ac-text p-2 rounded-xl hover:bg-ac-raised active:scale-95 transition-all"
           >
             <X className="h-5 w-5 md:h-6 md:w-6" />
           </button>
         </div>
 
-        <div className="p-4 md:p-6 space-y-4 overflow-y-auto max-h-[calc(90vh-140px)]">
+        <div className="p-4 md:p-6 space-y-4 min-h-0 overflow-y-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Product Name *
                 <input
                   type="text"
@@ -575,13 +576,13 @@ export default function EditProductModal({
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Description
                 <textarea
                   value={formData.description}
@@ -589,13 +590,13 @@ export default function EditProductModal({
                     setFormData({ ...formData, description: e.target.value })
                   }
                   rows={2}
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
 
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Category
                 <div className="flex gap-2">
                 <select
@@ -603,16 +604,16 @@ export default function EditProductModal({
                   onChange={(e) =>
                     setFormData({ ...formData, categoryId: e.target.value })
                   }
-                  className="flex-1 px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="flex-1 px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 >
-                  <option value="" className="text-[#050505]">
+                  <option value="" className="bg-ac-panel text-ac-text">
                     Select Category
                   </option>
                   {categories.map((cat) => (
                     <option
                       key={cat._id}
                       value={cat._id}
-                      className="text-[#050505]"
+                      className="bg-ac-panel text-ac-text"
                     >
                       {cat.name}
                     </option>
@@ -620,7 +621,7 @@ export default function EditProductModal({
                 </select>
                 <button
                   onClick={onQuickAddCategory}
-                  className="px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-colors text-white active:scale-95"
+                  className="px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] rounded-lg hover:bg-[color:var(--autocity-accent-20)] transition-colors text-ac-text active:scale-95"
                   title="Quick Add Category"
                 >
                   <Plus className="h-4 w-4" />
@@ -630,7 +631,7 @@ export default function EditProductModal({
             </div>
 
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 SKU *
                 <input
                   type="text"
@@ -638,22 +639,22 @@ export default function EditProductModal({
                   onChange={(e) =>
                     setFormData({ ...formData, sku: e.target.value })
                   }
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
 
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Product Location
                 <div className="flex gap-2">
                   <select
                     value={selectedLocationId}
                     onChange={(event) => handleLocationChange(event.target.value)}
-                    className="flex-1 px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="flex-1 px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                   >
                     {!selectedLocationId && formData.location && (
-                      <option value="" className="text-[#050505]">
+                      <option value="" className="bg-ac-panel text-ac-text">
                         {formData.location}
                       </option>
                     )}
@@ -664,7 +665,7 @@ export default function EditProductModal({
                       <option
                         key={location._id}
                         value={location._id}
-                        className="text-[#050505]"
+                        className="bg-ac-panel text-ac-text"
                       >
                         {location.name}
                       </option>
@@ -673,7 +674,7 @@ export default function EditProductModal({
                   <button
                     type="button"
                     onClick={() => setShowNewLocation((current) => !current)}
-                    className="px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] rounded-lg text-white hover:bg-[color:var(--autocity-accent-20)] transition-colors"
+                    className="px-3 py-2 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] rounded-lg text-ac-text hover:bg-[color:var(--autocity-accent-20)] transition-colors"
                     title="Create a stock location"
                   >
                     <Plus className="h-4 w-4" />
@@ -687,29 +688,29 @@ export default function EditProductModal({
                     value={newLocationName}
                     onChange={(e) => setNewLocationName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleAddLocation()}
-                    className="flex-1 px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="flex-1 px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                     placeholder="New location name"
                   />
                   <button
                     type="button"
                     onClick={handleAddLocation}
                     disabled={addingLocation}
-                    className="px-3 py-2 bg-[color:var(--autocity-accent)] rounded-lg text-white text-sm font-semibold hover:opacity-90 disabled:opacity-50 active:scale-95 transition-all"
+                    className="px-3 py-2 bg-ac-action rounded-lg text-ac-on-accent text-sm font-semibold hover:opacity-90 disabled:opacity-50 active:scale-95 transition-all"
                   >
                     {addingLocation ? "Adding..." : "Add"}
                   </button>
                 </div>
               )}
-              <p className="mt-1 text-[11px] text-gray-500">
+              <p className="mt-1 text-[11px] text-ac-muted">
                 Edit each location quantity directly. Saving records audited transfers and stock adjustments, and updates total stock to match these rows.
               </p>
-              <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-3">
+              <div className="mt-3 rounded-lg border border-ac-border bg-ac-raised p-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-gray-300">
+                    <p className="text-xs font-semibold text-ac-text">
                       Location stock split
                     </p>
-                    <p className="text-[11px] text-gray-500">
+                    <p className="text-[11px] text-ac-muted">
                       Current stock is calculated from these rows.
                     </p>
                   </div>
@@ -717,7 +718,7 @@ export default function EditProductModal({
                     type="button"
                     onClick={addLocationSplit}
                     disabled={stockLocations.length === 0 || locationSplits.length >= stockLocations.length}
-                    className="px-2.5 py-1.5 text-xs rounded-lg bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-white hover:bg-[color:var(--autocity-accent-20)] disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="px-2.5 py-1.5 text-xs rounded-lg bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-ac-text hover:bg-[color:var(--autocity-accent-20)] disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Add location
                   </button>
@@ -729,10 +730,10 @@ export default function EditProductModal({
                         <select
                           value={split.locationId}
                           onChange={(event) => updateLocationSplit(split.id, "locationId", event.target.value)}
-                          className="px-2 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                          className="px-2 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
                         >
                           {!split.locationId && split.locationName && (
-                            <option value="" className="text-[#050505]">
+                            <option value="" className="bg-ac-panel text-ac-text">
                               {split.locationName}
                             </option>
                           )}
@@ -743,7 +744,7 @@ export default function EditProductModal({
                             <option
                               key={location._id}
                               value={location._id}
-                              className="text-[#050505]"
+                              className="bg-ac-panel text-ac-text"
                             >
                               {location.name}
                             </option>
@@ -755,13 +756,13 @@ export default function EditProductModal({
                           step="any"
                           value={split.quantity}
                           onChange={(event) => updateLocationSplit(split.id, "quantity", event.target.value)}
-                          className="px-2 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                          className="px-2 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
                           placeholder="Qty"
                         />
                         <button
                           type="button"
                           onClick={() => removeLocationSplit(split.id)}
-                          className="rounded-lg border border-white/10 bg-white/[0.03] text-gray-400 hover:text-red-400 hover:border-red-500/30 flex items-center justify-center transition-colors"
+                          className="rounded-lg border border-ac-border bg-ac-raised text-ac-muted hover:text-ac-negative hover:border-red-500/30 flex items-center justify-center transition-colors"
                           title="Remove this allocation"
                         >
                           <X className="h-3.5 w-3.5" />
@@ -770,19 +771,19 @@ export default function EditProductModal({
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-3 text-[11px] text-gray-500">
+                  <p className="mt-3 text-[11px] text-ac-muted">
                     No stock rows yet. Add a split row to assign stock to a location.
                   </p>
                 )}
-                <p className="mt-3 text-[11px] text-gray-400">
+                <p className="mt-3 text-[11px] text-ac-muted">
                   Total stock:{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-ac-text">
                     {locationSplits
                       .reduce((sum, split) => sum + (Number(split.quantity) || 0), 0)
                       .toFixed(2)}
                   </span>
                   {Math.abs(displayedAllocationTotal - displayedCurrentStock) > 0.000001 && (
-                    <span className={displayedAllocationTotal > displayedCurrentStock ? "ml-2 text-green-400" : "ml-2 text-amber-400"}>
+                    <span className={displayedAllocationTotal > displayedCurrentStock ? "ml-2 text-ac-positive" : "ml-2 text-ac-warning"}>
                       ({displayedAllocationTotal > displayedCurrentStock ? "+" : ""}{(displayedAllocationTotal - displayedCurrentStock).toFixed(2)} adjustment)
                     </span>
                   )}
@@ -791,7 +792,7 @@ export default function EditProductModal({
             </div>
 
             <div>
-              <label htmlFor="edit-product-barcode" className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="edit-product-barcode" className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Barcode
               </label>
                 <input
@@ -802,19 +803,19 @@ export default function EditProductModal({
                     setFormData({ ...formData, barcode: e.target.value })
                   }
                   placeholder="Manufacturer barcode or distinct internal barcode"
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
-              <p className="mt-1 text-[11px] text-gray-500">
+              <p className="mt-1 text-[11px] text-ac-muted">
                 If this is empty, the print-label action can generate a distinct internal barcode.
               </p>
             </div>
 
             <div className="md:col-span-2">
               <div className="mb-2 flex items-center justify-between gap-3">
-                <label className="block text-xs md:text-sm font-medium text-gray-300">
+                <label className="block text-xs md:text-sm font-medium text-ac-text">
                   Stock unit
                 </label>
-                <span className="rounded-full border border-[color:var(--autocity-accent-30)] bg-[color:var(--autocity-accent-10)] px-2.5 py-1 text-xs font-semibold text-[color:var(--autocity-accent)]">
+                <span className="rounded-full border border-[color:var(--autocity-accent-30)] bg-[color:var(--autocity-accent-10)] px-2.5 py-1 text-xs font-semibold text-ac-link">
                   Selected: {getProductUnitLabel(formData.unit)}
                 </span>
               </div>
@@ -829,21 +830,21 @@ export default function EditProductModal({
                       disabled
                       className={`rounded-lg border px-3 py-2 text-left transition-all ${
                         isSelected
-                          ? "border-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)] text-white ring-1 ring-[color:var(--autocity-accent-30)]"
-                          : "border-white/10 bg-[#050505] text-gray-500"
+                          ? "border-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)] text-ac-text ring-1 ring-[color:var(--autocity-accent-30)]"
+                          : "border-ac-border bg-ac-raised text-ac-muted"
                       }`}
                     >
                       <span className="block text-sm font-semibold">
                         {unitOption.label}
                       </span>
-                      <span className="block text-[11px] text-gray-500">
+                      <span className="block text-[11px] text-ac-muted">
                         {unitOption.shortLabel}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2 text-[11px] text-gray-500">
+              <p className="mt-2 text-[11px] text-ac-muted">
                 Stock unit is immutable after creation so historical movements retain their meaning.
               </p>
             </div>
@@ -855,13 +856,13 @@ export default function EditProductModal({
               id="editIsVehicle"
               checked={isVehicle}
               onChange={(e) => setIsVehicle(e.target.checked)}
-              className="h-4 w-4 text-[color:var(--autocity-accent)]"
+              className="h-4 w-4 text-ac-link"
             />
             <label
               htmlFor="editIsVehicle"
-              className="text-xs md:text-sm font-medium text-white flex items-center cursor-pointer"
+              className="text-xs md:text-sm font-medium text-ac-text flex items-center cursor-pointer"
             >
-              <Car className="h-4 w-4 mr-2 text-[color:var(--autocity-accent)]" />
+              <Car className="h-4 w-4 mr-2 text-ac-link" />
               This is a vehicle or vehicle part
             </label>
           </div>
@@ -869,7 +870,7 @@ export default function EditProductModal({
           {isVehicle && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[color:var(--autocity-accent-05)] rounded-xl border border-[color:var(--autocity-accent-10)]">
               <div>
-                <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Make *
                   <select
                     value={formData.carMake}
@@ -880,13 +881,13 @@ export default function EditProductModal({
                         carModel: "",
                       })
                     }
-                    className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                   >
-                    <option value="" className="text-[#050505]">
+                    <option value="" className="bg-ac-panel text-ac-text">
                       Select Make
                     </option>
                     {Object.keys(carMakesModels).map((make) => (
-                      <option key={make} value={make} className="text-[#050505]">
+                      <option key={make} value={make} className="bg-ac-panel text-ac-text">
                         {make}
                       </option>
                     ))}
@@ -895,17 +896,17 @@ export default function EditProductModal({
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Model
                   <select
                     value={formData.carModel}
                     onChange={(e) =>
                       setFormData({ ...formData, carModel: e.target.value })
                     }
-                    className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                     disabled={!formData.carMake}
                   >
-                    <option value="" className="text-[#050505]">
+                    <option value="" className="bg-ac-panel text-ac-text">
                       Select Model
                     </option>
                     {formData.carMake &&
@@ -914,7 +915,7 @@ export default function EditProductModal({
                           <option
                             key={model}
                             value={model}
-                            className="text-[#050505]"
+                            className="bg-ac-panel text-ac-text"
                           >
                             {model}
                           </option>
@@ -925,28 +926,28 @@ export default function EditProductModal({
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Variant
                   <select
                     value={formData.variant}
                     onChange={(e) =>
                       setFormData({ ...formData, variant: e.target.value })
                     }
-                    className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                   >
-                    <option value="" className="text-[#050505]">
+                    <option value="" className="bg-ac-panel text-ac-text">
                       Select Variant
                     </option>
                     {vehicleVariants.map((variant) => (
                       <option
                         key={variant}
                         value={variant}
-                        className="text-[#050505]"
+                        className="bg-ac-panel text-ac-text"
                       >
                         {variant}
                       </option>
                     ))}
-                    <option value={CUSTOM_OPTION_VALUE} className="text-[#050505]">
+                    <option value={CUSTOM_OPTION_VALUE} className="bg-ac-panel text-ac-text">
                       Custom...
                     </option>
                   </select>
@@ -954,28 +955,28 @@ export default function EditProductModal({
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Color
                   <select
                     value={formData.color}
                     onChange={(e) =>
                       setFormData({ ...formData, color: e.target.value })
                     }
-                    className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                   >
-                    <option value="" className="text-[#050505]">
+                    <option value="" className="bg-ac-panel text-ac-text">
                       Select Color
                     </option>
                     {vehicleColors.map((color) => (
                       <option
                         key={color}
                         value={color}
-                        className="text-[#050505]"
+                        className="bg-ac-panel text-ac-text"
                       >
                         {color}
                       </option>
                     ))}
-                    <option value={CUSTOM_OPTION_VALUE} className="text-[#050505]">
+                    <option value={CUSTOM_OPTION_VALUE} className="bg-ac-panel text-ac-text">
                       Custom...
                     </option>
                   </select>
@@ -984,13 +985,13 @@ export default function EditProductModal({
 
               {formData.variant === CUSTOM_OPTION_VALUE && (
                 <div className="md:col-span-2">
-                  <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                     Custom Variant
                     <input
                       type="text"
                       value={customVariant}
                       onChange={(e) => setCustomVariant(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                      className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                       placeholder="Enter custom variant"
                     />
                   </label>
@@ -999,13 +1000,13 @@ export default function EditProductModal({
 
               {formData.color === CUSTOM_OPTION_VALUE && (
                 <div className="md:col-span-2">
-                  <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                     Custom Color
                     <input
                       type="text"
                       value={customColor}
                       onChange={(e) => setCustomColor(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                      className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                       placeholder="Enter custom color"
                     />
                   </label>
@@ -1013,11 +1014,11 @@ export default function EditProductModal({
               )}
 
               <div className="md:col-span-2">
-                <label htmlFor="edit-product-year-from" className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label htmlFor="edit-product-year-from" className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Year Range (Compatibility)
                   <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">
+                    <label className="block text-xs text-ac-muted mb-1">
                       From
                       <input
                         id="edit-product-year-from"
@@ -1026,7 +1027,7 @@ export default function EditProductModal({
                         onChange={(e) =>
                           setFormData({ ...formData, yearFrom: e.target.value })
                         }
-                        className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                        className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                         placeholder="e.g., 2015"
                         min="1900"
                         max="2100"
@@ -1034,7 +1035,7 @@ export default function EditProductModal({
                     </label>
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">
+                    <label className="block text-xs text-ac-muted mb-1">
                       To
                       <input
                         type="number"
@@ -1042,7 +1043,7 @@ export default function EditProductModal({
                         onChange={(e) =>
                           setFormData({ ...formData, yearTo: e.target.value })
                         }
-                        className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                        className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                         placeholder="e.g., 2020"
                         min="1900"
                         max="2100"
@@ -1051,13 +1052,13 @@ export default function EditProductModal({
                   </div>
                   </div>
                 </label>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-ac-muted mt-1">
                   Leave "To" empty for current year onwards (e.g., 2018+)
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                   Part Number
                   <input
                     type="text"
@@ -1065,7 +1066,7 @@ export default function EditProductModal({
                     onChange={(e) =>
                       setFormData({ ...formData, partNumber: e.target.value })
                     }
-                    className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                     placeholder="Part number"
                   />
                 </label>
@@ -1075,7 +1076,7 @@ export default function EditProductModal({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Cost Price
                 <input
                   type="number"
@@ -1089,12 +1090,12 @@ export default function EditProductModal({
                   }
                   min="0"
                   step="0.01"
-                  className={`w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent ${Number(product.currentStock || 0) > 0 ? "opacity-70 cursor-not-allowed" : ""}`}
+                  className={`w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent ${Number(product.currentStock || 0) > 0 ? "opacity-70 cursor-not-allowed" : ""}`}
                 />
               </label>
             </div>
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Selling Price
                 <input
                   type="number"
@@ -1107,12 +1108,12 @@ export default function EditProductModal({
                   }
                   min="0"
                   step="0.01"
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Tax Rate (%)
                 <input
                   type="number"
@@ -1126,7 +1127,7 @@ export default function EditProductModal({
                   min="0"
                   max="100"
                   step="0.1"
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
@@ -1134,22 +1135,22 @@ export default function EditProductModal({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Current Stock
                 <input
                   type="number"
                   value={formData.currentStock}
                   readOnly
                   min="0"
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base opacity-80 cursor-not-allowed"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base opacity-80 cursor-not-allowed"
                 />
               </label>
-              <p className="mt-1 text-[11px] text-gray-500">
+              <p className="mt-1 text-[11px] text-ac-muted">
                 Locked total. Redistribute it using the location stock split above.
               </p>
             </div>
             <div>
-              <label className="block text-xs md:text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-xs md:text-sm font-medium text-ac-text mb-1">
                 Min Stock
                 <input
                   type="number"
@@ -1161,24 +1162,24 @@ export default function EditProductModal({
                     })
                   }
                   min="0"
-                  className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text text-sm md:text-base focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </label>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-end gap-3 px-4 md:px-6 py-4 border-t border-white/5 sticky bottom-0 bg-[#050505]/95 backdrop-blur-sm">
+        <div className="flex flex-col sm:flex-row justify-end gap-3 px-4 md:px-6 py-4 border-t border-ac-border shrink-0 bg-ac-panel">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-white/10 text-gray-300 rounded-xl hover:bg-white/5 transition-colors active:scale-95"
+            className="px-4 py-2 border border-ac-border text-ac-text rounded-xl hover:bg-ac-raised transition-colors active:scale-95"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Updating..." : "Update Product"}
           </button>

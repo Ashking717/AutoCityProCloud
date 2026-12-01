@@ -69,7 +69,7 @@ export default function PurchaseDetailPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:           isDark ? '#050505'                                                    : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     // Header
     headerBg:         isDark ? 'linear-gradient(135deg,var(--autocity-header-from-dark),var(--autocity-header-via-dark),var(--autocity-header-to-dark))'           : 'linear-gradient(135deg,var(--autocity-header-from-light),var(--autocity-header-via-light),var(--autocity-header-to-light))',
     headerBorder:     isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.08)',
@@ -81,44 +81,44 @@ export default function PurchaseDetailPage() {
     headerBtnText:    isDark ? '#ffffff'                                                    : 'var(--autocity-header-text-light)',
     // Cards
     cardBg:           isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    cardBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
+    cardBorder: 'var(--ac-border)',
     // Inner items
-    itemBg:           isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.04)',
-    itemBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
+    itemBg: 'var(--ac-raised)',
+    itemBorder: 'var(--ac-border)',
     // Text
-    textPrimary:      isDark ? '#ffffff'                                                    : '#111827',
-    textSecondary:    isDark ? '#9ca3af'                                                    : '#6b7280',
-    textMuted:        isDark ? '#6b7280'                                                    : '#9ca3af',
+    textPrimary: 'var(--ac-text)',
+    textSecondary: 'var(--ac-muted)',
+    textMuted: 'var(--ac-muted)',
     // Table
-    tableHeadBorder:  isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    tableHeadText:    isDark ? '#9ca3af'                                                    : '#6b7280',
+    tableHeadBorder: 'var(--ac-border)',
+    tableHeadText: 'var(--ac-muted)',
     tableRowDivider:  isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    tableRowHover:    isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.02)',
+    tableRowHover: 'var(--ac-raised)',
     // Summary dividers
     summaryDivider:   isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.06)',
-    summaryTopBorder: isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.10)',
+    summaryTopBorder: 'var(--ac-border)',
     // Inputs
-    inputBg:          isDark ? 'rgba(255,255,255,0.05)'                                    : '#ffffff',
-    inputBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.12)',
-    inputText:        isDark ? '#ffffff'                                                    : '#111827',
-    inputPH:          isDark ? '#6b7280'                                                    : '#9ca3af',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    inputPH: 'var(--ac-muted)',
     // Modals
     modalOverlay:     isDark ? 'rgba(0,0,0,0.80)'                                          : 'rgba(0,0,0,0.50)',
     modalBg:          isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    modalBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    modalTitle:       isDark ? '#ffffff'                                                    : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:     isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    modalCloseText:   isDark ? '#9ca3af'                                                    : '#6b7280',
+    modalCloseText: 'var(--ac-muted)',
     // Payment method pill
     pillBg:           isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    pillBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.10)',
+    pillBorder: 'var(--ac-border)',
     // Loading / not found screens
-    loadingText:      isDark ? '#ffffff'                                                    : '#111827',
-    emptyIcon:        isDark ? '#4b5563'                                                    : '#d1d5db',
+    loadingText: 'var(--ac-text)',
+    emptyIcon: 'var(--ac-muted)',
   };
 
   const inputStyle = { background: th.inputBg, border: `1px solid ${th.inputBorder}`, color: th.inputText };
-  const inputClass = "focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/50 focus:border-[color:var(--autocity-accent-50)]";
+  const inputClass = "focus:outline-none focus:ring-2 focus:ring-ac-link focus:border-[color:var(--autocity-accent-50)]";
 
   useEffect(() => { fetchUser(); fetchPurchase(); fetchPayments(); }, [purchaseId]);
 
@@ -174,11 +174,11 @@ export default function PurchaseDetailPage() {
   const getStatusColor = (status: string) => {
     switch (status?.toUpperCase()) {
       case "COMPLETED": case "PAID":
-        return isDark ? "bg-green-500/10 text-green-400 border-green-500/20" : "bg-green-50 text-green-700 border-green-200";
+        return isDark ? "bg-green-500/10 text-ac-positive border-green-500/20" : "bg-green-50 text-green-700 border-green-200";
       case "DRAFT":
-        return isDark ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" : "bg-yellow-50 text-yellow-700 border-yellow-200";
+        return isDark ? "bg-yellow-500/10 text-ac-warning border-yellow-500/20" : "bg-yellow-50 text-yellow-700 border-yellow-200";
       case "CANCELLED":
-        return isDark ? "bg-red-500/10 text-red-400 border-red-500/20" : "bg-red-50 text-red-700 border-red-200";
+        return isDark ? "bg-red-500/10 text-ac-negative border-red-500/20" : "bg-red-50 text-red-700 border-red-200";
       default:
         return isDark ? "bg-gray-500/10 text-gray-400 border-gray-500/20" : "bg-gray-50 text-gray-600 border-gray-200";
     }
@@ -211,10 +211,10 @@ export default function PurchaseDetailPage() {
       <MainLayout user={user} onLogout={handleLogout}>
         <div className="min-h-screen flex items-center justify-center transition-colors duration-500" style={{ background: th.pageBg }}>
           <div className="text-center">
-            <AlertCircle className="h-16 w-16 text-red-400 mx-auto mb-4" />
+            <AlertCircle className="h-16 w-16 text-ac-negative mx-auto mb-4" />
             <p className="text-lg font-medium" style={{ color: th.textPrimary }}>Purchase not found</p>
             <button onClick={() => router.push("/autocityPro/purchases")}
-              className="mt-4 px-6 py-2 bg-[color:var(--autocity-accent)] text-white rounded-xl hover:opacity-90 transition-all">
+              className="mt-4 px-6 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-all">
               Back to Purchases
             </button>
           </div>
@@ -275,7 +275,7 @@ export default function PurchaseDetailPage() {
               {/* Supplier */}
               <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <Users className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Supplier Information
+                  <Users className="h-5 w-5 mr-2 text-ac-link" />Supplier Information
                 </h2>
                 <div className="space-y-3">
                   <div>
@@ -301,7 +301,7 @@ export default function PurchaseDetailPage() {
               {/* Items Table */}
               <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <Package className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Purchase Items ({purchase.items.length})
+                  <Package className="h-5 w-5 mr-2 text-ac-link" />Purchase Items ({purchase.items.length})
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full">
@@ -343,11 +343,11 @@ export default function PurchaseDetailPage() {
                 <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-bold flex items-center" style={{ color: th.textPrimary }}>
-                      <History className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Payment History ({payments.length})
+                      <History className="h-5 w-5 mr-2 text-ac-link" />Payment History ({payments.length})
                     </h2>
                     {payments.length > 3 && (
                       <button onClick={() => setShowPaymentHistory(true)}
-                        className="text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] text-sm font-medium flex items-center gap-1 transition-colors">
+                        className="text-ac-link hover:text-[color:var(--autocity-accent-strong)] text-sm font-medium flex items-center gap-1 transition-colors">
                         View All<ChevronRight className="h-4 w-4" />
                       </button>
                     )}
@@ -358,7 +358,7 @@ export default function PurchaseDetailPage() {
                         <div className="flex items-center justify-between">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <Receipt className="h-4 w-4 text-green-400" />
+                              <Receipt className="h-4 w-4 text-ac-positive" />
                               <p className="font-semibold" style={{ color: th.textPrimary }}>{payment.voucherNumber}</p>
                             </div>
                             <p className="text-sm" style={{ color: th.textSecondary }}>
@@ -367,7 +367,7 @@ export default function PurchaseDetailPage() {
                               {!!payment.metadata?.discount && ` • Discount: ${formatCurrency(payment.metadata.discount)}`}
                             </p>
                           </div>
-                          <p className="text-green-400 font-bold text-lg">{formatCurrency(payment.metadata?.cashAmount ?? payment.totalCredit)}</p>
+                          <p className="text-ac-positive font-bold text-lg">{formatCurrency(payment.metadata?.cashAmount ?? payment.totalCredit)}</p>
                         </div>
                       </div>
                     ))}
@@ -379,7 +379,7 @@ export default function PurchaseDetailPage() {
               {purchase.notes && (
                 <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                   <h2 className="text-lg font-bold mb-3 flex items-center" style={{ color: th.textPrimary }}>
-                    <FileText className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Notes
+                    <FileText className="h-5 w-5 mr-2 text-ac-link" />Notes
                   </h2>
                   <p style={{ color: th.textSecondary }}>{purchase.notes}</p>
                 </div>
@@ -392,7 +392,7 @@ export default function PurchaseDetailPage() {
               {/* Financial Summary */}
               <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <DollarSign className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Financial Summary
+                  <DollarSign className="h-5 w-5 mr-2 text-ac-link" />Financial Summary
                 </h2>
                 <div className="space-y-4">
                   {[
@@ -408,15 +408,15 @@ export default function PurchaseDetailPage() {
                   ))}
                   <div className="flex justify-between items-center py-3 border-t" style={{ borderColor: th.summaryTopBorder }}>
                     <span className="font-bold text-lg" style={{ color: th.textPrimary }}>Grand Total:</span>
-                    <span className="text-[color:var(--autocity-accent)] font-bold text-xl">{formatCurrency(purchase.grandTotal)}</span>
+                    <span className="text-ac-link font-bold text-xl">{formatCurrency(purchase.grandTotal)}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-t pt-4" style={{ borderColor: th.summaryDivider }}>
                     <span style={{ color: th.textSecondary }}>Amount Paid:</span>
-                    <span className="text-green-400 font-semibold">{formatCurrency(purchase.amountPaid)}</span>
+                    <span className="text-ac-positive font-semibold">{formatCurrency(purchase.amountPaid)}</span>
                   </div>
                   <div className="flex justify-between items-center py-2">
                     <span className="font-semibold" style={{ color: th.textPrimary }}>Balance Due:</span>
-                    <span className={`font-bold text-lg ${purchase.balanceDue > 0 ? 'text-orange-400' : 'text-green-400'}`}>
+                    <span className={`font-bold text-lg ${purchase.balanceDue > 0 ? 'text-ac-warning' : 'text-ac-positive'}`}>
                       {formatCurrency(purchase.balanceDue)}
                     </span>
                   </div>
@@ -432,7 +432,7 @@ export default function PurchaseDetailPage() {
               {/* Payment Method */}
               <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <CreditCard className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Payment Method
+                  <CreditCard className="h-5 w-5 mr-2 text-ac-link" />Payment Method
                 </h2>
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border"
                   style={{ background: th.pillBg, borderColor: th.pillBorder }}>
@@ -444,7 +444,7 @@ export default function PurchaseDetailPage() {
               {/* Metadata */}
               <div className="rounded-2xl shadow-lg p-6 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center" style={{ color: th.textPrimary }}>
-                  <Calendar className="h-5 w-5 mr-2 text-[color:var(--autocity-accent)]" />Details
+                  <Calendar className="h-5 w-5 mr-2 text-ac-link" />Details
                 </h2>
                 <div className="space-y-3 text-sm">
                   <div>
@@ -467,33 +467,33 @@ export default function PurchaseDetailPage() {
             <div className="rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto border transition-colors duration-500" style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex justify-between items-center px-6 py-4 border-b" style={{ borderColor: th.summaryDivider }}>
                 <h2 className="text-xl font-bold" style={{ color: th.modalTitle }}>Record Payment</h2>
-                <button onClick={() => setShowPaymentModal(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => setShowPaymentModal(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-6 w-6" /></button>
               </div>
               <div className="p-6 space-y-4">
                 {/* Outstanding Balance */}
                 <div className="p-4 bg-orange-500/10 border border-orange-500/20 rounded-xl">
-                  <p className="text-orange-400 text-sm mb-1">Outstanding Balance</p>
+                  <p className="text-ac-warning text-sm mb-1">Outstanding Balance</p>
                   <p className="font-bold text-2xl" style={{ color: th.textPrimary }}>{formatCurrency(purchase.balanceDue)}</p>
                 </div>
                 {/* Amount */}
                 <div>
                   <label htmlFor="payment-amount" className="block text-sm font-medium mb-2" style={{ color: th.textPrimary }}>
-                    Payment Amount <span className="text-[color:var(--autocity-accent)]">*</span>
+                    Payment Amount <span className="text-ac-link">*</span>
                   </label>
                   <input id="payment-amount" type="number" value={paymentForm.amount}
                     onChange={e => setPaymentForm({ ...paymentForm, amount: e.target.value })}
                     placeholder="0.00" min="0" max={purchase.balanceDue} step="0.01"
                     className={`w-full px-4 py-3 rounded-xl ${inputClass}`} style={inputStyle} />
                   <button onClick={() => { setExtraPayments([]); setPaymentForm({ ...paymentForm, amount: Math.max(0, purchase.balanceDue - Number(paymentDiscount || 0)).toFixed(2) }); }}
-                    className="mt-2 text-[color:var(--autocity-accent)] text-sm hover:text-[color:var(--autocity-accent-strong)] transition-colors">
+                    className="mt-2 text-ac-link text-sm hover:text-[color:var(--autocity-accent-strong)] transition-colors">
                     Pay full amount
                   </button>
                 </div>
                 {/* Method */}
                 <div>
                   <label htmlFor="payment-method" className="block text-sm font-medium mb-2" style={{ color: th.textPrimary }}>
-                    Payment Method <span className="text-[color:var(--autocity-accent)]">*</span>
+                    Payment Method <span className="text-ac-link">*</span>
                   </label>
                   <select id="payment-method" value={paymentForm.paymentMethod} onChange={e => setPaymentForm({ ...paymentForm, paymentMethod: e.target.value })}
                     className={`w-full px-4 py-3 rounded-xl ${inputClass}`} style={inputStyle}>
@@ -560,7 +560,7 @@ export default function PurchaseDetailPage() {
               style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex justify-between items-center px-6 py-4 border-b" style={{ borderColor: th.summaryDivider }}>
                 <h2 className="text-xl font-bold" style={{ color: th.modalTitle }}>Payment History</h2>
-                <button onClick={() => setShowPaymentHistory(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => setShowPaymentHistory(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-6 w-6" /></button>
               </div>
               <div className="p-6 space-y-3 overflow-y-auto">
@@ -575,12 +575,12 @@ export default function PurchaseDetailPage() {
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-1">
-                            <Receipt className="h-4 w-4 text-green-400" />
+                            <Receipt className="h-4 w-4 text-ac-positive" />
                             <p className="font-semibold" style={{ color: th.textPrimary }}>{payment.voucherNumber}</p>
                           </div>
                           <p className="text-sm" style={{ color: th.textSecondary }}>{new Date(payment.date).toLocaleString()}</p>
                         </div>
-                        <p className="text-green-400 font-bold text-lg">{formatCurrency(payment.metadata?.cashAmount ?? payment.totalCredit)}</p>
+                        <p className="text-ac-positive font-bold text-lg">{formatCurrency(payment.metadata?.cashAmount ?? payment.totalCredit)}</p>
                       </div>
                       <div className="grid grid-cols-2 gap-3 pt-3 border-t" style={{ borderColor: th.summaryDivider }}>
                         <div>

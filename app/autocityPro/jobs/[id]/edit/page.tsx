@@ -64,7 +64,7 @@ export default function EditJobPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? "#050505"                                               : "#f3f4f6",
+    pageBg: 'var(--ac-page)',
     // Desktop header
     headerBgFrom:       isDark ? "var(--autocity-header-from-dark)"                                               : "var(--autocity-header-from-light)",
     headerBgVia:        isDark ? "var(--autocity-header-via-dark)"                                               : "var(--autocity-header-via-light)",
@@ -72,60 +72,60 @@ export default function EditJobPage() {
     headerBorder:       isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.06)",
     headerTitle:        isDark ? "#ffffff"                                               : "var(--autocity-header-text-light)",
     headerSub:          isDark ? "rgba(255,255,255,0.80)"                                : "var(--autocity-header-sub-light)",
-    headerBtnBg:        isDark ? "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))"            : "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))",
+    headerBtnBg:        isDark ? "var(--ac-action)"            : "var(--ac-action)",
     headerBackBg:       isDark ? "rgba(255,255,255,0.10)"                                : "var(--autocity-accent-10)",
     headerBackText:     isDark ? "#ffffff"                                               : "var(--autocity-header-text-light)",
     headerBackHover:    isDark ? "rgba(255,255,255,0.20)"                                : "var(--autocity-accent-20)",
     // Mobile header
-    mobileHeaderBg:     isDark ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"      : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    mobileHeaderBorder: isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    mobileHeaderTitle:  isDark ? "#ffffff"                                               : "#111827",
-    mobileHeaderSub:    isDark ? "rgba(255,255,255,0.60)"                                : "#6b7280",
-    mobileBtnBg:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.05)",
-    mobileBtnText:      isDark ? "rgba(255,255,255,0.80)"                                : "#374151",
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     mobileStatBg:       isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.04)",
-    mobileStatBorder:   isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.06)",
-    mobileStatLabel:    isDark ? "rgba(255,255,255,0.60)"                                : "#9ca3af",
-    mobileStatText:     isDark ? "#ffffff"                                               : "#111827",
+    mobileStatBorder: 'var(--ac-border)',
+    mobileStatLabel: 'var(--ac-muted)',
+    mobileStatText: 'var(--ac-text)',
     // Panels
-    panelBg:            isDark ? "#0A0A0A"                                               : "#ffffff",
-    panelBorder:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    panelTitle:         isDark ? "#ffffff"                                               : "#111827",
+    panelBg: 'var(--ac-panel)',
+    panelBorder: 'var(--ac-border)',
+    panelTitle: 'var(--ac-text)',
     // Inputs
-    inputBg:            isDark ? "#111111"                                               : "#f9fafb",
-    inputBorder:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.10)",
-    inputText:          isDark ? "#ffffff"                                               : "#111827",
-    inputPH:            isDark ? "#6b7280"                                               : "#9ca3af",
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    inputPH: 'var(--ac-muted)',
     // Products
     productCardBg:      isDark ? "#111111"                                               : "#f9fafb",
-    productCardBorder:  isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
+    productCardBorder: 'var(--ac-border)',
     productCardHover:   isDark ? "var(--autocity-accent-50)"                                  : "var(--autocity-accent-40)",
-    productTitle:       isDark ? "#ffffff"                                               : "#111827",
-    productMuted:       isDark ? "#9ca3af"                                               : "#6b7280",
+    productTitle: 'var(--ac-text)',
+    productMuted: 'var(--ac-muted)',
     // Items
-    itemBg:             isDark ? "#111111"                                               : "#f9fafb",
-    itemBorder:         isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.06)",
-    itemTitle:          isDark ? "#ffffff"                                               : "#111827",
-    itemMuted:          isDark ? "#9ca3af"                                               : "#6b7280",
+    itemBg: 'var(--ac-raised)',
+    itemBorder: 'var(--ac-border)',
+    itemTitle: 'var(--ac-text)',
+    itemMuted: 'var(--ac-muted)',
     // Priority unselected
-    priorUnselBorder:   isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    priorUnselText:     isDark ? "#9ca3af"                                               : "#6b7280",
+    priorUnselBorder: 'var(--ac-border)',
+    priorUnselText: 'var(--ac-muted)',
     // Staff panel
     staffPanelBorder:   isDark ? "var(--autocity-accent-20)"                                 : "var(--autocity-accent-15)",
     // Modals
     modalOverlay:       "rgba(0,0,0,0.70)",
-    modalBg:            isDark ? "#0A0A0A"                                               : "#ffffff",
-    modalBorder:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    modalTitle:         isDark ? "#ffffff"                                               : "#111827",
-    modalCloseText:     isDark ? "#9ca3af"                                               : "#6b7280",
-    modalLabel:         isDark ? "#ffffff"                                               : "#374151",
-    modalCancelBorder:  isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    modalCancelText:    isDark ? "#d1d5db"                                               : "#374151",
+    modalBg: 'var(--ac-panel)',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
+    modalCloseText: 'var(--ac-muted)',
+    modalLabel: 'var(--ac-text)',
+    modalCancelBorder: 'var(--ac-border)',
+    modalCancelText: 'var(--ac-text)',
     // Misc
     divider:            isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.06)",
-    emptyIcon:          isDark ? "#374151"                                               : "#d1d5db",
-    emptyText:          isDark ? "#9ca3af"                                               : "#6b7280",
-    subText:            isDark ? "#6b7280"                                               : "#9ca3af",
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
+    subText: 'var(--ac-muted)',
   };
 
   const inputStyle = { background: th.inputBg, border: `1px solid ${th.inputBorder}`, color: th.inputText };
@@ -230,9 +230,9 @@ export default function EditJobPage() {
     if (isDark) {
       switch (p) {
         case "LOW":    return "bg-gray-500/20 text-gray-300 border-gray-500/30";
-        case "MEDIUM": return "bg-blue-500/20 text-blue-300 border-blue-500/30";
-        case "HIGH":   return "bg-orange-500/20 text-orange-300 border-orange-500/30";
-        case "URGENT": return "bg-red-500/20 text-red-300 border-red-500/30";
+        case "MEDIUM": return "bg-blue-500/20 text-ac-info border-blue-500/30";
+        case "HIGH":   return "bg-orange-500/20 text-ac-warning border-orange-500/30";
+        case "URGENT": return "bg-red-500/20 text-ac-negative border-red-500/30";
         default:       return "bg-gray-500/20 text-gray-300 border-gray-500/30";
       }
     } else {
@@ -272,7 +272,7 @@ export default function EditJobPage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}><ChevronLeft className="h-5 w-5" /></button>
                 <div>
                   <h1 className="text-xl font-bold" style={{ color: th.mobileHeaderTitle }}>Edit Job</h1>
@@ -304,7 +304,7 @@ export default function EditJobPage() {
           <div className="px-6">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-4">
-                <button onClick={() => router.back()} className="p-2 rounded-lg transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-lg transition-all"
                   style={{ background: th.headerBackBg, color: th.headerBackText }}
                   onMouseEnter={e => (e.currentTarget.style.background = th.headerBackHover)}
                   onMouseLeave={e => (e.currentTarget.style.background = th.headerBackBg)}>
@@ -338,26 +338,26 @@ export default function EditJobPage() {
               {/* Job Details */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.panelBg, border: `1px solid ${th.panelBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.panelTitle }}>
-                  <FileText className="h-5 w-5 text-[color:var(--autocity-accent)]" />Job Details
+                  <FileText className="h-5 w-5 text-ac-link" />Job Details
                 </h2>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>Job Title *
                     <input type="text" value={jobTitle} onChange={e => setJobTitle(e.target.value)} placeholder="e.g., Oil Change & Brake Inspection"
-                      className="w-full px-3 py-3 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent" style={inputStyle} />
+                      className="w-full px-3 py-3 rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent" style={inputStyle} />
                     </label>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>Description (Optional)
                     <textarea value={jobDescription} onChange={e => setJobDescription(e.target.value)} placeholder="Additional details..." rows={3}
-                      className="w-full px-3 py-3 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent resize-none" style={inputStyle} />
+                      className="w-full px-3 py-3 rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent resize-none" style={inputStyle} />
                     </label>
                   </div>
                   <div className="pt-4" style={{ borderTop: `1px solid ${th.divider}` }}>
                     <VoiceNoteRecorder voiceNotes={voiceNotes} onChange={setVoiceNotes} onUploadingChange={setIsVoiceUploading}
                       recordedByName={displayName} label="Voice Notes (optional)" />
                     {isVoiceUploading && (
-                      <p className="text-xs text-yellow-400 flex items-center gap-1.5 mt-2">
+                      <p className="text-xs text-ac-warning flex items-center gap-1.5 mt-2">
                         <svg className="animate-spin h-3 w-3" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -376,11 +376,11 @@ export default function EditJobPage() {
                     <Search className="absolute left-3 top-3 h-5 w-5" style={{ color: th.inputPH }} />
                     <input ref={searchInputRef} type="text" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
                       placeholder="Search parts by name, SKU..."
-                      className="w-full pl-10 pr-4 py-3 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent" style={inputStyle} />
+                      className="w-full pl-10 pr-4 py-3 rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent" style={inputStyle} />
                   </div>
                   <button onClick={() => setShowAddLabor(true)}
                     className="flex items-center gap-2 px-4 py-3 text-white rounded-lg transition-all shadow-lg whitespace-nowrap"
-                    style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                    style={{ background: "var(--ac-action)" }}>
                     <Wrench className="h-5 w-5" /><span className="hidden md:inline">Add Labor</span>
                   </button>
                 </div>
@@ -412,7 +412,7 @@ export default function EditJobPage() {
               {/* Items List */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.panelBg, border: `1px solid ${th.panelBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.panelTitle }}>
-                  <Wrench className="h-5 w-5 text-[color:var(--autocity-accent)]" />Job Items ({items.length})
+                  <Wrench className="h-5 w-5 text-ac-link" />Job Items ({items.length})
                 </h2>
                 <div className="space-y-3">
                   {items.length === 0 ? (
@@ -425,16 +425,16 @@ export default function EditJobPage() {
                     <div key={item.productId || `${item.sku}-${index}`} className="rounded-lg p-3 md:p-4" style={{ background: th.itemBg, border: `1px solid ${th.itemBorder}` }}>
                       <div className="flex justify-between items-start mb-2">
                         <h3 className="font-semibold text-sm flex items-center gap-2" style={{ color: th.itemTitle }}>
-                          {item.isLabor && <Wrench className="h-4 w-4 text-[color:var(--autocity-accent)]" />}{item.productName}
+                          {item.isLabor && <Wrench className="h-4 w-4 text-ac-link" />}{item.productName}
                         </h3>
-                        <button onClick={() => removeItem(index)} className="text-[color:var(--autocity-accent)] p-1 active:scale-95 transition-all"><Trash2 className="h-4 w-4" /></button>
+                        <button aria-label="Remove item" onClick={() => removeItem(index)} className="text-ac-link p-1 active:scale-95 transition-all"><Trash2 className="h-4 w-4" /></button>
                       </div>
                       <p className="text-xs mb-3" style={{ color: th.itemMuted }}>SKU: {item.sku}</p>
                       <div className="grid grid-cols-2 gap-2">
                         <input type="number" value={item.quantity} onChange={e => updateItem(index, "quantity", parseFloat(e.target.value) || 1)}
-                          placeholder="Qty" min="1" className="px-3 py-2 rounded text-sm focus:ring-1 focus:ring-[color:var(--autocity-accent)]" style={inputStyle} />
+                          placeholder="Qty" min="1" className="px-3 py-2 rounded text-sm focus:ring-1 focus:ring-ac-link" style={inputStyle} />
                         <input type="text" value={item.notes || ""} onChange={e => updateItem(index, "notes", e.target.value)}
-                          placeholder="Notes (optional)" className="px-3 py-2 rounded text-sm focus:ring-1 focus:ring-[color:var(--autocity-accent)]" style={inputStyle} />
+                          placeholder="Notes (optional)" className="px-3 py-2 rounded text-sm focus:ring-1 focus:ring-ac-link" style={inputStyle} />
                       </div>
                       <div className="mt-2 flex justify-between items-center text-sm">
                         <span style={{ color: th.itemMuted }}>Qty: {item.quantity} {item.unit}</span>
@@ -452,13 +452,13 @@ export default function EditJobPage() {
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>Internal Notes
                     <textarea value={internalNotes} onChange={e => setInternalNotes(e.target.value)} placeholder="Notes for internal use only..." rows={3}
-                      className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] resize-none" style={inputStyle} />
+                      className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link resize-none" style={inputStyle} />
                     </label>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>Customer Notes
                     <textarea value={customerNotes} onChange={e => setCustomerNotes(e.target.value)} placeholder="Notes visible to customer..." rows={3}
-                      className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] resize-none" style={inputStyle} />
+                      className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link resize-none" style={inputStyle} />
                     </label>
                   </div>
                 </div>
@@ -486,7 +486,7 @@ export default function EditJobPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>Status
-                    <select value={status} onChange={e => setStatus(e.target.value as any)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)]" style={selectStyle}>
+                    <select value={status} onChange={e => setStatus(e.target.value as any)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link" style={selectStyle}>
                       <option value="DRAFT">DRAFT</option>
                       <option value="PENDING">PENDING</option>
                       <option value="IN_PROGRESS">IN PROGRESS</option>
@@ -501,21 +501,21 @@ export default function EditJobPage() {
               {isAdmin && (
                 <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.panelBg, border: `1px solid ${th.staffPanelBorder}` }}>
                   <h2 className="text-lg font-bold mb-2 flex items-center gap-2" style={{ color: th.panelTitle }}>
-                    <UserCog className="h-5 w-5 text-[color:var(--autocity-accent)]" />Assign Staff
+                    <UserCog className="h-5 w-5 text-ac-link" />Assign Staff
                   </h2>
-                  <p className="text-xs text-yellow-400 mb-3">💡 Admin/Manager feature</p>
-                  <select value={assignedTo} onChange={e => setAssignedTo(e.target.value)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] text-sm" style={selectStyle}>
+                  <p className="text-xs text-ac-warning mb-3">💡 Admin/Manager feature</p>
+                  <select value={assignedTo} onChange={e => setAssignedTo(e.target.value)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link text-sm" style={selectStyle}>
                     <option value="">Unassigned</option>
                     {staff.map(s => <option key={s._id} value={s._id}>{s.firstName} {s.lastName} ({s.role})</option>)}
                   </select>
-                  {staff.length === 0 && <p className="text-xs text-yellow-400 mt-2">⚠️ No staff members found</p>}
+                  {staff.length === 0 && <p className="text-xs text-ac-warning mt-2">⚠️ No staff members found</p>}
                 </div>
               )}
 
               {/* Schedule */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.panelBg, border: `1px solid ${th.panelBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.panelTitle }}>
-                  <Calendar className="h-5 w-5 text-[color:var(--autocity-accent)]" />Schedule
+                  <Calendar className="h-5 w-5 text-ac-link" />Schedule
                 </h2>
                 <div className="space-y-3">
                   {[
@@ -524,7 +524,7 @@ export default function EditJobPage() {
                   ].map(f => (
                     <div key={f.label}>
                       <label className="block text-sm font-medium mb-2" style={{ color: th.panelTitle }}>{f.label}</label>
-                      <input type="date" value={f.value} onChange={e => f.onChange(e.target.value)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] text-sm" style={inputStyle} />
+                      <input type="date" value={f.value} onChange={e => f.onChange(e.target.value)} className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link text-sm" style={inputStyle} />
                     </div>
                   ))}
                 </div>
@@ -534,7 +534,7 @@ export default function EditJobPage() {
               <div className="md:hidden rounded-xl p-4 transition-colors duration-500" style={{ background: th.panelBg, border: `1px solid ${th.panelBorder}` }}>
                 <button onClick={handleSubmit} disabled={loading || isVoiceUploading || !jobTitle.trim() || items.length === 0}
                   className="w-full py-3 text-white rounded-lg font-semibold disabled:opacity-50 transition-all shadow-lg"
-                  style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                  style={{ background: "var(--ac-action)" }}>
                   {loading ? "Saving..." : "Save Changes"}
                 </button>
                 <p className="text-xs text-center mt-3" style={{ color: th.subText }}>
@@ -552,9 +552,9 @@ export default function EditJobPage() {
           <div className="rounded-xl shadow-2xl max-w-md w-full" style={{ background: th.modalBg, border: `1px solid ${th.modalBorder}` }}>
             <div className="flex justify-between items-center px-6 py-4" style={{ borderBottom: `1px solid ${th.modalBorder}` }}>
               <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                <Wrench className="h-5 w-5 text-[color:var(--autocity-accent)]" />Add Labor Charge
+                <Wrench className="h-5 w-5 text-ac-link" />Add Labor Charge
               </h2>
-              <button onClick={() => setShowAddLabor(false)} style={{ color: th.modalCloseText }}><X className="h-6 w-6" /></button>
+              <button aria-label="Close" onClick={() => setShowAddLabor(false)} style={{ color: th.modalCloseText }}><X className="h-6 w-6" /></button>
             </div>
             <div className="p-6 space-y-4">
               <div>
@@ -579,7 +579,7 @@ export default function EditJobPage() {
                 <button onClick={() => setShowAddLabor(false)} className="px-4 py-2 rounded-lg"
                   style={{ background: "transparent", border: `1px solid ${th.modalCancelBorder}`, color: th.modalCancelText }}>Cancel</button>
                 <button onClick={handleAddLabor} className="px-4 py-2 text-white rounded-lg"
-                  style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>Add Labor</button>
+                  style={{ background: "var(--ac-action)" }}>Add Labor</button>
               </div>
             </div>
           </div>

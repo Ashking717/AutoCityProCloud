@@ -6,7 +6,6 @@ import {
 import { useRouter } from 'next/navigation';
 import { Building2,
   Plus,
-  Edit,
   Trash2,
   MapPin,
   Phone,
@@ -112,32 +111,32 @@ export default function OutletsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-ac-page text-ac-text">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading outlets...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ac-action mx-auto"></div>
+          <p className="mt-4 text-ac-muted">Loading outlets...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-ac-page text-ac-text">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-ac-panel shadow-sm sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 sm:gap-4">
               <button
                 onClick={() => router.push('/autocityPro/dashboard')}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-ac-muted hover:text-ac-text"
               >
                 ← Back
               </button>
-              <Building2 className="h-8 w-8 text-blue-600" />
+              <Building2 className="h-8 w-8 text-ac-link" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Outlet Management</h1>
-                <p className="text-sm text-gray-500">Manage all outlet locations</p>
+                <h1 className="text-2xl font-bold text-ac-text">Outlet Management</h1>
+                <p className="text-sm text-ac-muted">Manage all outlet locations</p>
               </div>
             </div>
             <Button
@@ -156,9 +155,9 @@ export default function OutletsPage() {
         {outlets.length === 0 ? (
           <Card>
             <CardBody className="text-center py-12">
-              <Building2 className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">No Outlets Yet</h3>
-              <p className="text-gray-500 mb-6">Get started by creating your first outlet</p>
+              <Building2 className="h-16 w-16 text-ac-muted mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-ac-text mb-2">No Outlets Yet</h3>
+              <p className="text-ac-muted mb-6">Get started by creating your first outlet</p>
               <Button onClick={() => router.push('/autocityPro/settings/outlets/new')}>
                 <Plus className="h-5 w-5 mr-2" />
                 Create First Outlet
@@ -172,8 +171,8 @@ export default function OutletsPage() {
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="text-lg font-bold text-gray-900">{outlet.name}</h3>
-                      <p className="text-sm text-gray-500">Code: {outlet.code}</p>
+                      <h3 className="text-lg font-bold text-ac-text">{outlet.name}</h3>
+                      <p className="text-sm text-ac-muted">Code: {outlet.code}</p>
                     </div>
                     <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
                       outlet.isActive 
@@ -188,15 +187,15 @@ export default function OutletsPage() {
                 <CardBody className="space-y-4">
                   {/* Address */}
                   <div className="flex items-start space-x-3">
-                    <MapPin className="h-5 w-5 text-gray-400 mt-0.5" />
+                    <MapPin className="h-5 w-5 text-ac-muted mt-0.5" />
                     <div className="flex-1">
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-ac-muted">
                         {outlet.address.street}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-ac-muted">
                         {outlet.address.city}, {outlet.address.state}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-ac-muted">
                         {outlet.address.country} - {outlet.address.postalCode}
                       </p>
                     </div>
@@ -204,48 +203,39 @@ export default function OutletsPage() {
 
                   {/* Contact */}
                   <div className="flex items-center space-x-3">
-                    <Phone className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm text-gray-600">{outlet.contact.phone}</span>
+                    <Phone className="h-5 w-5 text-ac-muted" />
+                    <span className="text-sm text-ac-muted">{outlet.contact.phone}</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
-                    <Mail className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm text-gray-600">{outlet.contact.email}</span>
+                    <Mail className="h-5 w-5 text-ac-muted" />
+                    <span className="text-sm text-ac-muted">{outlet.contact.email}</span>
                   </div>
 
                   {/* Manager */}
-                  <div className="pt-3 border-t border-gray-200">
-                    <p className="text-xs text-gray-500">Manager</p>
-                    <p className="text-sm font-medium text-gray-900">{outlet.contact.manager}</p>
+                  <div className="pt-3 border-t border-ac-border">
+                    <p className="text-xs text-ac-muted">Manager</p>
+                    <p className="text-sm font-medium text-ac-text">{outlet.contact.manager}</p>
                   </div>
 
                   {/* Tax Info */}
-                  <div className="pt-3 border-t border-gray-200">
-                    <p className="text-xs text-gray-500">Tax ID</p>
-                    <p className="text-sm font-medium text-gray-900">{outlet.taxInfo.taxId}</p>
+                  <div className="pt-3 border-t border-ac-border">
+                    <p className="text-xs text-ac-muted">Tax ID</p>
+                    <p className="text-sm font-medium text-ac-text">{outlet.taxInfo.taxId}</p>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex space-x-2 pt-4">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="flex-1"
-                      onClick={() => router.push(`/autocityPro/settings/outlets/${outlet._id}/edit`)}
-                    >
-                      <Edit className="h-4 w-4 mr-1" />
-                      Edit
-                    </Button>
-                    {outlet.isActive && (
+                  {outlet.isActive && (
+                    <div className="pt-4">
                       <Button
                         size="sm"
                         variant="danger"
                         onClick={() => handleDeactivate(outlet._id)}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        Deactivate outlet
                       </Button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </CardBody>
               </Card>
             ))}

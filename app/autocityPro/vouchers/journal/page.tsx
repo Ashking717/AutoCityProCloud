@@ -112,11 +112,11 @@ export default function JournalVouchersPage() {
   
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'draft': return 'text-yellow-400 bg-yellow-900/20 border border-yellow-800/50';
-      case 'posted': return 'text-blue-400 bg-blue-900/20 border border-blue-800/50';
-      case 'approved': return 'text-green-400 bg-green-900/20 border border-green-800/50';
-      case 'cancelled': return 'text-red-400 bg-red-900/20 border border-red-800/50';
-      default: return 'text-gray-400 bg-gray-900/20 border border-gray-800/50';
+      case 'draft': return 'text-ac-warning bg-yellow-500/10 border border-yellow-500/30';
+      case 'posted': return 'text-ac-info bg-blue-500/10 border border-blue-500/30';
+      case 'approved': return 'text-ac-positive bg-green-500/10 border border-green-500/30';
+      case 'cancelled': return 'text-ac-negative bg-red-500/10 border border-red-500/30';
+      default: return 'text-ac-muted bg-ac-panel border border-ac-border';
     }
   };
   
@@ -194,23 +194,23 @@ export default function JournalVouchersPage() {
   
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
+      <div className="min-h-screen bg-ac-page">
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">{filteredVouchers.length}</span>
+                  <BookOpen className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">{filteredVouchers.length}</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-white text-xs font-medium">Journal</span>
+                  <span className="text-ac-text text-xs font-medium">Journal</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[color:var(--autocity-accent)] text-xs font-medium">
+                  <span className="text-ac-link text-xs font-medium">
                     {formatCompactCurrency(totalJournalAmount)}
                   </span>
                 </div>
@@ -220,36 +220,36 @@ export default function JournalVouchersPage() {
         )}
 
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.back()}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="relative p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-bold text-white">Journal</h1>
-                  <p className="text-xs text-white/60">{filteredVouchers.length} vouchers</p>
+                  <h1 className="text-xl font-bold text-ac-text">Journal</h1>
+                  <p className="text-xs text-ac-muted">{filteredVouchers.length} vouchers</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <button aria-label="Show filters"
                   onClick={() => setShowFilters(true)}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="relative p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <Filter className="h-4 w-4" />
                   {activeFiltersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-[color:var(--autocity-accent)] rounded-full text-[10px] flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-ac-action text-ac-on-accent rounded-full text-[10px] flex items-center justify-center">
                       {activeFiltersCount}
                     </span>
                   )}
                 </button>
-                <button
+                <button aria-label="More actions"
                   onClick={() => setShowMobileMenu(true)}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="relative p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -257,37 +257,37 @@ export default function JournalVouchersPage() {
             </div>
             
             <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/70" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => { setPage(1); setSearchTerm(e.target.value); }}
                 placeholder="Search journal vouchers..."
-                className="w-full pl-10 pr-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-white/70 text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-xl text-ac-text placeholder-ac-muted text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
               />
             </div>
           </div>
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-light)] dark:from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-light)] dark:via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-light)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg">
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div>
-                <h1 className="text-3xl font-bold text-white">Journal Vouchers</h1>
-                <p className="text-white/80 mt-1">Manage your accounting journal entries</p>
+                <h1 className="text-3xl font-bold text-ac-text">Journal Vouchers</h1>
+                <p className="text-ac-muted mt-1">Manage your accounting journal entries</p>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => router.push('/autocityPro/vouchers/journal/new')}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/20 transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text rounded-lg hover:bg-ac-panel transition-all group"
                 >
                   <Plus className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   <span>New Journal</span>
                 </button>
                 <button
                   onClick={downloadJournalCSV}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/20 transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text rounded-lg hover:bg-ac-panel transition-all group"
                 >
                   <Download className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   <span>Export CSV</span>
@@ -300,64 +300,64 @@ export default function JournalVouchersPage() {
         <div className="px-4 md:px-8 pt-[180px] md:pt-6 pb-6">
           {/* Stats Cards - Mobile Optimized */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Vouchers on page</p>
-              <p className="text-lg md:text-xl font-bold text-white">{filteredVouchers.length}</p>
+              <p className="text-xs text-ac-muted mb-1">Vouchers on page</p>
+              <p className="text-lg md:text-xl font-bold text-ac-text">{filteredVouchers.length}</p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <FileText className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <FileText className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Page amount</p>
-              <p className="text-lg md:text-xl font-bold text-[color:var(--autocity-accent)] truncate">
+              <p className="text-xs text-ac-muted mb-1">Page amount</p>
+              <p className="text-lg md:text-xl font-bold text-ac-link truncate">
                 {formatCompactCurrency(totalJournalAmount)}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <Clock className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <Clock className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Draft</p>
-              <p className="text-lg md:text-xl font-bold text-yellow-400">
+              <p className="text-xs text-ac-muted mb-1">Draft</p>
+              <p className="text-lg md:text-xl font-bold text-ac-warning">
                 {filteredVouchers.filter(v => v.status === 'draft').length}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Posted</p>
-              <p className="text-lg md:text-xl font-bold text-green-400">
+              <p className="text-xs text-ac-muted mb-1">Posted</p>
+              <p className="text-lg md:text-xl font-bold text-ac-positive">
                 {filteredVouchers.filter(v => v.status === 'posted' || v.status === 'approved').length}
               </p>
             </div>
           </div>
 
           {/* Desktop Filters */}
-          <div className="hidden md:block bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-xl shadow p-4 mb-6">
+          <div className="hidden md:block bg-ac-panel border border-ac-border rounded-xl shadow p-4 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="relative">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => { setPage(1); setSearchTerm(e.target.value); }}
                   placeholder="Search by voucher #, narration..."
-                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white placeholder-slate-400"
+                  className="w-full pl-10 pr-3 py-2.5 text-sm bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text placeholder-ac-muted"
                 />
               </div>
 
@@ -365,7 +365,7 @@ export default function JournalVouchersPage() {
                 <select
                   value={filterStatus}
                   onChange={(e) => { setPage(1); setFilterStatus(e.target.value); }}
-                  className="w-full px-3 py-2.5 text-sm bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white appearance-none"
+                  className="w-full px-3 py-2.5 text-sm bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text appearance-none"
                 >
                   <option value="all">All Status</option>
                   <option value="draft">Draft</option>
@@ -374,20 +374,20 @@ export default function JournalVouchersPage() {
                   <option value="cancelled">Cancelled</option>
                 </select>
                 <div className="absolute right-2 top-2.5 pointer-events-none">
-                  <Filter className="h-4 w-4 text-slate-400" />
+                  <Filter className="h-4 w-4 text-ac-muted" />
                 </div>
               </div>
 
               <button
                 onClick={clearFilters}
-                className="px-4 py-2.5 text-sm bg-[#050505] border border-white/10 rounded-lg hover:bg-white/5 transition-colors text-white"
+                className="px-4 py-2.5 text-sm bg-ac-panel border border-ac-border rounded-lg hover:bg-ac-raised transition-colors text-ac-text"
               >
                 Clear Filters
               </button>
 
               <button
                 onClick={() => router.push('/autocityPro/vouchers/journal/new')}
-                className="px-4 py-2.5 text-sm bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] border border-[color:var(--autocity-accent-30)] rounded-lg hover:from-[var(--autocity-accent-strong)] hover:to-[var(--autocity-accent)] transition-all text-white font-semibold flex items-center justify-center gap-2"
+                className="px-4 py-2.5 text-sm bg-ac-action border border-[color:var(--autocity-accent-30)] rounded-lg transition-all text-ac-on-accent font-semibold flex items-center justify-center gap-2"
               >
                 <Plus className="h-4 w-4" />
                 <span>New Journal</span>
@@ -396,19 +396,19 @@ export default function JournalVouchersPage() {
           </div>
 
           {/* Vouchers List */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+          <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl overflow-hidden">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[color:var(--autocity-accent)]"></div>
+                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-ac-link"></div>
               </div>
             ) : filteredVouchers.length === 0 ? (
               <div className="text-center py-12">
-                <BookOpen className="h-16 w-16 mx-auto mb-4 text-slate-600" />
-                <p className="text-slate-400 text-lg font-medium">No journal vouchers found</p>
+                <BookOpen className="h-16 w-16 mx-auto mb-4 text-ac-muted" />
+                <p className="text-ac-muted text-lg font-medium">No journal vouchers found</p>
                 {(filterStatus !== 'all' || searchTerm) && (
                   <button
                     onClick={clearFilters}
-                    className="mt-2 text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] text-sm transition-colors"
+                    className="mt-2 text-ac-link hover:text-ac-link text-sm transition-colors"
                   >
                     Clear filters
                   </button>
@@ -417,19 +417,19 @@ export default function JournalVouchersPage() {
             ) : (
               <>
                 {/* Mobile Card Layout */}
-                <div className="md:hidden divide-y divide-slate-700 p-4 space-y-3">
+                <div className="md:hidden divide-y divide-ac-border p-4 space-y-3">
                   {filteredVouchers.map((voucher) => (
                     <div
                       key={voucher._id}
-                      className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]"
+                      className="bg-gradient-to-br from-ac-raised to-ac-panel border border-ac-border rounded-xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]"
                     >
                       <div className="flex justify-between items-start mb-3">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <BookOpen className="h-3 w-3 text-blue-400" />
-                            <p className="text-sm font-semibold text-white truncate">#{voucher.voucherNumber}</p>
+                            <BookOpen className="h-3 w-3 text-ac-info" />
+                            <p className="text-sm font-semibold text-ac-text truncate">#{voucher.voucherNumber}</p>
                           </div>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-ac-muted">
                             {new Date(voucher.date).toLocaleDateString()}
                           </p>
                         </div>
@@ -440,37 +440,37 @@ export default function JournalVouchersPage() {
                       </div>
 
                       <div className="mb-3">
-                        <p className="text-sm text-slate-200 line-clamp-2">{voucher.narration}</p><details className="mt-2 text-xs text-slate-300"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
+                        <p className="text-sm text-ac-text line-clamp-2">{voucher.narration}</p><details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
                         {voucher.referenceNumber && (
-                          <p className="text-xs text-slate-500 mt-1">Ref: {voucher.referenceNumber}</p>
+                          <p className="text-xs text-ac-muted mt-1">Ref: {voucher.referenceNumber}</p>
                         )}
                       </div>
 
-                      <div className="flex justify-between items-center pt-3 border-t border-slate-700/50">
+                      <div className="flex justify-between items-center pt-3 border-t border-ac-border">
                         <div>
-                          <span className="text-[10px] text-slate-500 uppercase block mb-1">Amount</span>
-                          <p className="text-sm font-semibold text-[color:var(--autocity-accent)]">
+                          <span className="text-[10px] text-ac-muted uppercase block mb-1">Amount</span>
+                          <p className="text-sm font-semibold text-ac-link">
                             QAR {voucher.totalDebit?.toLocaleString() || '0'}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <button
+                          <button aria-label="View details"
                             onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}`)}
-                            className="p-2 rounded-lg bg-white/5 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                            className="p-2 rounded-lg bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel transition-colors"
                           >
                             <Eye className="h-3 w-3" />
                           </button>
                           {voucher.status === 'draft' && (
                             <>
-                              <button
+                              <button aria-label="Edit"
                                 onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}/edit`)}
-                                className="p-2 rounded-lg bg-white/5 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20 transition-colors"
+                                className="p-2 rounded-lg bg-ac-raised text-ac-info hover:text-ac-info hover:bg-blue-500/10 transition-colors"
                               >
                                 <Edit className="h-3 w-3" />
                               </button>
-                              <button
+                              <button aria-label="Delete voucher"
                                 onClick={() => handleDeleteVoucher(voucher._id, voucher.voucherNumber)}
-                                className="p-2 rounded-lg bg-white/5 text-red-400 hover:text-red-300 hover:bg-red-900/20 transition-colors"
+                                className="p-2 rounded-lg bg-ac-raised text-ac-negative hover:text-ac-negative hover:bg-red-500/10 transition-colors"
                               >
                                 <Trash2 className="h-3 w-3" />
                               </button>
@@ -484,38 +484,38 @@ export default function JournalVouchersPage() {
 
                 {/* Desktop Table */}
                 <div className="hidden md:block overflow-x-auto">
-                  <table className="min-w-full divide-y divide-slate-700 text-sm">
-                    <thead className="bg-[#050505]">
+                  <table className="min-w-full divide-y divide-ac-border text-sm">
+                    <thead className="bg-ac-panel">
                       <tr>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Voucher #</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Date</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Narration</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Reference</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Amount</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Status</th>
-                        <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Actions</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Voucher #</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Date</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Narration</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Reference</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Amount</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Status</th>
+                        <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-700">
+                    <tbody className="divide-y divide-ac-border">
                       {filteredVouchers.map((voucher) => (
-                        <tr key={voucher._id} className="hover:bg-white/5 transition-colors">
+                        <tr key={voucher._id} className="hover:bg-ac-raised transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-2">
-                              <BookOpen className="h-4 w-4 text-blue-400" />
-                              <p className="text-sm font-medium text-white">#{voucher.voucherNumber}</p>
+                              <BookOpen className="h-4 w-4 text-ac-info" />
+                              <p className="text-sm font-medium text-ac-text">#{voucher.voucherNumber}</p>
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-sm text-slate-300">
+                          <td className="px-6 py-4 text-sm text-ac-text">
                             {new Date(voucher.date).toLocaleDateString()}
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-sm text-slate-200 line-clamp-2 max-w-xs">{voucher.narration}</p><details className="mt-2 text-xs text-slate-300"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
+                            <p className="text-sm text-ac-text line-clamp-2 max-w-xs">{voucher.narration}</p><details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
                           </td>
-                          <td className="px-6 py-4 text-sm text-slate-300">
+                          <td className="px-6 py-4 text-sm text-ac-text">
                             {voucher.referenceNumber || '-'}
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-sm font-semibold text-[color:var(--autocity-accent)]">
+                            <p className="text-sm font-semibold text-ac-link">
                               QAR {voucher.totalDebit?.toLocaleString() || '0'}
                             </p>
                           </td>
@@ -529,7 +529,7 @@ export default function JournalVouchersPage() {
                             <div className="flex items-center space-x-2">
                               <button
                                 onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}`)}
-                                className="p-2 rounded-lg bg-white/5 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                                className="p-2 rounded-lg bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel transition-colors"
                                 title="View voucher"
                               >
                                 <Eye className="h-4 w-4" />
@@ -538,14 +538,14 @@ export default function JournalVouchersPage() {
                                 <>
                                   <button
                                     onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}/edit`)}
-                                    className="p-2 rounded-lg bg-white/5 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20 transition-colors"
+                                    className="p-2 rounded-lg bg-ac-raised text-ac-info hover:text-ac-info hover:bg-blue-500/10 transition-colors"
                                     title="Edit voucher"
                                   >
                                     <Edit className="h-4 w-4" />
                                   </button>
                                   <button
                                     onClick={() => handleDeleteVoucher(voucher._id, voucher.voucherNumber)}
-                                    className="p-2 rounded-lg bg-white/5 text-red-400 hover:text-red-300 hover:bg-red-900/20 transition-colors"
+                                    className="p-2 rounded-lg bg-ac-raised text-ac-negative hover:text-ac-negative hover:bg-red-500/10 transition-colors"
                                     title="Delete voucher"
                                   >
                                     <Trash2 className="h-4 w-4" />
@@ -571,24 +571,24 @@ export default function JournalVouchersPage() {
       {/* Mobile Filter Modal */}
       {showFilters && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto bg-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Filters</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Filters</h2>
+              <button aria-label="Close"
                 onClick={() => setShowFilters(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="relative p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="space-y-4">
               <div>
-                <label htmlFor="journal-filter-status" className="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                <label htmlFor="journal-filter-status" className="block text-sm font-medium text-ac-text mb-2">Status</label>
                 <select
                   id="journal-filter-status"
                   value={filterStatus}
                   onChange={(e) => { setPage(1); setFilterStatus(e.target.value); }}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 >
                   <option value="all">All Status</option>
                   <option value="draft">Draft</option>
@@ -603,13 +603,13 @@ export default function JournalVouchersPage() {
                     clearFilters();
                     setShowFilters(false);
                   }}
-                  className="flex-1 px-4 py-3 bg-[#0A0A0A] border border-white/10 rounded-lg text-gray-300 hover:text-white transition-colors active:scale-95"
+                  className="flex-1 px-4 py-3 bg-ac-panel border border-ac-border rounded-lg text-ac-text hover:text-ac-text transition-colors active:scale-95"
                 >
                   Clear
                 </button>
                 <button
                   onClick={() => setShowFilters(false)}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg text-white font-semibold active:scale-95 transition-all"
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-lg text-ac-on-accent font-semibold active:scale-95 transition-all"
                 >
                   Apply
                 </button>
@@ -622,12 +622,12 @@ export default function JournalVouchersPage() {
       {/* Mobile Action Menu */}
       {showMobileMenu && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto bg-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Actions</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Actions</h2>
+              <button aria-label="Close"
                 onClick={() => setShowMobileMenu(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="relative p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -638,7 +638,7 @@ export default function JournalVouchersPage() {
                   router.push('/autocityPro/vouchers/journal/new');
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <span>New Journal</span>
                 <Plus className="h-5 w-5" />
@@ -648,7 +648,7 @@ export default function JournalVouchersPage() {
                   downloadJournalCSV();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Export CSV</span>
                 <Download className="h-5 w-5" />
@@ -659,7 +659,7 @@ export default function JournalVouchersPage() {
                   setShowMobileMenu(false);
                   toast.success('Journal data refreshed');
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Refresh Data</span>
                 <RefreshCw className="h-5 w-5" />

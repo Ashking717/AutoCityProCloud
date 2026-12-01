@@ -83,22 +83,22 @@ export default function NewOutletPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-ac-page text-ac-text">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-ac-panel shadow-sm sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 sm:gap-4">
               <button
                 onClick={() => router.push('/autocityPro/settings/outlets')}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-ac-muted hover:text-ac-text"
               >
                 ← Back
               </button>
-              <Building2 className="h-8 w-8 text-blue-600" />
+              <Building2 className="h-8 w-8 text-ac-link" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Register New Outlet</h1>
-                <p className="text-sm text-gray-500">Create a new outlet location</p>
+                <h1 className="text-2xl font-bold text-ac-text">Register New Outlet</h1>
+                <p className="text-sm text-ac-muted">Create a new outlet location</p>
               </div>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function NewOutletPage() {
           {/* Basic Information */}
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-bold text-gray-900">Basic Information</h2>
+              <h2 className="text-lg font-bold text-ac-text">Basic Information</h2>
             </CardHeader>
             <CardBody className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -137,7 +137,7 @@ export default function NewOutletPage() {
           {/* Address Information */}
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-bold text-gray-900">Address</h2>
+              <h2 className="text-lg font-bold text-ac-text">Address</h2>
             </CardHeader>
             <CardBody className="space-y-4">
               <Input
@@ -191,7 +191,7 @@ export default function NewOutletPage() {
           {/* Contact Information */}
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-bold text-gray-900">Contact Information</h2>
+              <h2 className="text-lg font-bold text-ac-text">Contact Information</h2>
             </CardHeader>
             <CardBody className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -225,7 +225,7 @@ export default function NewOutletPage() {
           {/* Tax Information */}
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-bold text-gray-900">Tax Information</h2>
+              <h2 className="text-lg font-bold text-ac-text">Tax Information</h2>
             </CardHeader>
             <CardBody className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -249,7 +249,7 @@ export default function NewOutletPage() {
           {/* Settings */}
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-bold text-gray-900">Outlet Settings</h2>
+              <h2 className="text-lg font-bold text-ac-text">Outlet Settings</h2>
             </CardHeader>
             <CardBody className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

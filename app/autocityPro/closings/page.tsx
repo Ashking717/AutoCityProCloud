@@ -77,13 +77,13 @@ export default function ClosingsPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:              isDark ? '#0a0a0a'                                            : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     // Mobile header
-    mobileHdrBg:         isDark ? 'rgba(15,15,15,0.95)'                               : 'rgba(255,255,255,0.95)',
-    mobileHdrBorder:     isDark ? 'var(--autocity-accent-10)'                          : 'var(--autocity-accent-15)',
-    mobileHdrTitle:      isDark ? '#ffffff'                                            : 'var(--autocity-header-text-light)',
-    mobileHdrSub:        isDark ? '#6b7280'                                            : '#9ca3af',
-    mobileBtnBg:         isDark ? '#1a1a1a'                                            : '#ffffff',
+    mobileHdrBg: 'var(--ac-panel)',
+    mobileHdrBorder: 'var(--ac-border)',
+    mobileHdrTitle: 'var(--ac-text)',
+    mobileHdrSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
     mobileBtnBorder:     'var(--autocity-accent-20)',
     mobileBtnText:       'var(--autocity-accent)',
     // Desktop header bg layers
@@ -101,91 +101,91 @@ export default function ClosingsPage() {
     badgeBorder:         isDark ? 'rgba(255,255,255,0.15)'                            : 'rgba(153,27,27,0.20)',
     badgeText:           isDark ? 'rgba(255,255,255,0.70)'                            : 'var(--autocity-header-sub-light)',
     // Stat cards
-    statCardBg:          isDark ? '#141414'                                            : '#ffffff',
-    statCardBorder:      isDark ? 'var(--autocity-accent-10)'                          : 'rgba(0,0,0,0.08)',
+    statCardBg: 'var(--ac-panel)',
+    statCardBorder: 'var(--ac-border)',
     statCardHoverBorder: 'var(--autocity-accent-30)',
-    statLabelText:       isDark ? '#6b7280'                                            : '#9ca3af',
-    statValueText:       isDark ? '#ffffff'                                            : '#111827',
-    statMetaText:        isDark ? '#4b5563'                                            : '#d1d5db',
+    statLabelText: 'var(--ac-muted)',
+    statValueText: 'var(--ac-text)',
+    statMetaText: 'var(--ac-muted)',
     // Filter panel
-    filterPanelBg:       isDark ? '#141414'                                            : '#ffffff',
-    filterPanelBorder:   isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.08)',
-    filterLabelText:     isDark ? '#6b7280'                                            : '#9ca3af',
-    filterInputBg:       isDark ? '#1a1a1a'                                            : '#f9fafb',
-    filterInputBorder:   isDark ? 'var(--autocity-accent-20)'                          : 'rgba(0,0,0,0.10)',
-    filterInputText:     isDark ? '#ffffff'                                            : '#111827',
-    filterInputPH:       isDark ? '#4b5563'                                            : '#9ca3af',
-    filterBtnActiveBg:   'linear-gradient(135deg,var(--autocity-accent),var(--autocity-accent-strong))',
+    filterPanelBg: 'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterLabelText: 'var(--ac-muted)',
+    filterInputBg: 'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
+    filterInputPH: 'var(--ac-muted)',
+    filterBtnActiveBg:   'var(--ac-action)',
     filterBtnActiveShadow:'0 10px 24px var(--autocity-accent-25)',
     filterBtnInactiveBg: isDark ? '#1a1a1a'                                            : '#f9fafb',
     filterBtnInactiveBorder: isDark ? 'var(--autocity-accent-10)'                      : 'rgba(0,0,0,0.08)',
-    filterBtnInactiveText: isDark ? '#9ca3af'                                          : '#6b7280',
+    filterBtnInactiveText: 'var(--ac-muted)',
     filterClearBg:       isDark ? '#1a1a1a'                                            : '#f9fafb',
-    filterClearBorder:   isDark ? 'var(--autocity-accent-20)'                          : 'rgba(0,0,0,0.10)',
-    filterClearText:     isDark ? '#9ca3af'                                            : '#6b7280',
+    filterClearBorder: 'var(--ac-border)',
+    filterClearText: 'var(--ac-muted)',
     // Closing cards
-    cardBg:              isDark ? '#141414'                                            : '#ffffff',
-    cardBorder:          isDark ? 'var(--autocity-accent-10)'                          : 'rgba(0,0,0,0.08)',
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
     cardHoverBorder:     'var(--autocity-accent-30)',
     cardHdrBgFrom:       isDark ? '#1a1a1a'                                            : '#fafafa',
     cardHdrBgTo:         isDark ? '#141414'                                            : '#ffffff',
-    cardHdrBorder:       isDark ? 'var(--autocity-accent-10)'                          : 'rgba(0,0,0,0.06)',
-    cardTitle:           isDark ? '#ffffff'                                            : '#111827',
-    cardSub:             isDark ? '#6b7280'                                            : '#9ca3af',
+    cardHdrBorder: 'var(--ac-border)',
+    cardTitle: 'var(--ac-text)',
+    cardSub: 'var(--ac-muted)',
     // Inner panels
-    innerBg:             isDark ? '#1a1a1a'                                            : '#f9fafb',
-    innerBorder:         isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.06)',
-    innerLabel:          isDark ? '#6b7280'                                            : '#9ca3af',
+    innerBg: 'var(--ac-raised)',
+    innerBorder: 'var(--ac-border)',
+    innerLabel: 'var(--ac-muted)',
     innerValue:          isDark ? '#9ca3af'                                            : '#6b7280',
-    innerBoldText:       isDark ? '#9ca3af'                                            : '#374151',
+    innerBoldText: 'var(--ac-text)',
     innerDivider:        isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.05)',
     // Empty / loading
     emptyIconBg:         isDark ? '#141414'                                            : '#f9fafb',
-    emptyIconBorder:     isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.06)',
-    emptyIconColor:      isDark ? '#374151'                                            : '#d1d5db',
-    emptyTitle:          isDark ? '#d1d5db'                                            : '#374151',
-    emptySubtext:        isDark ? '#6b7280'                                            : '#9ca3af',
+    emptyIconBorder: 'var(--ac-border)',
+    emptyIconColor: 'var(--ac-muted)',
+    emptyTitle: 'var(--ac-text)',
+    emptySubtext: 'var(--ac-muted)',
     // Card footer/actions
     actionBtnBg:         isDark ? '#1a1a1a'                                            : '#f9fafb',
-    actionBtnBorder:     isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.08)',
-    actionBtnText:       isDark ? '#d1d5db'                                            : '#374151',
+    actionBtnBorder: 'var(--ac-border)',
+    actionBtnText: 'var(--ac-text)',
     actionBtnHoverBorder:isDark ? 'rgba(239,68,68,0.40)'                              : 'rgba(239,68,68,0.40)',
     footerDivider:       isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.05)',
-    footerMeta:          isDark ? '#4b5563'                                            : '#9ca3af',
+    footerMeta: 'var(--ac-muted)',
     // Modal
     modalOverlay:        'rgba(0,0,0,0.90)',
-    modalBg:             isDark ? '#0f0f0f'                                            : '#ffffff',
+    modalBg: 'var(--ac-panel)',
     modalBorder:         isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(239,68,68,0.20)',
     modalHdrGrad:        isDark ? 'rgba(220,38,38,0.20)'                              : 'rgba(254,242,242,0.80)',
     modalHdrSubGrad:     isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(254,226,226,0.40)',
     modalHdrBorder:      isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(239,68,68,0.15)',
-    modalTitle:          isDark ? '#ffffff'                                            : '#111827',
-    modalSubtitle:       isDark ? '#6b7280'                                            : '#9ca3af',
+    modalTitle: 'var(--ac-text)',
+    modalSubtitle: 'var(--ac-muted)',
     modalInputBg:        isDark ? '#1a1a1a'                                            : '#f9fafb',
-    modalInputBorder:    isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.10)',
-    modalInputText:      isDark ? '#ffffff'                                            : '#111827',
-    modalLabel:          isDark ? '#6b7280'                                            : '#9ca3af',
+    modalInputBorder: 'var(--ac-border)',
+    modalInputText: 'var(--ac-text)',
+    modalLabel: 'var(--ac-muted)',
     modalFtrBg:          isDark ? '#141414'                                            : '#f9fafb',
-    modalFtrBorder:      isDark ? 'rgba(239,68,68,0.10)'                              : 'rgba(0,0,0,0.06)',
+    modalFtrBorder: 'var(--ac-border)',
     modalCancelBg:       isDark ? '#1a1a1a'                                            : '#ffffff',
-    modalCancelBorder:   isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.10)',
-    modalCancelText:     isDark ? '#d1d5db'                                            : '#374151',
+    modalCancelBorder: 'var(--ac-border)',
+    modalCancelText: 'var(--ac-text)',
     // Mobile modals (filter + action menu)
-    sheetBg:             isDark ? '#0f0f0f'                                            : '#ffffff',
+    sheetBg: 'var(--ac-panel)',
     sheetBorder:         isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(239,68,68,0.15)',
-    sheetTitle:          isDark ? '#ffffff'                                            : '#111827',
+    sheetTitle: 'var(--ac-text)',
     sheetCloseBg:        isDark ? '#1a1a1a'                                            : 'rgba(0,0,0,0.05)',
-    sheetCloseText:      isDark ? '#9ca3af'                                            : '#6b7280',
-    sheetLabelText:      isDark ? '#6b7280'                                            : '#9ca3af',
+    sheetCloseText: 'var(--ac-muted)',
+    sheetLabelText: 'var(--ac-muted)',
     sheetInputBg:        isDark ? '#1a1a1a'                                            : '#f9fafb',
-    sheetInputBorder:    isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.10)',
-    sheetInputText:      isDark ? '#ffffff'                                            : '#111827',
+    sheetInputBorder: 'var(--ac-border)',
+    sheetInputText: 'var(--ac-text)',
     sheetClearBg:        isDark ? '#1a1a1a'                                            : '#f9fafb',
-    sheetClearBorder:    isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.10)',
-    sheetClearText:      isDark ? '#d1d5db'                                            : '#374151',
+    sheetClearBorder: 'var(--ac-border)',
+    sheetClearText: 'var(--ac-text)',
     sheetItemBg:         isDark ? '#1a1a1a'                                            : '#f9fafb',
-    sheetItemBorder:     isDark ? 'rgba(239,68,68,0.20)'                              : 'rgba(0,0,0,0.08)',
-    sheetItemText:       isDark ? '#ffffff'                                            : '#111827',
+    sheetItemBorder: 'var(--ac-border)',
+    sheetItemText: 'var(--ac-text)',
   };
 
   useEffect(() => {
@@ -242,9 +242,9 @@ export default function ClosingsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "locked":  return "bg-gradient-to-br from-red-500/20 to-red-600/10 border-red-500/30 text-red-400";
-      case "closed":  return "bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 border-emerald-500/30 text-emerald-400";
-      case "pending": return "bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30 text-amber-400";
+      case "locked":  return "bg-gradient-to-br from-red-500/20 to-red-600/10 border-red-500/30 text-ac-negative";
+      case "closed":  return "bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 border-emerald-500/30 text-ac-positive";
+      case "pending": return "bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30 text-ac-warning";
       default:        return "bg-gradient-to-br from-gray-500/20 to-gray-600/10 border-gray-500/30 text-gray-400";
     }
   };
@@ -309,10 +309,10 @@ export default function ClosingsPage() {
   const modalInputCls = "w-full px-4 py-3 rounded-xl focus:ring-2 focus:ring-red-500/20 transition-all font-medium";
   const modalInputStyle = { background: th.modalInputBg, border: `1px solid ${th.modalInputBorder}`, color: th.modalInputText };
   const summaryStats = [
-    { icon:Calendar, iconBg:'bg-red-500/10', iconText:'text-red-400', accent:'from-red-500/5', label:'Total Closings',  value:summary.totalClosings.toString(), meta:null, valueClass:'text-white' },
-    { icon:DollarSign, iconBg:'bg-blue-500/10', iconText:'text-blue-400', accent:'from-blue-500/5', label:'Total Revenue', value:summary.totalRevenue.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR', valueClass:'text-white' },
-    { icon:TrendingUp,  iconBg:'bg-emerald-500/10', iconText:'text-emerald-400', accent:'from-emerald-500/5', label:'Total Net Profit', value:summary.totalProfit.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR', valueClass:summary.totalProfit>=0?'text-emerald-400':'text-red-400' },
-    { icon:BarChart3,  iconBg:'bg-purple-500/10', iconText:'text-purple-400', accent:'from-purple-500/5', label:'Avg Net Profit',   value:summary.avgProfit.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR per period', valueClass:summary.avgProfit>=0?'text-purple-400':'text-red-400' },
+    { icon:Calendar, iconBg:'bg-[color:var(--autocity-accent-10)]', iconText:'text-ac-link', accent:'from-[var(--autocity-accent-10)]', label:'Total Closings',  value:summary.totalClosings.toString(), meta:null, valueClass:'text-ac-text' },
+    { icon:DollarSign, iconBg:'bg-blue-500/10', iconText:'text-ac-info', accent:'from-blue-500/5', label:'Total Revenue', value:summary.totalRevenue.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR', valueClass:'text-ac-text' },
+    { icon:TrendingUp,  iconBg:'bg-emerald-500/10', iconText:'text-ac-positive', accent:'from-emerald-500/5', label:'Total Net Profit', value:summary.totalProfit.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR', valueClass:summary.totalProfit>=0?'text-ac-positive':'text-ac-negative' },
+    { icon:BarChart3,  iconBg:'bg-purple-500/10', iconText:'text-ac-info', accent:'from-purple-500/5', label:'Avg Net Profit',   value:summary.avgProfit.toLocaleString('en-QA',{minimumFractionDigits:0,maximumFractionDigits:0}), meta:'QAR per period', valueClass:summary.avgProfit>=0?'text-ac-info':'text-ac-negative' },
   ];
 
   return (
@@ -332,11 +332,11 @@ export default function ClosingsPage() {
                 <p className="text-xs mt-0.5" style={{ color: th.mobileHdrSub }}>{filteredClosings.length} records</p>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => setShowFilters(true)} className="p-2.5 rounded-lg active:scale-95 transition-all"
+                <button aria-label="Show filters" onClick={() => setShowFilters(true)} className="p-2.5 rounded-lg active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, border: `1px solid ${th.mobileBtnBorder}`, color: th.mobileBtnText }}>
                   <Filter className="h-4 w-4" />
                 </button>
-                <button onClick={() => setShowMobileMenu(true)} className="p-2.5 rounded-lg active:scale-95 transition-all"
+                <button aria-label="More actions" onClick={() => setShowMobileMenu(true)} className="p-2.5 rounded-lg active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, border: `1px solid ${th.mobileBtnBorder}`, color: th.mobileBtnText }}>
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -500,7 +500,7 @@ export default function ClosingsPage() {
                         <div className="flex justify-between items-start mb-3">
                           <div className="flex items-center gap-3">
                             <div className="p-2 bg-red-500/10 rounded-lg">
-                              <Calendar className="h-4 w-4 text-red-400" />
+                              <Calendar className="h-4 w-4 text-ac-negative" />
                             </div>
                             <div>
                               <h3 className="text-base font-bold" style={{ color: th.cardTitle }}>
@@ -523,10 +523,10 @@ export default function ClosingsPage() {
                         <div className="space-y-2">
                           <div className="flex justify-between items-center p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl">
                             <div className="flex items-center gap-2">
-                              <DollarSign className="h-4 w-4 text-emerald-400" />
+                              <DollarSign className="h-4 w-4 text-ac-positive" />
                               <span className="text-xs font-medium uppercase tracking-wide" style={{ color: th.innerLabel }}>Revenue</span>
                             </div>
-                            <span className="text-lg font-bold text-emerald-400">{closing.totalRevenue.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
+                            <span className="text-lg font-bold text-ac-positive">{closing.totalRevenue.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
                           </div>
 
                           <div className="p-3 rounded-xl space-y-2" style={{ background: th.innerBg }}>
@@ -546,8 +546,8 @@ export default function ClosingsPage() {
                             </div>
                             <div className="pt-2" style={{ borderTop: `1px solid ${th.innerDivider}` }}>
                               <div className="flex justify-between items-center">
-                                <span className="text-xs font-bold text-red-400">Total Costs</span>
-                                <span className="text-sm font-bold text-red-400">{totalCosts.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
+                                <span className="text-xs font-bold text-ac-negative">Total Costs</span>
+                                <span className="text-sm font-bold text-ac-negative">{totalCosts.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
                               </div>
                             </div>
                           </div>
@@ -565,7 +565,7 @@ export default function ClosingsPage() {
                           {closing.grossProfit !== undefined && closing.totalCOGS > 0 && (
                             <div className="flex justify-between items-center p-3 bg-blue-500/5 border border-blue-500/20 rounded-xl">
                               <span className="text-xs font-medium uppercase tracking-wide" style={{ color: th.innerLabel }}>Gross Profit</span>
-                              <span className={`text-base font-bold ${closing.grossProfit>=0?"text-blue-400":"text-red-400"}`}>
+                              <span className={`text-base font-bold ${closing.grossProfit>=0?"text-ac-info":"text-ac-negative"}`}>
                                 {closing.grossProfit.toLocaleString("en-QA",{minimumFractionDigits:0})}
                               </span>
                             </div>
@@ -574,10 +574,10 @@ export default function ClosingsPage() {
                           <div className="relative p-4 bg-gradient-to-br from-red-500/5 to-red-600/5 rounded-xl border border-red-500/20">
                             <div className="flex justify-between items-center">
                               <div className="flex items-center gap-2">
-                                {closing.netProfit>=0 ? <TrendingUp className="h-4 w-4 text-emerald-400" /> : <TrendingDown className="h-4 w-4 text-red-400" />}
+                                {closing.netProfit>=0 ? <TrendingUp className="h-4 w-4 text-ac-positive" /> : <TrendingDown className="h-4 w-4 text-ac-negative" />}
                                 <span className="text-xs font-bold uppercase tracking-wide" style={{ color: th.innerValue }}>Net Profit</span>
                               </div>
-                              <span className={`text-2xl font-black ${closing.netProfit>=0?"text-emerald-400":"text-red-400"}`}>
+                              <span className={`text-2xl font-black ${closing.netProfit>=0?"text-ac-positive":"text-ac-negative"}`}>
                                 {closing.netProfit.toLocaleString("en-QA",{minimumFractionDigits:0})}
                               </span>
                             </div>
@@ -588,8 +588,8 @@ export default function ClosingsPage() {
                         {/* Total Balance */}
                         <div className="relative p-4 bg-gradient-to-br from-purple-500/5 to-purple-600/5 rounded-xl border border-purple-500/20">
                           <div className="flex items-center gap-2 mb-3">
-                            <Wallet className="h-4 w-4 text-purple-400" />
-                            <h4 className="text-xs font-bold text-purple-400 uppercase tracking-wide">Total Balance</h4>
+                            <Wallet className="h-4 w-4 text-ac-info" />
+                            <h4 className="text-xs font-bold text-ac-info uppercase tracking-wide">Total Balance</h4>
                           </div>
                           <div className="space-y-2">
                             <div className="flex justify-between items-center">
@@ -598,8 +598,8 @@ export default function ClosingsPage() {
                             </div>
                             <div className="h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
                             <div className="flex justify-between items-center">
-                              <span className="text-xs font-bold text-purple-400 uppercase">Closing</span>
-                              <span className="text-xl font-black text-purple-400">{totalClosingBalance.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
+                              <span className="text-xs font-bold text-ac-info uppercase">Closing</span>
+                              <span className="text-xl font-black text-ac-info">{totalClosingBalance.toLocaleString("en-QA",{minimumFractionDigits:0})}</span>
                             </div>
                           </div>
                         </div>
@@ -607,8 +607,8 @@ export default function ClosingsPage() {
                         {/* Cash & Bank */}
                         <div className="grid grid-cols-2 gap-3">
                           {[
-                            { label:'Cash', color:'blue', bg:'bg-blue-500/10', border:'border-blue-500/10', textColor:'text-blue-400', open:closing.openingCash, close:closing.closingCash },
-                            { label:'Bank', color:'emerald', bg:'bg-emerald-500/10', border:'border-emerald-500/10', textColor:'text-emerald-400', open:closing.openingBank, close:closing.closingBank },
+                            { label:'Cash', color:'blue', bg:'bg-blue-500/10', border:'border-blue-500/10', textColor:'text-ac-info', open:closing.openingCash, close:closing.closingCash },
+                            { label:'Bank', color:'emerald', bg:'bg-emerald-500/10', border:'border-emerald-500/10', textColor:'text-ac-positive', open:closing.openingBank, close:closing.closingBank },
                           ].map(b => (
                             <div key={b.label} className={`p-3 rounded-xl border ${b.border}`} style={{ background: th.innerBg }}>
                               <div className="flex items-center gap-1.5 mb-2">
@@ -622,7 +622,7 @@ export default function ClosingsPage() {
                                 </div>
                                 <div className="flex justify-between text-xs">
                                   <span style={{ color: th.innerLabel }}>Movement</span>
-                                  <span className={`font-semibold ${b.close-b.open>=0?"text-emerald-400":"text-red-400"}`}>
+                                  <span className={`font-semibold ${b.close-b.open>=0?"text-ac-positive":"text-ac-negative"}`}>
                                     {(b.close-b.open).toLocaleString("en-QA")}
                                   </span>
                                 </div>
@@ -650,13 +650,13 @@ export default function ClosingsPage() {
                         {closing.ledgerEntriesCount && (
                           <div className="flex items-center justify-between p-3 bg-purple-500/5 rounded-xl border border-purple-500/20">
                             <div className="flex items-center gap-2">
-                              <Database className="h-3.5 w-3.5 text-purple-400" />
-                              <span className="text-xs font-medium text-purple-400">{closing.ledgerEntriesCount} Ledger Entries</span>
+                              <Database className="h-3.5 w-3.5 text-ac-info" />
+                              <span className="text-xs font-medium text-ac-info">{closing.ledgerEntriesCount} Ledger Entries</span>
                             </div>
                             {closing.trialBalanceMatched && (
                               <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/10 rounded-full">
-                                <Shield className="h-3 w-3 text-emerald-400" />
-                                <span className="text-[10px] font-bold text-emerald-400 uppercase">Balanced</span>
+                                <Shield className="h-3 w-3 text-ac-positive" />
+                                <span className="text-[10px] font-bold text-ac-positive uppercase">Balanced</span>
                               </div>
                             )}
                           </div>
@@ -665,8 +665,8 @@ export default function ClosingsPage() {
                         {closing.notes && (
                           <div className="p-3 bg-amber-500/5 border border-amber-500/20 rounded-xl">
                             <div className="flex items-start gap-2">
-                              <FileText className="h-3.5 w-3.5 text-amber-400 mt-0.5 flex-shrink-0" />
-                              <p className="text-xs text-amber-300 line-clamp-2">{closing.notes}</p>
+                              <FileText className="h-3.5 w-3.5 text-ac-warning mt-0.5 flex-shrink-0" />
+                              <p className="text-xs text-ac-warning line-clamp-2">{closing.notes}</p>
                             </div>
                           </div>
                         )}
@@ -713,7 +713,7 @@ export default function ClosingsPage() {
               <div className="relative px-6 py-6" style={{ borderBottom: `1px solid ${th.modalHdrBorder}` }}>
                 <div className="flex justify-between items-start">
                   <div className="flex items-center gap-4">
-                    <div className="p-3 bg-red-500/10 rounded-xl"><Lock className="h-6 w-6 text-red-400" /></div>
+                    <div className="p-3 bg-red-500/10 rounded-xl"><Lock className="h-6 w-6 text-ac-negative" /></div>
                     <div>
                       <h2 className="text-2xl font-bold tracking-tight" style={{ color: th.modalTitle }}>Close Period</h2>
                       <p className="text-sm mt-1" style={{ color: th.modalSubtitle }}>
@@ -721,7 +721,7 @@ export default function ClosingsPage() {
                       </p>
                     </div>
                   </div>
-                  <button onClick={() => { setShowCloseModal(false); setShowPreview(false); }}
+                  <button aria-label="Close" onClick={() => { setShowCloseModal(false); setShowPreview(false); }}
                     className="p-2 hover:bg-red-500/10 rounded-lg transition-all" style={{ color: th.modalSubtitle }}>
                     <XCircle className="h-6 w-6" />
                   </button>
@@ -755,9 +755,9 @@ export default function ClosingsPage() {
                   ))}
                   <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl">
                     <div className="flex gap-3">
-                      <AlertTriangle className="h-5 w-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                      <AlertTriangle className="h-5 w-5 text-ac-warning flex-shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="text-sm font-bold text-amber-400 mb-2">Important Notice</h4>
+                        <h4 className="text-sm font-bold text-ac-warning mb-2">Important Notice</h4>
                         <ul className="text-xs text-amber-300/80 space-y-1.5">
                           {["The closing creates an immutable financial snapshot","Financial reports are generated from the ledger","Profit = Revenue - COGS - Operating Expenses","Late-night transactions follow the configured cutoff","First closing includes all historical data"].map(n => (
                             <li key={n}>• {n}</li>
@@ -803,7 +803,7 @@ export default function ClosingsPage() {
             style={{ background: th.sheetBg, borderTop: `1px solid ${th.sheetBorder}` }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.sheetTitle }}>Filters</h2>
-              <button onClick={() => setShowFilters(false)} className="p-2 rounded-lg active:scale-95 transition-all"
+              <button aria-label="Close" onClick={() => setShowFilters(false)} className="p-2 rounded-lg active:scale-95 transition-all"
                 style={{ background: th.sheetCloseBg, color: th.sheetCloseText }}>
                 <X className="h-5 w-5" />
               </button>
@@ -845,7 +845,7 @@ export default function ClosingsPage() {
             style={{ background: th.sheetBg, borderTop: `1px solid ${th.sheetBorder}` }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.sheetTitle }}>Actions</h2>
-              <button onClick={() => setShowMobileMenu(false)} className="p-2 rounded-lg active:scale-95 transition-all"
+              <button aria-label="Close" onClick={() => setShowMobileMenu(false)} className="p-2 rounded-lg active:scale-95 transition-all"
                 style={{ background: th.sheetCloseBg, color: th.sheetCloseText }}>
                 <X className="h-5 w-5" />
               </button>

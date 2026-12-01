@@ -57,7 +57,7 @@ function safeFormat(dateStr: string | undefined | null, fmt: string, fallback = 
 // ─── Theme token builder ──────────────────────────────────────────────────────
 function buildTheme(isDark: boolean) {
   return {
-    pageBg:               isDark ? "#050505"                                              : "#f3f4f6",
+    pageBg: 'var(--ac-page)',
     // Desktop header
     headerBgFrom:         isDark ? "var(--autocity-header-from-dark)"                                              : "var(--autocity-header-from-light)",
     headerBgVia:          isDark ? "var(--autocity-header-via-dark)"                                              : "var(--autocity-header-via-light)",
@@ -73,113 +73,113 @@ function buildTheme(isDark: boolean) {
     headerNewSaleBg:      isDark ? "#ffffff"                                              : "var(--autocity-header-text-light)",
     headerNewSaleText:    isDark ? "var(--autocity-accent)"                                              : "#ffffff",
     // Mobile header
-    mobileHeaderBg:       isDark ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"     : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    mobileHeaderBorder:   isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    mobileHeaderTitle:    isDark ? "#ffffff"                                              : "#111827",
-    mobileHeaderSub:      isDark ? "rgba(255,255,255,0.60)"                               : "#6b7280",
-    mobileBtnBg:          isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.05)",
-    mobileBtnText:        isDark ? "rgba(255,255,255,0.80)"                               : "#374151",
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     mobileSearchBg:       isDark ? "#111111"                                              : "#ffffff",
-    mobileSearchBorder:   isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.12)",
-    mobileSearchText:     isDark ? "#ffffff"                                              : "#111827",
-    mobileSearchPH:       isDark ? "rgba(255,255,255,0.70)"                               : "#9ca3af",
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText: 'var(--ac-text)',
+    mobileSearchPH: 'var(--ac-muted)',
     // Dynamic island
-    islandBg:             isDark ? "#0A0A0A"                                              : "#ffffff",
-    islandBorder:         isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    islandText:           isDark ? "#ffffff"                                              : "#111827",
-    islandDivider:        isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.12)",
+    islandBg: 'var(--ac-panel)',
+    islandBorder: 'var(--ac-border)',
+    islandText: 'var(--ac-text)',
+    islandDivider: 'var(--ac-border)',
     // Stat cards
-    cardBgFrom:           isDark ? "#111111"                                              : "#ffffff",
-    cardBgTo:             isDark ? "#0A0A0A"                                              : "#f9fafb",
-    cardBorder:           isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    cardLabel:            isDark ? "#9ca3af"                                              : "#6b7280",
-    cardValue:            isDark ? "#ffffff"                                              : "#111827",
+    cardBgFrom: 'var(--ac-panel)',
+    cardBgTo: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
+    cardLabel: 'var(--ac-muted)',
+    cardValue: 'var(--ac-text)',
     // Filter panel
-    filterPanelBg:        isDark ? "#0A0A0A"                                              : "#ffffff",
-    filterPanelBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    filterInputBg:        isDark ? "#111111"                                              : "#ffffff",
-    filterInputBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    filterInputText:      isDark ? "#ffffff"                                              : "#111827",
-    filterInputPH:        isDark ? "#6b7280"                                              : "#9ca3af",
+    filterPanelBg: 'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterInputBg: 'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
+    filterInputPH: 'var(--ac-muted)',
     // Date dropdown
-    dateDdBg:             isDark ? "#0A0A0A"                                              : "#ffffff",
-    dateDdBorder:         isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    dateDdTitle:          isDark ? "#ffffff"                                              : "#111827",
-    dateDdPresetText:     isDark ? "#d1d5db"                                              : "#374151",
+    dateDdBg: 'var(--ac-panel)',
+    dateDdBorder: 'var(--ac-border)',
+    dateDdTitle: 'var(--ac-text)',
+    dateDdPresetText: 'var(--ac-text)',
     dateDdPresetHover:    isDark ? "#111111"                                              : "#f3f4f6",
-    dateDdLabel:          isDark ? "#9ca3af"                                              : "#6b7280",
+    dateDdLabel: 'var(--ac-muted)',
     dateDdInputBg:        isDark ? "#111111"                                              : "#f9fafb",
-    dateDdInputBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    dateDdInputText:      isDark ? "#ffffff"                                              : "#111827",
+    dateDdInputBorder: 'var(--ac-border)',
+    dateDdInputText: 'var(--ac-text)',
     // Sales container
     salesBg:              isDark ? "#0A0A0A"                                              : "#ffffff",
-    salesBorder:          isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    tableHeadBg:          isDark ? "#111111"                                              : "#f3f4f6",
-    tableHeadText:        isDark ? "#d1d5db"                                              : "#6b7280",
-    tableRowHover:        isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.02)",
+    salesBorder: 'var(--ac-border)',
+    tableHeadBg: 'var(--ac-raised)',
+    tableHeadText: 'var(--ac-muted)',
+    tableRowHover: 'var(--ac-raised)',
     tableRowDivider:      isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.06)",
     tableCellPrimary:     isDark ? "#ffffff"                                              : "#111827",
     tableCellSecondary:   isDark ? "#d1d5db"                                              : "#374151",
-    tableCellMuted:       isDark ? "#6b7280"                                              : "#9ca3af",
+    tableCellMuted: 'var(--ac-muted)',
     // Mobile sale cards
     mobileCardBgFrom:     isDark ? "#111111"                                              : "#ffffff",
     mobileCardBgTo:       isDark ? "#0A0A0A"                                              : "#f9fafb",
-    mobileCardBorder:     isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
+    mobileCardBorder: 'var(--ac-border)',
     mobileCardDivider:    isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.08)",
-    mobileCardLabel:      isDark ? "#6b7280"                                              : "#9ca3af",
-    mobileCardValue:      isDark ? "#ffffff"                                              : "#111827",
+    mobileCardLabel: 'var(--ac-muted)',
+    mobileCardValue: 'var(--ac-text)',
     mobileActionBg:       isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.04)",
     mobileActionHover:    isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.07)",
-    mobileActionText:     isDark ? "#d1d5db"                                              : "#374151",
-    showActionsText:      isDark ? "#9ca3af"                                              : "#6b7280",
+    mobileActionText: 'var(--ac-text)',
+    showActionsText: 'var(--ac-muted)',
     // Action dropdown
-    dropdownBg:           isDark ? "#0A0A0A"                                              : "#ffffff",
-    dropdownBorder:       isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    dropdownItemText:     isDark ? "#d1d5db"                                              : "#374151",
+    dropdownBg: 'var(--ac-panel)',
+    dropdownBorder: 'var(--ac-border)',
+    dropdownItemText: 'var(--ac-text)',
     dropdownItemHover:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.04)",
     // Pagination
-    paginationBorder:     isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    paginationText:       isDark ? "#9ca3af"                                              : "#6b7280",
-    paginationBtnBorder:  isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    paginationBtnText:    isDark ? "#9ca3af"                                              : "#6b7280",
+    paginationBorder: 'var(--ac-border)',
+    paginationText: 'var(--ac-muted)',
+    paginationBtnBorder: 'var(--ac-border)',
+    paginationBtnText: 'var(--ac-muted)',
     paginationBtnHover:   isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.04)",
     // Modals
     modalOverlay:         isDark ? "rgba(0,0,0,0.70)"                                     : "rgba(0,0,0,0.50)",
-    modalBg:              isDark ? "#0A0A0A"                                              : "#ffffff",
-    modalBorder:          isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
+    modalBg: 'var(--ac-panel)',
+    modalBorder: 'var(--ac-border)',
     modalHeaderBg:        isDark ? "linear-gradient(90deg,#0A0A0A,#111111)"               : "linear-gradient(90deg,#ffffff,#f9fafb)",
     modalHeaderBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    modalTitle:           isDark ? "#ffffff"                                              : "#111827",
+    modalTitle: 'var(--ac-text)',
     modalClose:           isDark ? "#9ca3af"                                              : "#6b7280",
-    modalSub:             isDark ? "#9ca3af"                                              : "#6b7280",
+    modalSub: 'var(--ac-muted)',
     modalSectionBg:       isDark ? "#111111"                                              : "#f9fafb",
-    modalSectionBorder:   isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    modalSectionTitle:    isDark ? "#ffffff"                                              : "#111827",
-    modalLabel:           isDark ? "#9ca3af"                                              : "#6b7280",
-    modalValue:           isDark ? "#ffffff"                                              : "#111827",
+    modalSectionBorder: 'var(--ac-border)',
+    modalSectionTitle: 'var(--ac-text)',
+    modalLabel: 'var(--ac-muted)',
+    modalValue: 'var(--ac-text)',
     modalInputBg:         isDark ? "#111111"                                              : "#ffffff",
-    modalInputBorder:     isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.10)",
-    modalInputText:       isDark ? "#ffffff"                                              : "#111827",
+    modalInputBorder: 'var(--ac-border)',
+    modalInputText: 'var(--ac-text)',
     modalTableHeadBg:     isDark ? "#0A0A0A"                                              : "#f3f4f6",
-    modalTableHeadText:   isDark ? "#d1d5db"                                              : "#6b7280",
+    modalTableHeadText: 'var(--ac-muted)',
     modalFooterBg:        isDark ? "#111111"                                              : "#f9fafb",
-    modalFooterBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    modalFooterMeta:      isDark ? "#9ca3af"                                              : "#6b7280",
-    modalCancelBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    modalCancelText:      isDark ? "#d1d5db"                                              : "#374151",
+    modalFooterBorder: 'var(--ac-border)',
+    modalFooterMeta: 'var(--ac-muted)',
+    modalCancelBorder: 'var(--ac-border)',
+    modalCancelText: 'var(--ac-text)',
     // Empty state
-    emptyIcon:            isDark ? "#4b5563"                                              : "#d1d5db",
-    emptyText:            isDark ? "#9ca3af"                                              : "#6b7280",
-    emptySubtext:         isDark ? "#6b7280"                                              : "#9ca3af",
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
+    emptySubtext: 'var(--ac-muted)',
     // Return modal summary cards
     returnSummaryBg:      isDark ? "#111111"                                              : "#f9fafb",
-    returnSummaryBorder:  isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    returnSummaryLabel:   isDark ? "#9ca3af"                                              : "#6b7280",
-    returnSummaryValue:   isDark ? "#ffffff"                                              : "#111827",
+    returnSummaryBorder: 'var(--ac-border)',
+    returnSummaryLabel: 'var(--ac-muted)',
+    returnSummaryValue: 'var(--ac-text)',
     returnItemBg:         isDark ? "#111111"                                              : "#f9fafb",
-    returnItemBorder:     isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
+    returnItemBorder: 'var(--ac-border)',
     returnBtnBg:          isDark ? "#0A0A0A"                                              : "#ffffff",
-    returnBtnBorder:      isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
+    returnBtnBorder: 'var(--ac-border)',
     returnFooterBg:       isDark ? "#111111"                                              : "#f9fafb",
     // Invoice loading overlay
     invoiceOverlayBg:     isDark ? "#0A0A0A"                                              : "#ffffff",
@@ -187,17 +187,17 @@ function buildTheme(isDark: boolean) {
     invoiceOverlayText:   isDark ? "#ffffff"                                              : "#111827",
     invoiceOverlaySub:    isDark ? "#9ca3af"                                              : "#6b7280",
     // Edit modal
-    editGridBg:           isDark ? "#111111"                                              : "#f9fafb",
-    editGridBorder:       isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.08)",
-    editItemName:         isDark ? "#ffffff"                                              : "#111827",
+    editGridBg: 'var(--ac-raised)',
+    editGridBorder: 'var(--ac-border)',
+    editItemName: 'var(--ac-text)',
     editItemQty:          isDark ? "#9ca3af"                                              : "#6b7280",
     editDiscPct:          isDark ? "#d1d5db"                                              : "#374151",
     // Mobile menu
     mobileMenuBg:         isDark ? "linear-gradient(180deg,#0A0A0A,#050505)"             : "linear-gradient(180deg,#ffffff,#f9fafb)",
-    mobileMenuBorder:     isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.08)",
-    mobileMenuTitle:      isDark ? "#ffffff"                                              : "#111827",
+    mobileMenuBorder: 'var(--ac-border)',
+    mobileMenuTitle: 'var(--ac-text)',
     mobileMenuCloseBg:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.05)",
-    mobileMenuCloseText:  isDark ? "#9ca3af"                                              : "#6b7280",
+    mobileMenuCloseText: 'var(--ac-muted)',
     // Date badge (mode indicator)
     modeBadgeBg:          isDark ? "rgba(0,0,0,0.30)"                                     : "rgba(255,255,255,0.60)",
     modeBadgeBorder:      isDark ? "rgba(255,255,255,0.15)"                               : "var(--autocity-accent-20)",
@@ -596,22 +596,22 @@ export default function SalesPage() {
 
   const getStatusBadge = (status: string) => {
     const map: Record<string, string> = {
-      COMPLETED:      "bg-green-600/20 text-green-400 border-green-600/30",
+      COMPLETED:      "bg-green-600/20 text-ac-positive border-green-600/30",
       DRAFT:          "bg-white/10 text-gray-400 border-white/10",
-      CANCELLED:      "bg-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)] border-[color:var(--autocity-accent-30)]",
-      REFUNDED:       "bg-yellow-600/20 text-yellow-400 border-yellow-600/30",
-      RETURNED:       "bg-orange-600/20 text-orange-400 border-orange-600/30",
-      PARTIAL_RETURN: "bg-blue-600/20 text-blue-400 border-blue-600/30",
+      CANCELLED:      "bg-[color:var(--autocity-accent-20)] text-ac-link border-[color:var(--autocity-accent-30)]",
+      REFUNDED:       "bg-yellow-600/20 text-ac-warning border-yellow-600/30",
+      RETURNED:       "bg-orange-600/20 text-ac-warning border-orange-600/30",
+      PARTIAL_RETURN: "bg-blue-600/20 text-ac-info border-blue-600/30",
     };
-    return <span className={`px-3 py-1 rounded-full text-xs font-medium border ${map[status] || "bg-blue-600/20 text-blue-400 border-blue-600/30"}`}>{status}</span>;
+    return <span className={`px-3 py-1 rounded-full text-xs font-medium border ${map[status] || "bg-blue-600/20 text-ac-info border-blue-600/30"}`}>{status}</span>;
   };
 
   const getPaymentBadge = (method: string) => {
     const map: Record<string, string> = {
-      CASH:          "bg-green-600/20 text-green-400 border-green-600/30",
-      CARD:          "bg-blue-600/20 text-blue-400 border-blue-600/30",
-      BANK_TRANSFER: "bg-purple-600/20 text-purple-400 border-purple-600/30",
-      CREDIT:        "bg-orange-600/20 text-orange-400 border-orange-600/30",
+      CASH:          "bg-green-600/20 text-ac-positive border-green-600/30",
+      CARD:          "bg-blue-600/20 text-ac-info border-blue-600/30",
+      BANK_TRANSFER: "bg-purple-600/20 text-ac-info border-purple-600/30",
+      CREDIT:        "bg-orange-600/20 text-ac-warning border-orange-600/30",
     };
     return <span className={`px-2 py-0.5 rounded text-xs font-medium border ${map[method] || "bg-gray-600/20 text-gray-400 border-gray-600/30"}`}>{method}</span>;
   };
@@ -630,16 +630,16 @@ export default function SalesPage() {
             <div className="rounded-[28px] px-6 py-3 shadow-2xl backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500"
               style={{ background: th.islandBg, border: `1px solid ${th.islandBorder}` }}>
               <div className="flex items-center gap-3">
-                <Zap className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                <Zap className="h-3 w-3 text-ac-link" />
                 <span className="text-xs font-semibold" style={{ color: th.islandText }}>{formatCompactCurrency(totalSalesAmount)}</span>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }} />
-                <ShoppingCart className="h-3 w-3 text-green-400" />
+                <ShoppingCart className="h-3 w-3 text-ac-positive" />
                 <span className="text-xs font-medium" style={{ color: th.islandText }}>{filteredSales.length}</span>
                 {totalBalance > 0 && (
                   <>
                     <div className="h-3 w-px" style={{ background: th.islandDivider }} />
-                    <AlertCircle className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                    <span className="text-xs font-medium text-[color:var(--autocity-accent)]">{formatCompactCurrency(totalBalance)}</span>
+                    <AlertCircle className="h-3 w-3 text-ac-link" />
+                    <span className="text-xs font-medium text-ac-link">{formatCompactCurrency(totalBalance)}</span>
                   </>
                 )}</div>
             </div>
@@ -652,7 +652,7 @@ export default function SalesPage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}><ChevronLeft className="h-5 w-5" /></button>
                 <div>
                   <h1 className="text-xl font-bold" style={{ color: th.mobileHeaderTitle }}>Sales</h1>
@@ -660,9 +660,9 @@ export default function SalesPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={handleExportSales} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Export sales" onClick={handleExportSales} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}><Download className="h-4 w-4" /></button>
-                <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="More actions" onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}><MoreVertical className="h-4 w-4" /></button>
               </div>
             </div>
@@ -670,7 +670,7 @@ export default function SalesPage() {
               <Search className="absolute left-3 top-2.5 h-4 w-4" style={{ color: th.mobileSearchPH }} />
               <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search invoice, customer..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                 style={{ background: th.mobileSearchBg, border: `1px solid ${th.mobileSearchBorder}`, color: th.mobileSearchText }} />
             </div>
           </div>
@@ -722,9 +722,9 @@ export default function SalesPage() {
           {/* Stat Cards */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-6">
             {[
-              { label: "Total Sales",     value: formatCompactCurrency(totalSalesAmount), icon: <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />, accent: "var(--autocity-accent)", extra: <TrendingUp className="h-4 w-4 text-green-400" /> },
-              { label: "Total Paid",      value: formatCompactCurrency(totalPaidAmount),  icon: <CreditCard  className="h-4 w-4 md:h-5 md:w-5 text-green-400"  />, accent: "#22c55e" },
-              { label: "Pending Balance", value: formatCompactCurrency(totalBalance),     icon: <RefreshCw   className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />, accent: "var(--autocity-accent)", span: true },
+              { label: "Total Sales",     value: formatCompactCurrency(totalSalesAmount), icon: <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />, accent: "var(--autocity-accent)", extra: <TrendingUp className="h-4 w-4 text-ac-positive" /> },
+              { label: "Total Paid",      value: formatCompactCurrency(totalPaidAmount),  icon: <CreditCard  className="h-4 w-4 md:h-5 md:w-5 text-ac-positive"  />, accent: "#22c55e" },
+              { label: "Pending Balance", value: formatCompactCurrency(totalBalance),     icon: <RefreshCw   className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />, accent: "var(--autocity-accent)", span: true },
             ].map(({ label, value, icon, accent, extra, span }) => (
               <div key={label}
                 className={`rounded-2xl p-4 active:scale-[0.98] transition-all cursor-pointer ${span ? "col-span-2 md:col-span-1" : ""}`}
@@ -751,14 +751,14 @@ export default function SalesPage() {
                 <Search className="absolute left-2 top-2.5 h-4 w-4" style={{ color: th.filterInputPH }} />
                 <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search invoice, customer..."
-                  className="w-full pl-8 pr-3 py-2 text-sm rounded focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="w-full pl-8 pr-3 py-2 text-sm rounded focus:ring-2 focus:ring-ac-link focus:border-transparent"
                   style={inputStyle} />
               </div>
 
               {/* Status */}
               <div className="relative">
                 <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent appearance-none"
+                  className="w-full px-3 py-2 text-sm rounded focus:ring-2 focus:ring-ac-link focus:border-transparent appearance-none"
                   style={inputStyle}>
                   {statusOptions.map((o) => <option key={o.value} value={o.value} style={{ background: th.optionBg }}>{o.label}</option>)}
                 </select>
@@ -782,7 +782,7 @@ export default function SalesPage() {
                     <div className="p-3">
                       <div className="flex justify-between items-center mb-3">
                         <h3 className="text-xs font-semibold" style={{ color: th.dateDdTitle }}>Date Range</h3>
-                        <button onClick={() => setShowDateFilter(false)} style={{ color: th.modalClose }}><X className="h-3 w-3" /></button>
+                        <button aria-label="Close" onClick={() => setShowDateFilter(false)} style={{ color: th.modalClose }}><X className="h-3 w-3" /></button>
                       </div>
 
                       {/* Quick presets */}
@@ -807,7 +807,7 @@ export default function SalesPage() {
                             <label className="block text-[10px] uppercase mb-1" style={{ color: th.dateDdLabel }}>{label}</label>
                             <input type="date" value={dateRange[key]}
                               onChange={(e) => setDateRange((prev) => ({ ...prev, [key]: e.target.value }))}
-                              className="w-full px-2 py-1.5 text-xs rounded focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                              className="w-full px-2 py-1.5 text-xs rounded focus:ring-2 focus:ring-ac-link focus:border-transparent"
                               style={{ background: th.dateDdInputBg, border: `1px solid ${th.dateDdInputBorder}`, color: th.dateDdInputText }} />
                           </div>
                         ))}
@@ -852,11 +852,11 @@ export default function SalesPage() {
                           onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>
 
                           <td className="px-4 py-3 whitespace-nowrap">
-                            <span role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleViewDetails(sale); } }} className="text-sm font-medium text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] cursor-pointer transition-colors" onClick={() => handleViewDetails(sale)}>
+                            <span role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleViewDetails(sale); } }} className="text-sm font-medium text-ac-link hover:text-[color:var(--autocity-accent-strong)] cursor-pointer transition-colors" onClick={() => handleViewDetails(sale)}>
                               {sale.invoiceNumber}
                             </span>
                             {(sale.returns?.length || 0) > 0 && (
-                              <span className="text-xs text-[color:var(--autocity-accent)] ml-1">({sale.status === "REFUNDED" ? "Returned" : "Partial Return"})</span>
+                              <span className="text-xs text-ac-link ml-1">({sale.status === "REFUNDED" ? "Returned" : "Partial Return"})</span>
                             )}
                           </td>
 
@@ -883,11 +883,11 @@ export default function SalesPage() {
                           </td>
 
                           <td className="px-4 py-3 whitespace-nowrap text-right">
-                            <span className="text-sm text-green-400">QAR {sale.amountPaid?.toFixed(2)}</span>
+                            <span className="text-sm text-ac-positive">QAR {sale.amountPaid?.toFixed(2)}</span>
                           </td>
 
                           <td className="px-4 py-3 whitespace-nowrap text-right">
-                            <span className={`text-sm font-semibold ${sale.balanceDue > 0 ? "text-[color:var(--autocity-accent)]" : "text-green-400"}`}>
+                            <span className={`text-sm font-semibold ${sale.balanceDue > 0 ? "text-ac-link" : "text-ac-positive"}`}>
                               QAR {sale.balanceDue?.toFixed(2)}
                             </span>
                           </td>
@@ -897,12 +897,12 @@ export default function SalesPage() {
                           <td className="px-4 py-3 whitespace-nowrap text-center">
                             {getStatusBadge(sale.status)}
                             {(sale.returns?.length || 0) > 0 && (
-                              <div className="text-xs text-[color:var(--autocity-accent)] mt-1">{sale.status === "REFUNDED" ? "Fully Returned" : "Partial Return"}</div>
+                              <div className="text-xs text-ac-link mt-1">{sale.status === "REFUNDED" ? "Fully Returned" : "Partial Return"}</div>
                             )}
                           </td>
 
                           <td className="px-4 py-3 whitespace-nowrap text-center relative">
-                            <button onClick={() => setShowActions(showActions === sale._id ? null : sale._id)}
+                            <button aria-label="More actions" onClick={() => setShowActions(showActions === sale._id ? null : sale._id)}
                               className="inline-flex items-center transition-colors" style={{ color: th.tableCellMuted }}
                               onMouseEnter={(e) => (e.currentTarget.style.color = th.tableCellPrimary)}
                               onMouseLeave={(e) => (e.currentTarget.style.color = th.tableCellMuted)}>
@@ -951,11 +951,11 @@ export default function SalesPage() {
 
                       <div className="flex justify-between items-start mb-3">
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-[color:var(--autocity-accent)] mb-1">{sale.invoiceNumber}</p>
+                          <p className="text-sm font-semibold text-ac-link mb-1">{sale.invoiceNumber}</p>
                           <p className="text-xs truncate" style={{ color: th.tableCellSecondary }}>{sale.customerName}</p>
                           <p className="text-xs mt-1" style={{ color: th.mobileCardLabel }}>{safeFormat(sale.saleDate, "MMM d, h:mm a")}</p>
                           {sale.returnStatus && (
-                            <span className="inline-block text-xs text-[color:var(--autocity-accent)] mt-1">
+                            <span className="inline-block text-xs text-ac-link mt-1">
                               ({sale.returnStatus === "PARTIAL_RETURN" ? "Partial Return" : "Returned"})
                             </span>
                           )}
@@ -1029,7 +1029,7 @@ export default function SalesPage() {
                       Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                     </span>
                     <div className="flex items-center space-x-1">
-                      <button onClick={() => setPagination((p) => ({ ...p, page: p.page - 1 }))} disabled={pagination.page === 1}
+                      <button aria-label="Previous page" onClick={() => setPagination((p) => ({ ...p, page: p.page - 1 }))} disabled={pagination.page === 1}
                         className="px-2 py-1 rounded border transition-colors disabled:opacity-50"
                         style={{ background: "transparent", border: `1px solid ${th.paginationBtnBorder}`, color: th.paginationBtnText }}>
                         <ChevronLeft className="h-3 w-3" />
@@ -1051,7 +1051,7 @@ export default function SalesPage() {
                           </button>
                         );
                       })}
-                      <button onClick={() => setPagination((p) => ({ ...p, page: p.page + 1 }))} disabled={pagination.page === pagination.pages}
+                      <button aria-label="Next page" onClick={() => setPagination((p) => ({ ...p, page: p.page + 1 }))} disabled={pagination.page === pagination.pages}
                         className="px-2 py-1 rounded border transition-colors disabled:opacity-50"
                         style={{ background: "transparent", border: `1px solid ${th.paginationBtnBorder}`, color: th.paginationBtnText }}>
                         <ChevronRight className="h-3 w-3" />
@@ -1090,9 +1090,9 @@ export default function SalesPage() {
           <div className="rounded-xl w-full max-w-3xl shadow-2xl" style={{ background: th.modalBg, border: `1px solid ${th.modalBorder}` }}>
             <div className="px-6 py-4 flex justify-between items-center" style={{ borderBottom: `1px solid ${th.modalHeaderBorder}` }}>
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Edit Sale (Correction)</h2>
-              <button onClick={() => setShowEditModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
+              <button aria-label="Close" onClick={() => setShowEditModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
             </div>
-            <div className="px-6 py-3 text-sm text-yellow-400 bg-yellow-500/10" style={{ borderBottom: "1px solid rgba(234,179,8,0.30)" }}>
+            <div className="px-6 py-3 text-sm text-ac-warning bg-yellow-500/10" style={{ borderBottom: "1px solid rgba(234,179,8,0.30)" }}>
               ⚠ This will reverse and re-post accounting entries.
             </div>
             <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
@@ -1119,7 +1119,7 @@ export default function SalesPage() {
                         className="rounded px-2 py-1 text-sm" style={modalInputStyle} />
                       <button type="button" onClick={() => setEditItems((current) => current.filter((_, entryIndex) => entryIndex !== idx))}
                         disabled={editItems.length <= 1}
-                        className="h-9 rounded flex items-center justify-center text-red-400 disabled:opacity-30" style={{ border: `1px solid ${th.modalCancelBorder}` }}
+                        className="h-9 rounded flex items-center justify-center text-ac-negative disabled:opacity-30" style={{ border: `1px solid ${th.modalCancelBorder}` }}
                         title="Remove item from corrected sale">
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -1152,8 +1152,8 @@ export default function SalesPage() {
                       <input value={payment.reference} placeholder="Reference"
                         onChange={(e) => setEditPayments((current) => current.map((entry, entryIndex) => entryIndex === index ? { ...entry, reference: e.target.value } : entry))}
                         className="rounded px-3 py-2" style={modalInputStyle} />
-                      <button type="button" onClick={() => setEditPayments((current) => current.filter((_, entryIndex) => entryIndex !== index))}
-                        className="rounded flex items-center justify-center text-red-400" style={{ border: `1px solid ${th.modalCancelBorder}` }}>
+                      <button aria-label="Remove payment" type="button" onClick={() => setEditPayments((current) => current.filter((_, entryIndex) => entryIndex !== index))}
+                        className="rounded flex items-center justify-center text-ac-negative" style={{ border: `1px solid ${th.modalCancelBorder}` }}>
                         <X className="h-4 w-4" />
                       </button>
                     </div>
@@ -1162,8 +1162,8 @@ export default function SalesPage() {
               </div>
               <div className="grid grid-cols-3 gap-3 text-sm">
                 <div><span style={{ color: th.modalLabel }}>Corrected total</span><p className="font-semibold" style={{ color: th.modalTitle }}>QAR {editItems.reduce((sum, item) => sum + Math.max(0, Number(item.quantity || 0) * Number(item.unitPrice || 0) - Number(item.discount || 0)) * (1 + Number(item.taxRate || 0) / 100), 0).toFixed(2)}</p></div>
-                <div><span style={{ color: th.modalLabel }}>Paid</span><p className="font-semibold text-green-400">QAR {editPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0).toFixed(2)}</p></div>
-                <div><span style={{ color: th.modalLabel }}>Balance</span><p className="font-semibold text-yellow-400">QAR {Math.max(0, editItems.reduce((sum, item) => sum + Math.max(0, Number(item.quantity || 0) * Number(item.unitPrice || 0) - Number(item.discount || 0)) * (1 + Number(item.taxRate || 0) / 100), 0) - editPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0)).toFixed(2)}</p></div>
+                <div><span style={{ color: th.modalLabel }}>Paid</span><p className="font-semibold text-ac-positive">QAR {editPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0).toFixed(2)}</p></div>
+                <div><span style={{ color: th.modalLabel }}>Balance</span><p className="font-semibold text-ac-warning">QAR {Math.max(0, editItems.reduce((sum, item) => sum + Math.max(0, Number(item.quantity || 0) * Number(item.unitPrice || 0) - Number(item.discount || 0)) * (1 + Number(item.taxRate || 0) / 100), 0) - editPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0)).toFixed(2)}</p></div>
               </div>
               <div>
                 <label htmlFor="edit-correction-reason" className="text-xs mb-1 block" style={{ color: th.modalLabel }}>Correction Reason</label>
@@ -1195,7 +1195,7 @@ export default function SalesPage() {
                     toast.error(err.message || "Failed to update sale");
                   } finally { setSavingEdit(false); }
                 }}
-                className="px-5 py-2 bg-[color:var(--autocity-accent)] text-white rounded hover:bg-[color:var(--autocity-accent-strong)] disabled:opacity-50">
+                className="px-5 py-2 bg-ac-action text-ac-on-accent rounded hover:bg-[color:var(--autocity-accent-strong)] disabled:opacity-50">
                 {savingEdit ? "Saving..." : "Save Correction"}
               </button>
             </div>
@@ -1211,11 +1211,11 @@ export default function SalesPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                    <Undo className="h-5 w-5 text-yellow-400" />Process Return
+                    <Undo className="h-5 w-5 text-ac-warning" />Process Return
                   </h2>
                   <p className="text-sm mt-1" style={{ color: th.modalSub }}>Sale #{selectedSaleForReturn.invoiceNumber} • {selectedSaleForReturn.customerName}</p>
                 </div>
-                <button onClick={() => setShowReturnModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
+                <button aria-label="Close" onClick={() => setShowReturnModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
               </div>
             </div>
 
@@ -1251,7 +1251,7 @@ export default function SalesPage() {
                         <p className="text-sm" style={{ color: th.modalLabel }}>SKU: {item.sku}</p>
                         {item.locationName && <p className="text-sm" style={{ color: th.modalLabel }}>Location: {item.locationName}</p>}
                         <p className="text-sm" style={{ color: th.modalLabel }}>QAR {item.unitPrice.toFixed(2)} × {item.quantity}</p>
-                        {item.returnedQuantity > 0 && <p className="text-xs text-yellow-400 mt-1">Already returned: {item.returnedQuantity}</p>}
+                        {item.returnedQuantity > 0 && <p className="text-xs text-ac-warning mt-1">Already returned: {item.returnedQuantity}</p>}
                       </div>
                       <div className="text-right">
                         <p className="text-sm" style={{ color: th.modalLabel }}>Available</p>
@@ -1285,7 +1285,7 @@ export default function SalesPage() {
                       {item.returnQuantity > 0 && (
                         <div className="text-right">
                           <p className="text-sm" style={{ color: th.modalLabel }}>Return Amount</p>
-                          <p className="text-lg font-bold text-green-400">QAR {calculateReturnItemTotal(item).toFixed(2)}</p>
+                          <p className="text-lg font-bold text-ac-positive">QAR {calculateReturnItemTotal(item).toFixed(2)}</p>
                         </div>
                       )}
                     </div>
@@ -1297,7 +1297,7 @@ export default function SalesPage() {
             <div className="p-6 flex justify-between items-center" style={{ borderTop: `1px solid ${th.modalHeaderBorder}`, background: th.returnFooterBg }}>
               <div>
                 <p className="text-sm" style={{ color: th.modalLabel }}>Total Return Amount</p>
-                <p className="text-2xl font-bold text-green-400">
+                <p className="text-2xl font-bold text-ac-positive">
                   QAR {returnItems.reduce((s, i) => s + calculateReturnItemTotal(i), 0).toFixed(2)}
                 </p>
               </div>
@@ -1323,13 +1323,13 @@ export default function SalesPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                    <Eye className="h-5 w-5 text-blue-400" />Sale Details — {selectedSaleDetails.invoiceNumber}
+                    <Eye className="h-5 w-5 text-ac-info" />Sale Details — {selectedSaleDetails.invoiceNumber}
                   </h2>
                   <p className="text-sm mt-1" style={{ color: th.modalSub }}>
                     {safeFormat(selectedSaleDetails.saleDate, "MMMM d, yyyy 'at' h:mm a")}
                   </p>
                 </div>
-                <button onClick={() => setShowDetailsModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
+                <button aria-label="Close" onClick={() => setShowDetailsModal(false)} style={{ color: th.modalClose }}><X className="h-5 w-5" /></button>
               </div>
             </div>
 
@@ -1394,19 +1394,19 @@ export default function SalesPage() {
                         <tr key={item._id || `${item.sku}-${i}`} style={{ borderTop: `1px solid ${th.modalSectionBorder}` }}>
                           <td className="px-4 py-3">
                             <p className="font-medium" style={{ color: th.modalTitle }}>{item.name}</p>
-                            {item.isLabor && <span className="text-xs text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded">Labor</span>}
+                            {item.isLabor && <span className="text-xs text-ac-warning bg-yellow-500/10 px-2 py-0.5 rounded">Labor</span>}
                           </td>
                           <td className="px-4 py-3" style={{ color: th.tableCellSecondary }}>{item.sku}</td>
                           <td className="px-4 py-3" style={{ color: th.tableCellSecondary }}>
                             {item.quantity} {item.unit}
-                            {item.returnedQuantity > 0 && <div className="text-xs text-[color:var(--autocity-accent)]">(Returned: {item.returnedQuantity})</div>}
+                            {item.returnedQuantity > 0 && <div className="text-xs text-ac-link">(Returned: {item.returnedQuantity})</div>}
                           </td>
                           <td className="px-4 py-3" style={{ color: th.tableCellSecondary }}>QAR {item.unitPrice.toFixed(2)}</td>
                           <td className="px-4 py-3" style={{ color: th.tableCellSecondary }}>{item.taxRate}% (QAR {(item.taxAmount || 0).toFixed(2)})</td>
                           <td className="px-4 py-3 font-medium" style={{ color: th.modalTitle }}>QAR {item.total.toFixed(2)}</td>
                           <td className="px-4 py-3">
                             {item.returnedQuantity > 0
-                              ? <span className="text-xs text-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)] px-2 py-1 rounded">{item.returnedQuantity} returned</span>
+                              ? <span className="text-xs text-ac-link bg-[color:var(--autocity-accent-10)] px-2 py-1 rounded">{item.returnedQuantity} returned</span>
                               : <span className="text-xs" style={{ color: th.tableCellMuted }}>—</span>}
                           </td>
                         </tr>
@@ -1439,11 +1439,11 @@ export default function SalesPage() {
                   <div className="rounded-lg p-4 space-y-3" style={{ background: th.modalSectionBg, border: `1px solid ${th.modalSectionBorder}` }}>
                     <div className="flex justify-between">
                       <span style={{ color: th.modalLabel }}>Amount Paid:</span>
-                      <span className="text-green-400 font-medium">QAR {selectedSaleDetails.amountPaid.toFixed(2)}</span>
+                      <span className="text-ac-positive font-medium">QAR {selectedSaleDetails.amountPaid.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span style={{ color: th.modalLabel }}>Balance Due:</span>
-                      <span className={`font-medium ${selectedSaleDetails.balanceDue > 0 ? "text-[color:var(--autocity-accent)]" : selectedSaleDetails.balanceDue < 0 ? "text-green-400" : ""}`} style={selectedSaleDetails.balanceDue === 0 ? { color: th.modalLabel } : {}}>
+                      <span className={`font-medium ${selectedSaleDetails.balanceDue > 0 ? "text-ac-link" : selectedSaleDetails.balanceDue < 0 ? "text-ac-positive" : ""}`} style={selectedSaleDetails.balanceDue === 0 ? { color: th.modalLabel } : {}}>
                         QAR {selectedSaleDetails.balanceDue.toFixed(2)}
                         {selectedSaleDetails.balanceDue < 0 && <span className="text-xs ml-1" style={{ color: th.modalLabel }}>(Customer Credit)</span>}
                       </span>
@@ -1451,7 +1451,7 @@ export default function SalesPage() {
                     {selectedSaleDetails.returns?.length > 0 && (
                       <div className="flex justify-between pt-3" style={{ borderTop: `1px solid ${th.modalSectionBorder}` }}>
                         <span style={{ color: th.modalLabel }}>Total Returns:</span>
-                        <span className="text-[color:var(--autocity-accent)] font-medium">
+                        <span className="text-ac-link font-medium">
                           QAR {selectedSaleDetails.returns.reduce((s: number, r: any) => s + r.totalAmount, 0).toFixed(2)}
                         </span>
                       </div>
@@ -1474,7 +1474,7 @@ export default function SalesPage() {
                             {ret.reason && <p className="text-sm mt-1" style={{ color: th.tableCellSecondary }}>Reason: {ret.reason}</p>}
                           </div>
                           <div className="text-right">
-                            <span className="text-lg font-bold text-[color:var(--autocity-accent)]">QAR {ret.totalAmount.toFixed(2)}</span>
+                            <span className="text-lg font-bold text-ac-link">QAR {ret.totalAmount.toFixed(2)}</span>
                             <p className="text-sm" style={{ color: th.modalLabel }}>by {ret.processedByName}</p>
                           </div>
                         </div>
@@ -1489,7 +1489,7 @@ export default function SalesPage() {
                               </div>
                               <div className="text-right">
                                 <div style={{ color: th.tableCellSecondary }}>{item.quantity} × QAR {item.unitPrice.toFixed(2)}</div>
-                                <div className="text-[color:var(--autocity-accent)]">QAR {item.totalAmount.toFixed(2)}</div>
+                                <div className="text-ac-link">QAR {item.totalAmount.toFixed(2)}</div>
                               </div>
                             </div>
                           ))}
@@ -1530,7 +1530,7 @@ export default function SalesPage() {
                 )}
                 {selectedSaleDetails.status === "COMPLETED" && (
                   <button onClick={() => { setShowDetailsModal(false); handlePrintInvoice(selectedSaleDetails); }}
-                    className="px-6 py-3 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-colors flex items-center space-x-2">
+                    className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-colors flex items-center space-x-2">
                     <Printer className="h-4 w-4" /><span>Print Invoice</span>
                   </button>
                 )}
@@ -1547,12 +1547,12 @@ export default function SalesPage() {
             style={{ background: th.mobileMenuBg, borderColor: th.mobileMenuBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.mobileMenuTitle }}>Quick Actions</h2>
-              <button onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+              <button aria-label="Close" onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                 style={{ background: th.mobileMenuCloseBg, color: th.mobileMenuCloseText }}><X className="h-5 w-5" /></button>
             </div>
             <div className="space-y-3">
               <button onClick={() => { router.push("/autocityPro/sales/new"); setShowMobileMenu(false); }}
-                className="w-full p-4 rounded-2xl font-semibold transition-all flex items-center justify-between active:scale-[0.98] bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-[color:var(--autocity-accent)]">
+                className="w-full p-4 rounded-2xl font-semibold transition-all flex items-center justify-between active:scale-[0.98] bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-30)] text-ac-link">
                 <span>New Sale</span><Plus className="h-5 w-5" />
               </button>
               <button onClick={() => { setShowDateFilter(true); setShowMobileMenu(false); }}

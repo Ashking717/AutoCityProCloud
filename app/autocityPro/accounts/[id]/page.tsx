@@ -55,7 +55,7 @@ export default function AccountDetailPage() {
 
   // ── Theme tokens ────────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? '#050505'                                              : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     headerBgFrom:       isDark ? 'var(--autocity-header-from-dark)'                                              : 'var(--autocity-header-from-light)',
     headerBgVia:        isDark ? 'var(--autocity-header-via-dark)'                                              : 'var(--autocity-header-via-light)',
     headerBgTo:         isDark ? 'var(--autocity-header-to-dark)'                                              : 'var(--autocity-header-to-light)',
@@ -65,40 +65,40 @@ export default function AccountDetailPage() {
     headerBtnBg:        isDark ? 'rgba(255,255,255,0.10)'                               : 'var(--autocity-accent-10)',
     headerBtnBorder:    isDark ? 'rgba(255,255,255,0.20)'                               : 'var(--autocity-accent-20)',
     headerBtnText:      isDark ? '#ffffff'                                              : 'var(--autocity-header-text-light)',
-    mobileHeaderBg:     isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'     : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
-    mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
-    mobileHeaderTitle:  isDark ? '#ffffff'                                              : '#111827',
-    mobileHeaderSub:    isDark ? 'rgba(255,255,255,0.60)'                               : '#6b7280',
-    mobileBtnBg:        isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.05)',
-    mobileBtnText:      isDark ? 'rgba(255,255,255,0.80)'                               : '#374151',
-    cardBg:             isDark ? '#0A0A0A'                                              : '#ffffff',
-    cardBorder:         isDark ? 'rgba(255,255,255,0.06)'                               : 'rgba(0,0,0,0.08)',
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
     cardHoverBorder:    isDark ? 'var(--autocity-accent-40)'                                 : 'var(--autocity-accent-40)',
-    cardTitle:          isDark ? '#ffffff'                                              : '#111827',
-    cardSubtext:        isDark ? '#9ca3af'                                              : '#6b7280',
-    cardMuted:          isDark ? '#6b7280'                                              : '#9ca3af',
-    innerBg:            isDark ? '#111111'                                              : '#f9fafb',
-    innerBorder:        isDark ? 'rgba(255,255,255,0.06)'                               : 'rgba(0,0,0,0.08)',
-    inputBg:            isDark ? '#000000'                                              : '#ffffff',
-    inputBorder:        isDark ? 'rgba(255,255,255,0.10)'                               : 'rgba(0,0,0,0.15)',
-    inputText:          isDark ? '#ffffff'                                              : '#111827',
-    labelText:          isDark ? '#d1d5db'                                              : '#374151',
-    sectionBorder:      isDark ? 'rgba(255,255,255,0.06)'                               : 'rgba(0,0,0,0.08)',
+    cardTitle: 'var(--ac-text)',
+    cardSubtext: 'var(--ac-muted)',
+    cardMuted: 'var(--ac-muted)',
+    innerBg: 'var(--ac-raised)',
+    innerBorder: 'var(--ac-border)',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    labelText: 'var(--ac-text)',
+    sectionBorder: 'var(--ac-border)',
     txBg:               isDark ? '#0A0A0A'                                              : '#f9fafb',
-    txBorder:           isDark ? 'rgba(255,255,255,0.06)'                               : 'rgba(0,0,0,0.08)',
+    txBorder: 'var(--ac-border)',
     actionBtnBg:        isDark ? '#111111'                                              : '#f3f4f6',
-    actionBtnBorder:    isDark ? 'rgba(255,255,255,0.08)'                               : 'rgba(0,0,0,0.08)',
-    actionBtnText:      isDark ? '#9ca3af'                                              : '#6b7280',
+    actionBtnBorder: 'var(--ac-border)',
+    actionBtnText: 'var(--ac-muted)',
     warningBg:          isDark ? 'rgba(234,179,8,0.10)'                                 : 'rgba(234,179,8,0.08)',
     warningBorder:      isDark ? 'rgba(234,179,8,0.30)'                                 : 'rgba(234,179,8,0.25)',
     warningText:        isDark ? '#fbbf24'                                              : '#92400e',
     modalBg:            isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'             : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:        isDark ? 'rgba(255,255,255,0.10)'                               : 'rgba(0,0,0,0.08)',
-    modalTitle:         isDark ? '#ffffff'                                              : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:       isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.05)',
-    modalCloseText:     isDark ? '#9ca3af'                                              : '#6b7280',
-    emptyIcon:          isDark ? '#374151'                                              : '#d1d5db',
-    emptyText:          isDark ? '#9ca3af'                                              : '#6b7280',
+    modalCloseText: 'var(--ac-muted)',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
   };
 
   const inputStyle = {
@@ -185,11 +185,11 @@ export default function AccountDetailPage() {
 
   const getAccountTypeIcon = (type: string) => {
     switch (type) {
-      case 'asset':     return <TrendingUp className="h-4 w-4 text-green-400" />;
-      case 'liability': return <TrendingDown className="h-4 w-4 text-red-400" />;
-      case 'revenue':   return <Calculator className="h-4 w-4 text-blue-400" />;
-      case 'expense':   return <Receipt className="h-4 w-4 text-orange-400" />;
-      case 'equity':    return <BarChart3 className="h-4 w-4 text-purple-400" />;
+      case 'asset':     return <TrendingUp className="h-4 w-4 text-ac-positive" />;
+      case 'liability': return <TrendingDown className="h-4 w-4 text-ac-negative" />;
+      case 'revenue':   return <Calculator className="h-4 w-4 text-ac-info" />;
+      case 'expense':   return <Receipt className="h-4 w-4 text-ac-warning" />;
+      case 'equity':    return <BarChart3 className="h-4 w-4 text-ac-info" />;
       default:          return <Wallet className="h-4 w-4 text-gray-400" />;
     }
   };
@@ -197,11 +197,11 @@ export default function AccountDetailPage() {
   const getTypeBadge = (type: string) => {
     if (isDark) {
       switch (type) {
-        case 'asset':     return 'bg-green-500/20 text-green-300 border-green-500/30';
-        case 'liability': return 'bg-red-500/20 text-red-300 border-red-500/30';
-        case 'equity':    return 'bg-purple-500/20 text-purple-300 border-purple-500/30';
-        case 'revenue':   return 'bg-blue-500/20 text-blue-300 border-blue-500/30';
-        case 'expense':   return 'bg-orange-500/20 text-orange-300 border-orange-500/30';
+        case 'asset':     return 'bg-green-500/20 text-ac-positive border-green-500/30';
+        case 'liability': return 'bg-red-500/20 text-ac-negative border-red-500/30';
+        case 'equity':    return 'bg-purple-500/20 text-ac-info border-purple-500/30';
+        case 'revenue':   return 'bg-blue-500/20 text-ac-info border-blue-500/30';
+        case 'expense':   return 'bg-orange-500/20 text-ac-warning border-orange-500/30';
         default:          return 'bg-gray-500/20 text-gray-300 border-gray-500/30';
       }
     } else {
@@ -239,7 +239,7 @@ export default function AccountDetailPage() {
       <MainLayout user={user} onLogout={handleLogout}>
         <div className="min-h-screen flex items-center justify-center transition-colors duration-500" style={{ background: th.pageBg }}>
           <div className="text-center">
-            <RefreshCw className="h-16 w-16 animate-spin text-[color:var(--autocity-accent)] mx-auto mb-4" />
+            <RefreshCw className="h-16 w-16 animate-spin text-ac-link mx-auto mb-4" />
             <p style={{ color: th.cardMuted }}>Loading account...</p>
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function AccountDetailPage() {
             <h2 className="text-2xl font-bold mb-2" style={{ color: th.cardTitle }}>Account Not Found</h2>
             <button onClick={() => router.push('/autocityPro/accounts')}
               className="mt-4 px-4 py-2 text-white rounded-lg"
-              style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+              style={{ background: 'var(--ac-action)' }}>
               Back to Accounts
             </button>
           </div>
@@ -278,16 +278,16 @@ export default function AccountDetailPage() {
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Wallet className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">{accountCode}</span>
+                  <Wallet className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">{accountCode}</span>
                 </div>
-                <div className="h-3 w-px bg-white/20" />
+                <div className="h-3 w-px bg-ac-border" />
                 <div className="flex items-center gap-1.5">
                   {getAccountTypeIcon(accountType)}
-                  <span className="text-[color:var(--autocity-accent)] text-xs font-medium capitalize">{accountType}</span>
+                  <span className="text-ac-link text-xs font-medium capitalize">{accountType}</span>
                 </div>
               </div>
             </div>
@@ -300,7 +300,7 @@ export default function AccountDetailPage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.push('/autocityPro/accounts')} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.push('/autocityPro/accounts')} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -311,12 +311,12 @@ export default function AccountDetailPage() {
               </div>
               <div className="flex items-center gap-2">
                 {!isEditing && !account.isSystem && (
-                  <button onClick={() => setIsEditing(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                  <button aria-label="Edit" onClick={() => setIsEditing(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                     style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                     <Edit2 className="h-4 w-4" />
                   </button>
                 )}
-                <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="More actions" onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -331,7 +331,7 @@ export default function AccountDetailPage() {
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-4">
-                <button onClick={() => router.push('/autocityPro/accounts')}
+                <button aria-label="Go back" onClick={() => router.push('/autocityPro/accounts')}
                   className="p-2 rounded-xl transition-all" style={{ background: th.headerBtnBg, color: th.headerTitle }}>
                   <ArrowLeft className="h-5 w-5" />
                 </button>
@@ -365,7 +365,7 @@ export default function AccountDetailPage() {
                       </button>
                       <button onClick={handleDelete}
                         className="flex items-center gap-2 px-4 py-2.5 text-white rounded-lg transition-all"
-                        style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+                        style={{ background: 'var(--ac-action)' }}>
                         <Trash2 className="h-4 w-4" />Delete
                       </button>
                     </>
@@ -382,7 +382,7 @@ export default function AccountDetailPage() {
                   </button>
                   <button onClick={handleUpdate} disabled={saving}
                     className="flex items-center gap-2 px-4 py-2.5 text-white rounded-lg transition-all disabled:opacity-50"
-                    style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+                    style={{ background: 'var(--ac-action)' }}>
                     <Save className="h-4 w-4" />{saving ? 'Saving...' : 'Save Changes'}
                   </button>
                 </div>
@@ -410,7 +410,7 @@ export default function AccountDetailPage() {
                           <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>{f.label}</label>
                           <input type={f.type} value={(formData as any)[f.key]}
                             onChange={e => setFormData({ ...formData, [f.key]: e.target.value })}
-                            className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                            className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent"
                             style={inputStyle} />
                         </div>
                       ))}
@@ -420,7 +420,7 @@ export default function AccountDetailPage() {
                         <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>Account Type *
                         <select value={formData.accountType}
                           onChange={e => setFormData({ ...formData, accountType: e.target.value as any, accountSubType: '', accountGroup: '' })}
-                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-ac-link"
                           style={inputStyle}>
                           {['asset','liability','equity','revenue','expense'].map(t => <option key={t} value={t}>{t.charAt(0).toUpperCase()+t.slice(1)}</option>)}
                         </select>
@@ -429,7 +429,7 @@ export default function AccountDetailPage() {
                       <div>
                         <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>Sub Type
                         <select value={formData.accountSubType} onChange={e => setFormData({ ...formData, accountSubType: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-ac-link"
                           style={inputStyle}>
                           <option value="">Select Sub Type</option>
                           {(accountSubTypes[formData.accountType] || []).map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
@@ -439,7 +439,7 @@ export default function AccountDetailPage() {
                       <div>
                         <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>Account Group *
                         <select value={formData.accountGroup} onChange={e => setFormData({ ...formData, accountGroup: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                          className="w-full px-3 py-2 rounded-lg appearance-none focus:ring-2 focus:ring-ac-link"
                           style={inputStyle}>
                           <option value="">Select Group</option>
                           {(accountGroups[formData.accountType] || []).map(g => <option key={g} value={g}>{g}</option>)}
@@ -451,7 +451,7 @@ export default function AccountDetailPage() {
                       <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>Opening Balance
                       <input type="number" value={formData.openingBalance} step="0.01"
                         onChange={e => setFormData({ ...formData, openingBalance: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                        className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link"
                         style={inputStyle} />
                       </label>
                     </div>
@@ -459,7 +459,7 @@ export default function AccountDetailPage() {
                       <label className="block text-sm font-medium mb-1" style={{ color: th.labelText }}>Description
                       <textarea value={formData.description} rows={4}
                         onChange={e => setFormData({ ...formData, description: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)]"
+                        className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link"
                         style={inputStyle} placeholder="Optional description" />
                       </label>
                     </div>
@@ -529,7 +529,7 @@ export default function AccountDetailPage() {
                   <div className="flex justify-between items-center mb-4">
                     <h2 className="text-xl font-bold" style={{ color: th.cardTitle }}>Recent Transactions</h2>
                     <button onClick={() => router.push(`/autocityPro/ledgers?account=${accountId}`)}
-                      className="text-sm flex items-center gap-1 text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)]">
+                      className="text-sm flex items-center gap-1 text-ac-link hover:text-[color:var(--autocity-accent-strong)]">
                       <span>View All</span><History className="h-4 w-4" />
                     </button>
                   </div>
@@ -551,8 +551,8 @@ export default function AccountDetailPage() {
                           </div>
                         </div>
                         <div className="text-right">
-                          {entry.debit > 0 && <p className="font-semibold text-green-400">DR: QAR {entry.debit.toFixed(2)}</p>}
-                          {entry.credit > 0 && <p className="font-semibold text-red-400">CR: QAR {entry.credit.toFixed(2)}</p>}
+                          {entry.debit > 0 && <p className="font-semibold text-ac-positive">DR: QAR {entry.debit.toFixed(2)}</p>}
+                          {entry.credit > 0 && <p className="font-semibold text-ac-negative">CR: QAR {entry.credit.toFixed(2)}</p>}
                         </div>
                       </div>
                     ))}
@@ -576,7 +576,7 @@ export default function AccountDetailPage() {
                     onMouseEnter={e => (e.currentTarget.style.borderColor = th.cardHoverBorder)}
                     onMouseLeave={e => (e.currentTarget.style.borderColor = th.innerBorder)}>
                     <span className="text-sm" style={{ color: th.cardMuted }}>Current Balance</span>
-                    <p className={`text-3xl font-bold mt-1 ${(account.currentBalance || 0) >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    <p className={`text-3xl font-bold mt-1 ${(account.currentBalance || 0) >= 0 ? 'text-ac-positive' : 'text-ac-negative'}`}>
                       QAR {(account.currentBalance || 0).toFixed(2)}
                     </p>
                   </div>
@@ -584,10 +584,10 @@ export default function AccountDetailPage() {
                     <div className="flex items-center justify-between">
                       <span className="text-sm" style={{ color: th.cardMuted }}>Change</span>
                       {balanceChange !== 0 && (balanceChange > 0
-                        ? <TrendingUp className="h-5 w-5 text-green-400" />
-                        : <TrendingDown className="h-5 w-5 text-red-400" />)}
+                        ? <TrendingUp className="h-5 w-5 text-ac-positive" />
+                        : <TrendingDown className="h-5 w-5 text-ac-negative" />)}
                     </div>
-                    <p className={`text-xl font-bold mt-1 ${balanceChange >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    <p className={`text-xl font-bold mt-1 ${balanceChange >= 0 ? 'text-ac-positive' : 'text-ac-negative'}`}>
                       {balanceChange >= 0 ? '+' : ''}QAR {Math.abs(balanceChange).toFixed(2)}
                     </p>
                     <p className="text-xs mt-1" style={{ color: th.cardMuted }}>
@@ -635,7 +635,7 @@ export default function AccountDetailPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Actions</h2>
-              <button onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl"
+              <button aria-label="Close" onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                 <X className="h-5 w-5" />
               </button>

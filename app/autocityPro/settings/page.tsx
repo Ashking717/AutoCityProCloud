@@ -114,7 +114,7 @@ export default function SettingsPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? '#050505'                                            : '#f3f4f6',
+    pageBg:             'var(--ac-page)',
     headerBgFrom:       isDark ? 'var(--autocity-header-from-dark)'                   : 'var(--autocity-header-from-light)',
     headerBgVia:        isDark ? 'var(--autocity-header-via-dark)'                    : 'var(--autocity-header-via-light)',
     headerBgTo:         isDark ? 'var(--autocity-header-to-dark)'                     : 'var(--autocity-header-to-light)',
@@ -126,47 +126,47 @@ export default function SettingsPage() {
     badgeBg:            isDark ? 'rgba(0,0,0,0.30)'                                  : 'rgba(255,255,255,0.60)',
     badgeBorder:        isDark ? 'rgba(255,255,255,0.15)'                             : 'var(--autocity-accent-20)',
     badgeText:          isDark ? 'rgba(255,255,255,0.70)'                             : 'var(--autocity-header-text-light)',
-    mobileHdrBg:        isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'   : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHdrBg:        'var(--ac-panel)',
     mobileHdrBorder:    isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.08)',
     mobileHdrTitle:     isDark ? '#ffffff'                                            : '#111827',
     mobileHdrSub:       isDark ? 'rgba(255,255,255,0.60)'                             : '#6b7280',
     mobileBtnBg:        isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
     mobileBtnText:      isDark ? 'rgba(255,255,255,0.80)'                             : '#374151',
-    mobileSearchBg:     isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                             : 'rgba(0,0,0,0.12)',
-    mobileSearchText:   isDark ? '#ffffff'                                            : '#111827',
-    mobileSearchPH:     isDark ? 'rgba(255,255,255,0.70)'                             : '#9ca3af',
+    mobileSearchBg:     'var(--ac-raised)',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText:   'var(--ac-text)',
+    mobileSearchPH:     'var(--ac-muted)',
     tabActive:          'var(--autocity-accent)',
     tabActiveText:      '#ffffff',
     tabInactiveText:    isDark ? '#94a3b8'                                            : '#6b7280',
     tabHoverText:       isDark ? '#ffffff'                                            : '#111827',
     filterBg:           isDark ? '#000000'                                            : '#ffffff',
     filterBorder:       isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.08)',
-    filterInputBg:      isDark ? '#000000'                                            : '#f9fafb',
-    filterInputBorder:  isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.10)',
-    filterInputText:    isDark ? '#ffffff'                                            : '#111827',
+    filterInputBg:      'var(--ac-raised)',
+    filterInputBorder:  'var(--ac-border)',
+    filterInputText:    'var(--ac-text)',
     filterInputPH:      isDark ? '#64748b'                                            : '#9ca3af',
     filterBtnText:      isDark ? '#ffffff'                                            : '#374151',
     filterBtnHover:     isDark ? '#111827'                                            : 'rgba(0,0,0,0.04)',
-    tableBg:            isDark ? '#000000'                                            : '#ffffff',
-    tableBorder:        isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.08)',
-    tableHeadBg:        isDark ? '#0A0A0A'                                            : '#f9fafb',
+    tableBg:            'var(--ac-panel)',
+    tableBorder:        'var(--ac-border)',
+    tableHeadBg:        'var(--ac-raised)',
     tableHeadText:      isDark ? '#d1d5db'                                            : '#6b7280',
-    tableRowDivider:    isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.05)',
+    tableRowDivider:    'var(--ac-border)',
     tableRowHover:      isDark ? '#111827'                                            : 'rgba(0,0,0,0.02)',
-    tableCellPrimary:   isDark ? '#ffffff'                                            : '#111827',
-    tableCellSecondary: isDark ? '#94a3b8'                                            : '#6b7280',
+    tableCellPrimary:   'var(--ac-text)',
+    tableCellSecondary: 'var(--ac-muted)',
     tableAvatarBg:      isDark ? 'var(--autocity-accent-20)'                          : 'var(--autocity-accent-10)',
     tableAvatarBorder:  isDark ? 'var(--autocity-accent-30)'                          : 'var(--autocity-accent-20)',
-    mobileCardBgFrom:   isDark ? '#0A0A0A'                                            : '#ffffff',
-    mobileCardBgTo:     isDark ? '#000000'                                            : '#f9fafb',
-    mobileCardBorder:   isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.08)',
+    mobileCardBgFrom:   'var(--ac-panel)',
+    mobileCardBgTo:     'var(--ac-raised)',
+    mobileCardBorder:   'var(--ac-border)',
     mobileCardHover:    isDark ? 'var(--autocity-accent)'                             : 'var(--autocity-accent-40)',
     mobileCardDivider:  isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.06)',
     mobileCardLabel:    isDark ? '#64748b'                                            : '#9ca3af',
-    outletCardBgFrom:   isDark ? '#000000'                                            : '#ffffff',
-    outletCardBgTo:     isDark ? '#111827'                                            : '#f9fafb',
-    outletCardBorder:   isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.08)',
+    outletCardBgFrom:   'var(--ac-panel)',
+    outletCardBgTo:     'var(--ac-raised)',
+    outletCardBorder:   'var(--ac-border)',
     outletCardHover:    isDark ? 'var(--autocity-accent)'                             : 'var(--autocity-accent-40)',
     outletCardTitle:    isDark ? '#ffffff'                                            : '#111827',
     outletCardSub:      isDark ? '#6b7280'                                            : '#9ca3af',
@@ -174,14 +174,14 @@ export default function SettingsPage() {
     outletCardDivider:  isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.06)',
     outletIconBg:       isDark ? 'var(--autocity-accent-20)'                          : 'var(--autocity-accent-10)',
     outletIconBorder:   isDark ? 'var(--autocity-accent-30)'                          : 'var(--autocity-accent-20)',
-    modalBg:            isDark ? '#000000'                                            : '#ffffff',
-    modalBorder:        isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.10)',
+    modalBg:            'var(--ac-panel)',
+    modalBorder:        'var(--ac-border)',
     modalHdrBorder:     isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.08)',
     modalTitle:         isDark ? '#ffffff'                                            : '#111827',
     modalLabel:         isDark ? '#d1d5db'                                            : '#374151',
-    modalInputBg:       isDark ? '#000000'                                            : '#f9fafb',
+    modalInputBg:       'var(--ac-raised)',
     modalInputBorder:   isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.10)',
-    modalInputText:     isDark ? '#ffffff'                                            : '#111827',
+    modalInputText:     'var(--ac-text)',
     modalFtrBorder:     isDark ? '#1f2937'                                            : 'rgba(0,0,0,0.06)',
     modalCancelBorder:  isDark ? '#374151'                                            : 'rgba(0,0,0,0.12)',
     modalCancelText:    isDark ? '#d1d5db'                                            : '#374151',
@@ -206,7 +206,7 @@ export default function SettingsPage() {
     botBannerBg:        isDark ? 'var(--autocity-accent-06)'                          : 'var(--autocity-accent-04)',
     botBannerBorder:    isDark ? 'var(--autocity-accent-18)'                          : 'var(--autocity-accent-15)',
     botBannerText:      isDark ? '#fca5a5'                                            : '#b91c1c',
-    inputHintText:      isDark ? '#64748b'                                            : '#9ca3af',
+    inputHintText:      'var(--ac-muted)',
   };
 
   useEffect(() => {
@@ -604,8 +604,8 @@ export default function SettingsPage() {
             {/* Mobile Tabs */}
             <div className="flex space-x-2 overflow-x-auto pb-0.5">
               {tabs.map(tab => (
-                <button key={tab} onClick={() => setActiveTab(tab)}
-                  className={`flex-shrink-0 px-3 py-2 rounded-lg text-sm font-medium transition-all capitalize flex items-center gap-1.5 ${activeTab === tab ? 'bg-[color:var(--autocity-accent)] text-white' : ''}`}
+                <button key={tab} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}
+                  className={`flex-shrink-0 px-3 py-2 rounded-lg text-sm font-medium transition-all capitalize flex items-center gap-1.5 ${activeTab === tab ? 'bg-ac-action text-ac-on-accent' : ''}`}
                   style={activeTab !== tab ? { background: th.mobileBtnBg, color: th.mobileBtnText } : {}}>
                   {tab === 'users'   && <><Users     className="h-4 w-4" />Users</>}
                   {tab === 'outlets' && <><Building2 className="h-4 w-4" />Outlets</>}
@@ -662,7 +662,7 @@ export default function SettingsPage() {
           <div className="hidden md:flex items-center justify-between mb-6">
             <div className="flex space-x-8">
               {tabs.map(tab => (
-                <button key={tab} onClick={() => setActiveTab(tab)}
+                <button key={tab} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}
                   className="py-4 px-1 border-b-2 font-medium text-sm capitalize transition-colors flex items-center gap-2"
                   style={{
                     borderColor: activeTab === tab ? th.tabActive : 'transparent',
@@ -682,19 +682,19 @@ export default function SettingsPage() {
             <div className="flex items-center space-x-3">
               {activeTab === 'users' && canCreateUser && (
                 <button onClick={() => setShowUserModal(true)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all group">
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all group">
                   <UserPlus className="h-4 w-4 group-hover:scale-110 transition-transform" /><span>Add User</span>
                 </button>
               )}
               {activeTab === 'outlets' && canCreateOutlet && (
                 <button onClick={() => setShowOutletModal(true)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all group">
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all group">
                   <Store className="h-4 w-4 group-hover:scale-110 transition-transform" /><span>Add Outlet</span>
                 </button>
               )}
               {activeTab === 'bots' && canManageBots && (
                 <button onClick={() => setShowBotModal(true)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all group">
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all group">
                   <Plus className="h-4 w-4 group-hover:scale-110 transition-transform" /><span>Connect Bot</span>
                 </button>
               )}
@@ -746,7 +746,7 @@ export default function SettingsPage() {
               {/* Mobile Users List */}
               <div className="md:hidden">
                 {loading ? (
-                  <div className="flex items-center justify-center py-12"><RefreshCw className="h-12 w-12 animate-spin text-[color:var(--autocity-accent)]" /></div>
+                  <div className="flex items-center justify-center py-12"><RefreshCw className="h-12 w-12 animate-spin text-ac-link" /></div>
                 ) : filteredUsers.length === 0 ? (
                   <div className="rounded-2xl p-8 text-center" style={{ background: th.mobileCardBgFrom, border: `1px solid ${th.mobileCardBorder}` }}>
                     <Users className="h-12 w-12 mx-auto mb-4" style={{ color: th.emptyIcon }} />
@@ -767,7 +767,7 @@ export default function SettingsPage() {
                               <div className="relative">
                                 <div className="h-10 w-10 rounded-full flex items-center justify-center"
                                   style={{ background: th.tableAvatarBg, border: `1px solid ${th.tableAvatarBorder}` }}>
-                                  <span className="text-[color:var(--autocity-accent)] font-semibold">{u.firstName?.[0]}{u.lastName?.[0]}</span>
+                                  <span className="text-ac-link font-semibold">{u.firstName?.[0]}{u.lastName?.[0]}</span>
                                 </div>
                                 {online && <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-black animate-pulse" />}
                               </div>
@@ -822,7 +822,7 @@ export default function SettingsPage() {
                   <tbody>
                     {loading ? (
                       <tr><td colSpan={6} className="px-6 py-12 text-center">
-                        <RefreshCw className="h-8 w-8 animate-spin text-[color:var(--autocity-accent)] mx-auto" />
+                        <RefreshCw className="h-8 w-8 animate-spin text-ac-link mx-auto" />
                         <p className="mt-2" style={{ color: th.loadingText }}>Loading users...</p>
                       </td></tr>
                     ) : filteredUsers.length === 0 ? (
@@ -842,7 +842,7 @@ export default function SettingsPage() {
                               <div className="relative">
                                 <div className="h-10 w-10 rounded-full flex items-center justify-center"
                                   style={{ background: th.tableAvatarBg, border: `1px solid ${th.tableAvatarBorder}` }}>
-                                  <span className="text-[color:var(--autocity-accent)] font-semibold">{u.firstName?.[0]}{u.lastName?.[0]}</span>
+                                  <span className="text-ac-link font-semibold">{u.firstName?.[0]}{u.lastName?.[0]}</span>
                                 </div>
                                 {online && <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-black animate-pulse" />}
                               </div>
@@ -908,7 +908,7 @@ export default function SettingsPage() {
                     onMouseLeave={e => (e.currentTarget.style.borderColor = th.outletCardBorder)}>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <Building2 className="h-6 w-6 text-[color:var(--autocity-accent)]" />
+                        <Building2 className="h-6 w-6 text-ac-link" />
                         <div>
                           <h3 className="text-base font-bold" style={{ color: th.outletCardTitle }}>{outlet.name}</h3>
                           <p className="text-xs" style={{ color: th.outletCardSub }}>Code: {outlet.code}</p>
@@ -933,7 +933,7 @@ export default function SettingsPage() {
                     onMouseLeave={e => (e.currentTarget.style.borderColor = th.outletCardBorder)}>
                     <div className="flex items-center justify-between mb-4">
                       <div className="p-3 rounded-lg" style={{ background: th.outletIconBg, border: `1px solid ${th.outletIconBorder}` }}>
-                        <Building2 className="h-6 w-6 text-[color:var(--autocity-accent)]" />
+                        <Building2 className="h-6 w-6 text-ac-link" />
                       </div>
                       <span className={`px-3 py-1.5 text-xs font-semibold rounded-full ${outlet.isActive ? 'bg-emerald-900/30 text-emerald-400 border border-emerald-800/50' : 'bg-red-900/30 text-red-400 border border-red-800/50'}`}>
                         {outlet.isActive ? 'Active' : 'Inactive'}
@@ -981,6 +981,7 @@ export default function SettingsPage() {
                       <button
                         key={mode.key}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => handleAppearanceModeChange(mode.key)}
                         className="text-left rounded-2xl p-5 transition-all active:scale-[0.99]"
                         style={{
@@ -1001,7 +1002,7 @@ export default function SettingsPage() {
                             <ModeIcon className="h-5 w-5" />
                           </div>
                           {active && (
-                            <span className="px-3 py-1 text-xs font-semibold rounded-full text-white" style={{ background: 'var(--autocity-accent)' }}>
+                            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-ac-action text-ac-on-accent">
                               Active
                             </span>
                           )}
@@ -1028,6 +1029,7 @@ export default function SettingsPage() {
                     <button
                       key={theme.key}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => handleThemeChange(theme.key)}
                       className="text-left rounded-2xl p-6 transition-all active:scale-[0.99]"
                       style={{
@@ -1042,7 +1044,7 @@ export default function SettingsPage() {
                           <p className="text-sm mt-1" style={{ color: th.outletCardSub }}>{theme.description}</p>
                         </div>
                         {active && (
-                          <span className="px-3 py-1 text-xs font-semibold rounded-full text-white" style={{ background: theme.accent }}>
+                          <span className="px-3 py-1 text-xs font-semibold rounded-full bg-ac-action text-ac-on-accent">
                             Active
                           </span>
                         )}
@@ -1078,7 +1080,7 @@ export default function SettingsPage() {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: th.tableCellPrimary }}>
-                      <FileImage className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                      <FileImage className="h-5 w-5 text-ac-link" />
                       Invoice Branding
                     </h2>
                     <p className="text-sm mt-1" style={{ color: th.tableCellSecondary }}>
@@ -1104,7 +1106,7 @@ export default function SettingsPage() {
               {!selectedBrandingOutlet ? (
                 <div className="rounded-2xl p-10 text-center"
                   style={{ background: th.tableBg, border: `1px solid ${th.tableBorder}` }}>
-                  <Store className="h-12 w-12 mx-auto mb-4 text-[color:var(--autocity-accent)]" />
+                  <Store className="h-12 w-12 mx-auto mb-4 text-ac-link" />
                   <p className="font-semibold" style={{ color: th.tableCellPrimary }}>Select an outlet to manage branding</p>
                 </div>
               ) : (
@@ -1138,7 +1140,7 @@ export default function SettingsPage() {
                         <div className="flex items-start justify-between gap-4 mb-5">
                           <div className="flex items-center gap-3">
                             <div className="p-3 rounded-xl" style={{ background: th.outletIconBg, border: `1px solid ${th.outletIconBorder}` }}>
-                              <Icon className="h-6 w-6 text-[color:var(--autocity-accent)]" />
+                              <Icon className="h-6 w-6 text-ac-link" />
                             </div>
                             <div>
                               <h3 className="text-lg font-bold" style={{ color: th.outletCardTitle }}>{asset.title}</h3>
@@ -1157,7 +1159,7 @@ export default function SettingsPage() {
                         />
 
                         <div className="flex flex-col sm:flex-row gap-3">
-                          <label className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold cursor-pointer">
+                          <label className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold cursor-pointer">
                             {uploading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                             {uploading ? 'Uploading...' : asset.uploadLabel}
                             <input
@@ -1211,7 +1213,7 @@ export default function SettingsPage() {
 
               {botLoading && (
                 <div className="flex items-center justify-center py-12">
-                  <RefreshCw className="h-8 w-8 animate-spin text-[color:var(--autocity-accent)]" />
+                  <RefreshCw className="h-8 w-8 animate-spin text-ac-link" />
                 </div>
               )}
 
@@ -1220,12 +1222,12 @@ export default function SettingsPage() {
                   style={{ background: th.botCardBg, border: `1px solid ${th.botCardBorder}` }}>
                   <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
                     style={{ background: th.botIconBg, border: `1px solid ${th.botIconBorder}` }}>
-                    <Bot className="h-8 w-8 text-[color:var(--autocity-accent)]" />
+                    <Bot className="h-8 w-8 text-ac-link" />
                   </div>
                   <p className="text-lg font-semibold mb-2" style={{ color: th.botCardTitle }}>No bots connected</p>
                   <p className="text-sm mb-6" style={{ color: th.botCardSub }}>Connect a Telegram bot to let your team record transactions by chat.</p>
                   <button onClick={() => setShowBotModal(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold">
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold">
                     <Plus className="h-4 w-4" />Connect Bot
                   </button>
                 </div>
@@ -1242,7 +1244,7 @@ export default function SettingsPage() {
                         <div className="flex items-center gap-3">
                           <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
                             style={{ background: th.botIconBg, border: `1px solid ${th.botIconBorder}` }}>
-                            <Bot className="h-6 w-6 text-[color:var(--autocity-accent)]" />
+                            <Bot className="h-6 w-6 text-ac-link" />
                           </div>
                           <div>
                             <p className="text-sm font-bold leading-tight" style={{ color: th.botCardTitle }}>{bot.name}</p>
@@ -1373,7 +1375,7 @@ export default function SettingsPage() {
                   className="px-6 py-2.5 rounded-lg transition-all font-medium"
                   style={{ border: `1px solid ${th.modalCancelBorder}`, color: th.modalCancelText }}>Cancel</button>
                 <button onClick={handleCreateUser}
-                  className="px-6 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold shadow-lg">Create User</button>
+                  className="px-6 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">Create User</button>
               </div>
             </div>
           </div>
@@ -1438,7 +1440,7 @@ export default function SettingsPage() {
                   className="px-5 py-2.5 rounded-lg font-medium transition-all"
                   style={{ border: `1px solid ${th.modalCancelBorder}`, color: th.modalCancelText }}>Cancel</button>
                 <button onClick={handleCreateBot} disabled={botSaving || !botForm.name || !botForm.botToken}
-                  className="px-5 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                  className="px-5 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                   {botSaving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Bot className="h-4 w-4" />}
                   {botSaving ? 'Connecting…' : 'Connect Bot'}
                 </button>

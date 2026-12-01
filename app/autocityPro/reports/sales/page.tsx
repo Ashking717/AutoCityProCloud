@@ -4,6 +4,7 @@ import {
   useState,
   useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { reportDateRange } from '../reportDates';
 import MainLayout from '@/components/layout/MainLayout';
 import { 
   Download,
@@ -35,10 +36,7 @@ export default function SalesReportPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [reportData, setReportData] = useState<any>(null);
-  const [dateRange, setDateRange] = useState({
-    fromDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0],
-    toDate: new Date().toISOString().split('T')[0],
-  });
+  const [dateRange, setDateRange] = useState(() => reportDateRange('month'));
   const [viewMode, setViewMode] = useState<'summary' | 'detailed' | 'byProduct' | 'byCustomer'>('summary');
   const [isMobile, setIsMobile] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -117,10 +115,10 @@ export default function SalesReportPage() {
   if (loading || !reportData) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <div className="min-h-screen bg-ac-page text-ac-text flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 md:h-16 md:w-16 border-b-2 border-[color:var(--autocity-accent)] mx-auto mb-4"></div>
-            <p className="text-slate-300 text-sm md:text-base">Generating sales report...</p>
+            <p className="text-ac-text text-sm md:text-base">Generating sales report...</p>
           </div>
         </div>
       </MainLayout>
@@ -164,25 +162,25 @@ export default function SalesReportPage() {
   
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
+      <div className="min-h-screen bg-ac-page text-ac-text">
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
-          <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-5 py-2.5 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+          <div className="md:hidden flex justify-center pt-3 px-4 pointer-events-none">
+            <div className="bg-ac-panel rounded-[28px] px-5 py-2.5 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-2.5">
                 <div className="flex items-center gap-1.5">
-                  <DollarSign className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-[11px] font-semibold">{formatCompactCurrency(summary.totalRevenue)}</span>
+                  <DollarSign className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-[11px] font-semibold">{formatCompactCurrency(summary.totalRevenue)}</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1">
-                  <Package className="h-3 w-3 text-blue-400" />
-                  <span className="text-white text-[11px] font-medium">{summary.totalSales}</span>
+                  <Package className="h-3 w-3 text-ac-info" />
+                  <span className="text-ac-text text-[11px] font-medium">{summary.totalSales}</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1">
-                  <TrendingUp className="h-3 w-3 text-green-400" />
-                  <span className="text-green-400 text-[11px] font-medium">{profitMargin}%</span>
+                  <TrendingUp className="h-3 w-3 text-ac-positive" />
+                  <span className="text-ac-positive text-[11px] font-medium">{profitMargin}%</span>
                 </div>
               </div>
             </div>
@@ -190,24 +188,24 @@ export default function SalesReportPage() {
         )}
 
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden bg-gradient-to-br from-ac-panel via-ac-page to-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.back()}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-text hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-bold text-white">Sales Report</h1>
-                  <p className="text-xs text-white/60">{dateRangeText}</p>
+                  <h1 className="text-xl font-bold text-ac-text">Sales Report</h1>
+                  <p className="text-xs text-ac-muted">{dateRangeText}</p>
                 </div>
               </div>
-              <button
+              <button aria-label="Report actions"
                 onClick={() => setShowMobileMenu(true)}
-                className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-text hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -216,13 +214,13 @@ export default function SalesReportPage() {
             {/* Mobile Search Bar */}
             {(viewMode === 'detailed' || viewMode === 'byProduct' || viewMode === 'byCustomer') && (
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-white/40" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ac-muted" />
                 <input
                   type="text"
                   placeholder={`Search ${viewMode === 'detailed' ? 'sales' : viewMode === 'byProduct' ? 'products' : 'customers'}...`}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-white text-sm placeholder-white/40 focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
+                  className="w-full bg-ac-raised border border-ac-border rounded-xl pl-10 pr-4 py-2.5 text-ac-text text-sm placeholder-white/40 focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
                 />
               </div>
             )}
@@ -230,37 +228,37 @@ export default function SalesReportPage() {
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-8 bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="hidden md:block py-8 bg-gradient-to-br from-ac-panel via-ac-panel to-[color:var(--autocity-accent-10)] bg-ac-panel border-b border-ac-border shadow-lg">
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div className="flex items-center space-x-3">
-                <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20">
-                  <DollarSign className="h-8 w-8 text-white" />
+                <div className="p-3 bg-ac-raised rounded-2xl backdrop-blur-sm border border-ac-border">
+                  <DollarSign className="h-8 w-8 text-ac-text" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold text-white">Sales Report</h1>
-                  <p className="text-white/80 mt-1">Detailed sales analysis • {dateRangeText}</p>
+                  <h1 className="text-3xl font-bold text-ac-text">Sales Report</h1>
+                  <p className="text-ac-text mt-1">Detailed sales analysis • {dateRangeText}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => fetchReport()}
                   disabled={loading}
-                  className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all border border-white/20 disabled:opacity-50"
+                  className="flex items-center gap-2 px-4 py-2 bg-ac-raised hover:bg-ac-border text-ac-text rounded-xl transition-all border border-ac-border disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh</span>
                 </button>
                 <button
                   onClick={downloadReport}
-                  className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all border border-white/20"
+                  className="flex items-center gap-2 px-4 py-2 bg-ac-raised hover:bg-ac-border text-ac-text rounded-xl transition-all border border-ac-border"
                 >
                   <Download className="h-4 w-4" />
                   <span>Export</span>
                 </button>
                 <button
                   onClick={printReport}
-                  className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all border border-white/20"
+                  className="flex items-center gap-2 px-4 py-2 bg-ac-raised hover:bg-ac-border text-ac-text rounded-xl transition-all border border-ac-border"
                 >
                   <Printer className="h-4 w-4" />
                   <span>Print</span>
@@ -271,50 +269,50 @@ export default function SalesReportPage() {
             {/* Desktop Filters */}
             <div className="mt-6 grid grid-cols-5 gap-4">
               <div>
-                <label htmlFor="sales-report-from" className="block text-sm font-medium text-white/80 mb-2">From Date</label>
+                <label htmlFor="sales-report-from" className="block text-sm font-medium text-ac-text mb-2">From Date</label>
                 <input
                   id="sales-report-from"
                   type="date"
                   value={dateRange.fromDate}
                   onChange={(e) => setDateRange({ ...dateRange, fromDate: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/20 backdrop-blur-sm"
+                  className="min-w-0 w-full px-3 py-2.5 bg-ac-raised border border-ac-border rounded-xl text-ac-text placeholder-white/60 focus:outline-none focus:border-ac-border focus:ring-2 focus:ring-ac-border backdrop-blur-sm"
                 />
               </div>
               <div>
-                <label htmlFor="sales-report-to" className="block text-sm font-medium text-white/80 mb-2">To Date</label>
+                <label htmlFor="sales-report-to" className="block text-sm font-medium text-ac-text mb-2">To Date</label>
                 <input
                   id="sales-report-to"
                   type="date"
                   value={dateRange.toDate}
                   onChange={(e) => setDateRange({ ...dateRange, toDate: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/20 backdrop-blur-sm"
+                  className="min-w-0 w-full px-3 py-2.5 bg-ac-raised border border-ac-border rounded-xl text-ac-text placeholder-white/60 focus:outline-none focus:border-ac-border focus:ring-2 focus:ring-ac-border backdrop-blur-sm"
                 />
               </div>
               <div>
-                <label htmlFor="sales-report-view" className="block text-sm font-medium text-white/80 mb-2">View Mode</label>
+                <label htmlFor="sales-report-view" className="block text-sm font-medium text-ac-text mb-2">View Mode</label>
                 <select
                   id="sales-report-view"
                   value={viewMode}
                   onChange={(e) => setViewMode(e.target.value as any)}
-                  className="w-full px-3 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/20 backdrop-blur-sm"
+                  className="w-full px-3 py-2.5 bg-ac-raised border border-ac-border rounded-xl text-ac-text focus:outline-none focus:border-ac-border focus:ring-2 focus:ring-ac-border backdrop-blur-sm"
                 >
-                  <option value="summary" className="bg-[#0A0A0A]">Summary</option>
-                  <option value="detailed" className="bg-[#0A0A0A]">Detailed Sales</option>
-                  <option value="byProduct" className="bg-[#0A0A0A]">By Product</option>
-                  <option value="byCustomer" className="bg-[#0A0A0A]">By Customer</option>
+                  <option value="summary" className="bg-ac-panel">Summary</option>
+                  <option value="detailed" className="bg-ac-panel">Detailed Sales</option>
+                  <option value="byProduct" className="bg-ac-panel">By Product</option>
+                  <option value="byCustomer" className="bg-ac-panel">By Customer</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="sales-report-search" className="block text-sm font-medium text-white/80 mb-2">Search</label>
+                <label htmlFor="sales-report-search" className="block text-sm font-medium text-ac-text mb-2">Search</label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/60" />
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
                   <input
                     id="sales-report-search"
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search..."
-                    className="w-full pl-10 pr-3 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/20 backdrop-blur-sm"
+                    className="w-full pl-10 pr-3 py-2.5 bg-ac-raised border border-ac-border rounded-xl text-ac-text placeholder-white/60 focus:outline-none focus:border-ac-border focus:ring-2 focus:ring-ac-border backdrop-blur-sm"
                   />
                 </div>
               </div>
@@ -322,7 +320,7 @@ export default function SalesReportPage() {
                 <button
                   onClick={fetchReport}
                   disabled={loading}
-                  className="w-full px-4 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                   <span>Generate</span>
@@ -332,65 +330,65 @@ export default function SalesReportPage() {
           </div>
         </div>
 
-        <div className="px-4 md:px-8 pt-[200px] md:pt-6 pb-6">
+        <div className="px-4 md:px-8 pt-4 md:pt-6 pb-6">
           {/* Stats Cards - Mobile Optimized */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Revenue</p>
-              <p className="text-base md:text-xl font-bold text-white truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Revenue</p>
+              <p className="text-base md:text-xl font-bold text-ac-text truncate">
                 {formatCompactCurrency(summary.totalRevenue)}
               </p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ac-muted mt-1">
                 QR.{summary.totalRevenue.toLocaleString()}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <Package className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <Package className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Sales</p>
-              <p className="text-base md:text-xl font-bold text-white">{summary.totalSales}</p>
-              <p className="text-xs text-slate-500 mt-1">Orders</p>
+              <p className="text-xs text-ac-muted mb-1">Total Sales</p>
+              <p className="text-base md:text-xl font-bold text-ac-text">{summary.totalSales}</p>
+              <p className="text-xs text-ac-muted mt-1">Orders</p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-green-400/30 transition-all active:scale-[0.98]">
+            <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl p-4 hover:border-green-400/30 transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-green-400/10 rounded-xl">
-                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-green-400" />
+                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-ac-positive" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Profit</p>
-              <p className="text-base md:text-xl font-bold text-green-400 truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Profit</p>
+              <p className="text-base md:text-xl font-bold text-ac-positive truncate">
                 {formatCompactCurrency(summary.totalProfit)}
               </p>
-              <p className="text-xs text-slate-500 mt-1">{profitMargin}% margin</p>
+              <p className="text-xs text-ac-muted mt-1">{profitMargin}% margin</p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <BarChart3 className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <BarChart3 className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Avg Order Value</p>
-              <p className="text-base md:text-xl font-bold text-[color:var(--autocity-accent)] truncate">
+              <p className="text-xs text-ac-muted mb-1">Avg Order Value</p>
+              <p className="text-base md:text-xl font-bold text-ac-link truncate">
                 QR.{summary.averageOrderValue.toFixed(0)}
               </p>
-              <p className="text-xs text-slate-500 mt-1">Per order</p>
+              <p className="text-xs text-ac-muted mt-1">Per order</p>
             </div>
           </div>
 
           {/* View Mode Tabs - Mobile */}
           <div className="md:hidden mb-6">
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-2">
+            <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl p-2">
               <div className="grid grid-cols-4 gap-2">
                 {[
                   { key: 'summary', label: 'Summary', icon: BarChart3 },
@@ -405,8 +403,8 @@ export default function SalesReportPage() {
                       onClick={() => setViewMode(tab.key as any)}
                       className={`flex flex-col items-center gap-1 px-2 py-2.5 rounded-xl transition-all ${
                         viewMode === tab.key
-                          ? 'bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white shadow-lg'
-                          : 'text-white/60 hover:text-white/80 hover:bg-white/5'
+                          ? 'bg-ac-action text-ac-on-accent shadow-lg'
+                          : 'text-ac-muted hover:text-ac-text hover:bg-ac-raised'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -419,40 +417,40 @@ export default function SalesReportPage() {
           </div>
 
           {/* Report Content */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+          <div className="bg-gradient-to-br from-ac-panel to-ac-page border border-ac-border rounded-2xl shadow-xl overflow-hidden">
             <div className="p-4 md:p-6">
               {viewMode === 'summary' && (
                 <div className="space-y-4 md:space-y-6">
                   <div>
-                    <h2 className="text-base md:text-lg font-bold text-white mb-3 md:mb-4">Performance Summary</h2>
+                    <h2 className="text-base md:text-lg font-bold text-ac-text mb-3 md:mb-4">Performance Summary</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-                      <div className="bg-gradient-to-br from-[var(--autocity-accent-10)] to-[#050505] border border-[color:var(--autocity-accent-20)] rounded-xl p-4">
-                        <p className="text-xs md:text-sm text-slate-400 mb-1">Profit Margin</p>
-                        <p className="text-xl md:text-2xl font-bold text-green-400">{profitMargin}%</p>
-                        <p className="text-xs text-slate-500 mt-1">Avg margin</p>
+                      <div className="bg-gradient-to-br from-[var(--autocity-accent-10)] to-ac-page border border-[color:var(--autocity-accent-20)] rounded-xl p-4">
+                        <p className="text-xs md:text-sm text-ac-muted mb-1">Profit Margin</p>
+                        <p className="text-xl md:text-2xl font-bold text-ac-positive">{profitMargin}%</p>
+                        <p className="text-xs text-ac-muted mt-1">Avg margin</p>
                       </div>
-                      <div className="bg-gradient-to-br from-yellow-400/10 to-[#050505] border border-yellow-400/20 rounded-xl p-4">
-                        <p className="text-xs md:text-sm text-slate-400 mb-1">Total Discount</p>
-                        <p className="text-xl md:text-2xl font-bold text-yellow-400">QR.{summary.totalDiscount.toLocaleString()}</p>
-                        <p className="text-xs text-slate-500 mt-1">Given</p>
+                      <div className="bg-gradient-to-br from-yellow-400/10 to-ac-page border border-yellow-400/20 rounded-xl p-4">
+                        <p className="text-xs md:text-sm text-ac-muted mb-1">Total Discount</p>
+                        <p className="text-xl md:text-2xl font-bold text-ac-warning">QR.{summary.totalDiscount.toLocaleString()}</p>
+                        <p className="text-xs text-ac-muted mt-1">Given</p>
                       </div>
-                      <div className="bg-gradient-to-br from-blue-400/10 to-[#050505] border border-blue-400/20 rounded-xl p-4">
-                        <p className="text-xs md:text-sm text-slate-400 mb-1">Total Tax</p>
-                        <p className="text-xl md:text-2xl font-bold text-blue-400">QR.{summary.totalTax.toLocaleString()}</p>
-                        <p className="text-xs text-slate-500 mt-1">Collected</p>
+                      <div className="bg-gradient-to-br from-blue-400/10 to-ac-page border border-blue-400/20 rounded-xl p-4">
+                        <p className="text-xs md:text-sm text-ac-muted mb-1">Total Tax</p>
+                        <p className="text-xl md:text-2xl font-bold text-ac-info">QR.{summary.totalTax.toLocaleString()}</p>
+                        <p className="text-xs text-ac-muted mt-1">Collected</p>
                       </div>
                     </div>
                   </div>
                   
                   {summary.totalRevenue === 0 && (
-                    <div className="bg-gradient-to-r from-[var(--autocity-accent-10)] to-[#050505] border border-[color:var(--autocity-accent-30)] rounded-xl p-4">
+                    <div className="bg-gradient-to-r from-[var(--autocity-accent-10)] to-ac-page border border-[color:var(--autocity-accent-30)] rounded-xl p-4">
                       <div className="flex items-start gap-3">
-                        <AlertTriangle className="h-5 w-5 text-[color:var(--autocity-accent)] flex-shrink-0 mt-0.5" />
+                        <AlertTriangle className="h-5 w-5 text-ac-link flex-shrink-0 mt-0.5" />
                         <div>
-                          <h3 className="text-sm md:text-base font-bold text-white mb-1">
+                          <h3 className="text-sm md:text-base font-bold text-ac-text mb-1">
                             No Sales Data Available
                           </h3>
-                          <p className="text-xs md:text-sm text-slate-300">
+                          <p className="text-xs md:text-sm text-ac-text">
                             Try adjusting your date range to see sales data.
                           </p>
                         </div>
@@ -465,27 +463,27 @@ export default function SalesReportPage() {
               {viewMode === 'detailed' && (
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base md:text-lg font-bold text-white">Sales Details</h2>
-                    <p className="text-xs md:text-sm text-slate-400">{filteredSales.length} sales</p>
+                    <h2 className="text-base md:text-lg font-bold text-ac-text">Sales Details</h2>
+                    <p className="text-xs md:text-sm text-ac-muted">{filteredSales.length} sales</p>
                   </div>
                   {filteredSales.length === 0 ? (
                     <div className="text-center py-12">
-                      <DollarSign className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-slate-600" />
-                      <p className="text-slate-400 text-sm md:text-lg font-medium">No sales found</p>
+                      <DollarSign className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-ac-muted" />
+                      <p className="text-ac-muted text-sm md:text-lg font-medium">No sales found</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
                       {filteredSales.map((sale: any) => (
                         <div
                           key={sale._id}
-                          className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-white/10 transition-all active:scale-[0.98]"
+                          className="bg-ac-raised border border-ac-border rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-ac-raised transition-all active:scale-[0.98]"
                         >
                           <div className="flex justify-between items-start mb-3">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 mb-1">
-                                <p className="text-sm md:text-base font-bold text-white">#{sale.invoiceNumber}</p>
+                                <p className="text-sm md:text-base font-bold text-ac-text">#{sale.invoiceNumber}</p>
                               </div>
-                              <p className="text-xs text-slate-400">
+                              <p className="text-xs text-ac-muted">
                                 {new Date(sale.saleDate).toLocaleDateString('en-US', { 
                                   month: 'short', 
                                   day: 'numeric',
@@ -494,27 +492,27 @@ export default function SalesReportPage() {
                               </p>
                             </div>
                             <span className={`px-2 md:px-2.5 py-1 rounded-lg border text-xs font-semibold ${
-                              sale.status === 'COMPLETED' ? 'bg-green-400/10 text-green-400 border-green-400/20' :
-                              sale.status === 'DRAFT' ? 'bg-slate-400/10 text-slate-400 border-slate-400/20' :
-                              'bg-[color:var(--autocity-accent-10)] text-[color:var(--autocity-accent)] border-[color:var(--autocity-accent-20)]'
+                              sale.status === 'COMPLETED' ? 'bg-green-400/10 text-ac-positive border-green-400/20' :
+                              sale.status === 'DRAFT' ? 'bg-slate-400/10 text-ac-muted border-slate-400/20' :
+                              'bg-[color:var(--autocity-accent-10)] text-ac-link border-[color:var(--autocity-accent-20)]'
                             }`}>
                               {sale.status}
                             </span>
                           </div>
                           
                           <div className="mb-3">
-                            <p className="text-sm text-white font-medium">{sale.customerName || 'Walk-in Customer'}</p>
-                            <p className="text-xs text-slate-400 mt-1">{sale.items?.length || 0} items</p>
+                            <p className="text-sm text-ac-text font-medium">{sale.customerName || 'Walk-in Customer'}</p>
+                            <p className="text-xs text-ac-muted mt-1">{sale.items?.length || 0} items</p>
                           </div>
                           
-                          <div className="flex justify-between items-center pt-3 border-t border-white/10">
+                          <div className="flex justify-between items-center pt-3 border-t border-ac-border">
                             <div>
-                              <span className="text-xs text-slate-500">Total Amount</span>
-                              <p className="text-sm md:text-base font-bold text-[color:var(--autocity-accent)]">
+                              <span className="text-xs text-ac-muted">Total Amount</span>
+                              <p className="text-sm md:text-base font-bold text-ac-link">
                                 QR.{(sale.netGrandTotal ?? sale.grandTotal ?? 0).toLocaleString()}
                               </p>
                             </div>
-                            <button className="text-xs text-white/60 hover:text-[color:var(--autocity-accent)] font-semibold flex items-center gap-1 active:scale-95 transition-all">
+                            <button className="text-xs text-ac-muted hover:text-ac-link font-semibold flex items-center gap-1 active:scale-95 transition-all">
                               <Eye className="h-3 w-3" />
                               <span className="hidden md:inline">View</span>
                             </button>
@@ -529,13 +527,13 @@ export default function SalesReportPage() {
               {viewMode === 'byProduct' && (
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base md:text-lg font-bold text-white">Product Performance</h2>
-                    <p className="text-xs md:text-sm text-slate-400">{filteredProducts.length} products</p>
+                    <h2 className="text-base md:text-lg font-bold text-ac-text">Product Performance</h2>
+                    <p className="text-xs md:text-sm text-ac-muted">{filteredProducts.length} products</p>
                   </div>
                   {filteredProducts.length === 0 ? (
                     <div className="text-center py-12">
-                      <Package className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-slate-600" />
-                      <p className="text-slate-400 text-sm md:text-lg font-medium">No product data available</p>
+                      <Package className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-ac-muted" />
+                      <p className="text-ac-muted text-sm md:text-lg font-medium">No product data available</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -544,25 +542,25 @@ export default function SalesReportPage() {
                         .map(([productName, data]: [string, any]) => (
                           <div
                             key={productName}
-                            className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-white/10 transition-all active:scale-[0.98]"
+                            className="bg-ac-raised border border-ac-border rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-ac-raised transition-all active:scale-[0.98]"
                           >
                             <div className="flex justify-between items-start mb-3">
                               <div className="flex-1 min-w-0">
-                                <p className="text-sm md:text-base font-bold text-white truncate">{productName}</p>
+                                <p className="text-sm md:text-base font-bold text-ac-text truncate">{productName}</p>
                               </div>
                               <div className="text-right">
-                                <p className="text-sm md:text-base font-bold text-white">QR.{data.revenue.toLocaleString()}</p>
+                                <p className="text-sm md:text-base font-bold text-ac-text">QR.{data.revenue.toLocaleString()}</p>
                               </div>
                             </div>
                             
-                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-ac-border">
                               <div>
-                                <span className="text-[10px] text-slate-500 uppercase block mb-1">Quantity Sold</span>
-                                <p className="text-sm font-semibold text-slate-300">{data.quantity}</p>
+                                <span className="text-[10px] text-ac-muted uppercase block mb-1">Quantity Sold</span>
+                                <p className="text-sm font-semibold text-ac-text">{data.quantity}</p>
                               </div>
                               <div>
-                                <span className="text-[10px] text-slate-500 uppercase block mb-1">Profit</span>
-                                <p className="text-sm font-semibold text-green-400">QR.{data.profit.toLocaleString()}</p>
+                                <span className="text-[10px] text-ac-muted uppercase block mb-1">Profit</span>
+                                <p className="text-sm font-semibold text-ac-positive">QR.{data.profit.toLocaleString()}</p>
                               </div>
                             </div>
                           </div>
@@ -575,13 +573,13 @@ export default function SalesReportPage() {
               {viewMode === 'byCustomer' && (
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base md:text-lg font-bold text-white">Customer Performance</h2>
-                    <p className="text-xs md:text-sm text-slate-400">{filteredCustomers.length} customers</p>
+                    <h2 className="text-base md:text-lg font-bold text-ac-text">Customer Performance</h2>
+                    <p className="text-xs md:text-sm text-ac-muted">{filteredCustomers.length} customers</p>
                   </div>
                   {filteredCustomers.length === 0 ? (
                     <div className="text-center py-12">
-                      <Users className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-slate-600" />
-                      <p className="text-slate-400 text-sm md:text-lg font-medium">No customer data available</p>
+                      <Users className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 text-ac-muted" />
+                      <p className="text-ac-muted text-sm md:text-lg font-medium">No customer data available</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -590,25 +588,25 @@ export default function SalesReportPage() {
                         .map(([customerName, data]: [string, any]) => (
                           <div
                             key={customerName}
-                            className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-white/10 transition-all active:scale-[0.98]"
+                            className="bg-ac-raised border border-ac-border rounded-xl p-3 md:p-4 hover:border-[color:var(--autocity-accent-30)] hover:bg-ac-raised transition-all active:scale-[0.98]"
                           >
                             <div className="flex justify-between items-start mb-3">
                               <div className="flex-1 min-w-0">
-                                <p className="text-sm md:text-base font-bold text-white truncate">{customerName}</p>
+                                <p className="text-sm md:text-base font-bold text-ac-text truncate">{customerName}</p>
                               </div>
                               <div className="text-right">
-                                <p className="text-sm md:text-base font-bold text-white">QR.{data.revenue.toLocaleString()}</p>
+                                <p className="text-sm md:text-base font-bold text-ac-text">QR.{data.revenue.toLocaleString()}</p>
                               </div>
                             </div>
                             
-                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-ac-border">
                               <div>
-                                <span className="text-[10px] text-slate-500 uppercase block mb-1">Total Orders</span>
-                                <p className="text-sm font-semibold text-slate-300">{data.count}</p>
+                                <span className="text-[10px] text-ac-muted uppercase block mb-1">Total Orders</span>
+                                <p className="text-sm font-semibold text-ac-text">{data.count}</p>
                               </div>
                               <div>
-                                <span className="text-[10px] text-slate-500 uppercase block mb-1">Avg Order Value</span>
-                                <p className="text-sm font-semibold text-[color:var(--autocity-accent)]">QR.{(data.revenue / data.count).toFixed(0)}</p>
+                                <span className="text-[10px] text-ac-muted uppercase block mb-1">Avg Order Value</span>
+                                <p className="text-sm font-semibold text-ac-link">QR.{(data.revenue / data.count).toFixed(0)}</p>
                               </div>
                             </div>
                           </div>
@@ -628,46 +626,43 @@ export default function SalesReportPage() {
       {/* Mobile Filter Modal */}
       {showFilters && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-ac-page to-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Date Range</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Date Range</h2>
+              <button aria-label="Close"
                 onClick={() => setShowFilters(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="space-y-4">
               <div>
-                <label htmlFor="sales-report-from-mobile" className="block text-sm font-medium text-slate-400 mb-2">From Date</label>
+                <label htmlFor="sales-report-from-mobile" className="block text-sm font-medium text-ac-muted mb-2">From Date</label>
                 <input
                   id="sales-report-from-mobile"
                   type="date"
                   value={dateRange.fromDate}
                   onChange={(e) => setDateRange({ ...dateRange, fromDate: e.target.value })}
-                  className="w-full px-3 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
+                  className="min-w-0 w-full px-3 py-3 bg-ac-raised border border-ac-border rounded-xl text-ac-text focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
                 />
               </div>
               <div>
-                <label htmlFor="sales-report-to-mobile" className="block text-sm font-medium text-slate-400 mb-2">To Date</label>
+                <label htmlFor="sales-report-to-mobile" className="block text-sm font-medium text-ac-muted mb-2">To Date</label>
                 <input
                   id="sales-report-to-mobile"
                   type="date"
                   value={dateRange.toDate}
                   onChange={(e) => setDateRange({ ...dateRange, toDate: e.target.value })}
-                  className="w-full px-3 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
+                  className="min-w-0 w-full px-3 py-3 bg-ac-raised border border-ac-border rounded-xl text-ac-text focus:outline-none focus:border-[color:var(--autocity-accent-50)] focus:ring-1 focus:ring-[color:var(--autocity-accent)]/50"
                 />
               </div>
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={() => {
-                    setDateRange({
-                      fromDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0],
-                      toDate: new Date().toISOString().split('T')[0],
-                    });
+                    setDateRange(reportDateRange('month'));
                   }}
-                  className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white font-semibold hover:bg-white/10 transition-all active:scale-95"
+                  className="flex-1 px-4 py-3 bg-ac-raised border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all active:scale-95"
                 >
                   Reset
                 </button>
@@ -676,7 +671,7 @@ export default function SalesReportPage() {
                     fetchReport();
                     setShowFilters(false);
                   }}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all active:scale-95"
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-xl text-ac-on-accent font-semibold hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all active:scale-95"
                 >
                   Apply
                 </button>
@@ -689,12 +684,12 @@ export default function SalesReportPage() {
       {/* Mobile Action Menu */}
       {showMobileMenu && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-ac-page to-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Actions</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Actions</h2>
+              <button aria-label="Close"
                 onClick={() => setShowMobileMenu(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -705,10 +700,10 @@ export default function SalesReportPage() {
                   setShowFilters(true);
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-white font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <div className="flex items-center gap-3">
-                  <Calendar className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <Calendar className="h-5 w-5 text-ac-link" />
                   <span>Change Date Range</span>
                 </div>
               </button>
@@ -718,10 +713,10 @@ export default function SalesReportPage() {
                   fetchReport();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-white font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <div className="flex items-center gap-3">
-                  <RefreshCw className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <RefreshCw className="h-5 w-5 text-ac-link" />
                   <span>Refresh Data</span>
                 </div>
               </button>
@@ -731,10 +726,10 @@ export default function SalesReportPage() {
                   downloadReport();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-white font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <div className="flex items-center gap-3">
-                  <Download className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <Download className="h-5 w-5 text-ac-link" />
                   <span>Export Report</span>
                 </div>
               </button>
@@ -744,18 +739,18 @@ export default function SalesReportPage() {
                   printReport();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-white font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <div className="flex items-center gap-3">
-                  <Printer className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <Printer className="h-5 w-5 text-ac-link" />
                   <span>Print Report</span>
                 </div>
               </button>
               
-              <div className="pt-3 border-t border-white/10">
+              <div className="pt-3 border-t border-ac-border">
                 <button
                   onClick={() => setShowMobileMenu(false)}
-                  className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all active:scale-95"
+                  className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all active:scale-95"
                 >
                   Close
                 </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import "./messages.css";
 import { useTimeBasedTheme } from "@/lib/theme/appearanceMode";
 // app/autocityPro/messages/page.tsx
 
@@ -197,7 +198,7 @@ function MessageBubble({
   const bubbleClass = isNew ? (isMe ? "msg-enter-sent" : "msg-enter-received") : "";
 
   // Received bubble colors adapt to theme
-  const receivedBg = isDark ? '#1f2937' : '#ffffff';
+  const receivedBg = 'var(--ac-panel)';
   const receivedBorder = isDark ? 'none' : '1px solid rgba(0,0,0,0.07)';
 
   return (
@@ -301,13 +302,13 @@ export default function MessagesPage() {
   // ── Theme tokens ────────────────────────────────────────────────────────────
   const th = {
     // Page / layout
-    pageBg:        isDark ? '#050505'  : '#f3f4f6',
+    pageBg:        'var(--ac-page)',
     // Sidebar
     sidebarBg:     isDark ? '#000000'  : '#ffffff',
     sidebarBorder: isDark ? '#1f2937'  : 'rgba(0,0,0,0.08)',
-    searchBg:      isDark ? '#111827'  : '#f9fafb',
-    searchBorder:  isDark ? '#1f2937'  : 'rgba(0,0,0,0.10)',
-    searchText:    isDark ? '#ffffff'  : '#111827',
+    searchBg:      'var(--ac-raised)',
+    searchBorder:  'var(--ac-border)',
+    searchText:    'var(--ac-text)',
     searchPH:      isDark ? '#6b7280'  : '#9ca3af',
     convBorder:    isDark ? '#1f2937'  : 'rgba(0,0,0,0.06)',
     convHover:     isDark ? '#111827'  : 'rgba(0,0,0,0.04)',
@@ -337,7 +338,7 @@ export default function MessagesPage() {
     inputBarBorder:isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)',
     inputFieldBg:  isDark ? '#1F2023'  : '#ffffff',
     inputFieldBorder: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.10)',
-    inputText:     isDark ? '#ffffff'  : '#111827',
+    inputText:     'var(--ac-text)',
     inputPH:       isDark ? '#6b7280'  : '#9ca3af',
     iconMuted:     isDark ? 'rgba(255,255,255,0.70)' : '#374151',
     iconMutedHover:isDark ? '#ffffff'  : '#111827',
@@ -346,14 +347,13 @@ export default function MessagesPage() {
     cancelText:    isDark ? '#d1d5db'  : '#374151',
     lockText:      isDark ? '#d1d5db'  : '#374151',
     // Message options modal
-    modalBg:       isDark ? '#111827'  : '#ffffff',
-    modalBorder:   isDark ? '#1f2937'  : 'rgba(0,0,0,0.08)',
+    modalBg:       'var(--ac-panel)',
+    modalBorder:   'var(--ac-border)',
     modalTitle:    isDark ? '#ffffff'  : '#111827',
     modalHover:    isDark ? '#1f2937'  : 'rgba(0,0,0,0.04)',
     modalText:     isDark ? '#ffffff'  : '#111827',
     modalIcon:     isDark ? '#9ca3af'  : '#6b7280',
     // Received bubble (used in CSS var below)
-    receivedBubbleBg: isDark ? '#1f2937' : '#ffffff',
     // Pull-to-refresh
     pullIndicatorBg: isDark ? '#1f2937' : '#e5e7eb',
     // Empty conversation state
@@ -713,9 +713,6 @@ export default function MessagesPage() {
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      {/* Inject CSS variable for received bubble tail color */}
-      <style>{`:root { --received-bubble-bg: ${th.receivedBubbleBg}; }`}</style>
-
       <div className="flex flex-col messages-container-height overflow-hidden transition-colors duration-500" style={{ background: th.pageBg }}>
         <div className="flex-1 flex overflow-hidden min-h-0">
 
@@ -764,7 +761,7 @@ export default function MessagesPage() {
                   onMouseLeave={e => (e.currentTarget.style.background = selectedUser?._id === u._id ? th.convActive : "transparent")}
                 >
                   <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-[color:var(--autocity-accent-20)] flex items-center justify-center border border-[color:var(--autocity-accent-30)] flex-shrink-0">
-                    <span className="text-[color:var(--autocity-accent)] font-semibold text-sm md:text-base">{u.firstName?.[0]}{u.lastName?.[0]}</span>
+                    <span className="text-ac-link font-semibold text-sm md:text-base">{u.firstName?.[0]}{u.lastName?.[0]}</span>
                   </div>
                   <div className="flex-1 text-left min-w-0">
                     {conv ? (
@@ -772,7 +769,7 @@ export default function MessagesPage() {
                         <div className="flex items-center justify-between mb-1">
                           <p className="font-medium truncate text-sm md:text-base transition-colors" style={{ color: th.convName }}>{u.firstName} {u.lastName}</p>
                           {conv.unreadCount > 0 && (
-                            <span className="ml-2 px-2 py-0.5 bg-[color:var(--autocity-accent)] text-white text-xs rounded-full flex-shrink-0 min-w-[1.25rem] text-center">{conv.unreadCount}</span>
+                            <span className="ml-2 px-2 py-0.5 bg-ac-action text-ac-on-accent text-xs rounded-full flex-shrink-0 min-w-[1.25rem] text-center">{conv.unreadCount}</span>
                           )}
                         </div>
                         <p className="text-xs md:text-sm truncate transition-colors" style={{ color: th.convSub }}>
@@ -819,7 +816,7 @@ export default function MessagesPage() {
                       <ArrowLeft className="h-5 w-5" />
                     </button>
                     <div className="w-9 h-9 rounded-full bg-[color:var(--autocity-accent-20)] flex items-center justify-center border border-[color:var(--autocity-accent-30)]">
-                      <span className="text-[color:var(--autocity-accent)] font-semibold text-sm">{selectedUser.firstName?.[0]}{selectedUser.lastName?.[0]}</span>
+                      <span className="text-ac-link font-semibold text-sm">{selectedUser.firstName?.[0]}{selectedUser.lastName?.[0]}</span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate transition-colors" style={{ color: th.chatName }}>{selectedUser.firstName} {selectedUser.lastName}</p>
@@ -945,7 +942,7 @@ export default function MessagesPage() {
                             {formatAudioTime(voiceRecorder.duration)}
                           </span>
                           <div className="flex-1 min-w-0"><LiveWaveform isRecording={true} /></div>
-                          <Lock className="h-3.5 w-3.5 text-[color:var(--autocity-accent)] flex-shrink-0" />
+                          <Lock className="h-3.5 w-3.5 text-ac-link flex-shrink-0" />
                         </div>
                         <button onClick={handleLockedSend}
                           className="flex-shrink-0 w-10 h-10 flex items-center justify-center active:scale-90 touch-manipulation transition-transform"
@@ -1024,7 +1021,7 @@ export default function MessagesPage() {
                               </button>
                             ) : (
                               <button onPointerDown={handleMicPointerDown}
-                                className="flex-shrink-0 w-10 h-10 flex items-center justify-center active:text-[color:var(--autocity-accent)] active:scale-110 transition-all select-none ml-6 mr-8"
+                                className="flex-shrink-0 w-10 h-10 flex items-center justify-center active:text-ac-link active:scale-110 transition-all select-none ml-6 mr-8"
                                 style={{ color: th.iconMuted, touchAction: "none", userSelect: "none", cursor: "pointer" }}>
                                 <Mic className="h-[28px] w-[28px]" strokeWidth={1.8} />
                               </button>
@@ -1124,63 +1121,7 @@ export default function MessagesPage() {
         </div>
       )}
 
-      <style>{`
-        .messages-container-height { height: calc(100dvh); height: calc(var(--vvh, 100dvh) - 2rem); }
-        @media (min-width: 768px) { .messages-container-height { height: 100dvh; height: var(--vvh, 100dvh); } }
 
-        /* ── Bubble animations ── */
-        @keyframes msgEnterSent {
-          0%   { opacity:0; transform:translateY(18px) scale(0.88); }
-          60%  { opacity:1; transform:translateY(-3px) scale(1.02); }
-          80%  { transform:translateY(1px) scale(0.99); }
-          100% { opacity:1; transform:translateY(0) scale(1); }
-        }
-        @keyframes msgEnterReceived {
-          0%   { opacity:0; transform:translateX(-14px) scale(0.88); }
-          60%  { opacity:1; transform:translateX(3px) scale(1.02); }
-          80%  { transform:translateX(-1px) scale(0.99); }
-          100% { opacity:1; transform:translateX(0) scale(1); }
-        }
-        .msg-enter-sent     { animation: msgEnterSent     0.32s cubic-bezier(0.34,1.56,0.64,1) both; }
-        .msg-enter-received { animation: msgEnterReceived 0.32s cubic-bezier(0.34,1.56,0.64,1) both; }
-
-        @keyframes msgStagger { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-        .msg-stagger { animation: msgStagger 0.25s ease-out both; }
-
-        .bubble-pop { transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1); }
-        .bubble-pop:active { transform: scale(0.96); }
-
-        /* ── Bubble tails — received color driven by CSS variable ── */
-        .bubble-tail-sent::after {
-          content:''; position:absolute; bottom:0; right:-6px;
-          border-left:7px solid #005C4B; border-top:6px solid transparent; border-bottom:0;
-          animation: tailAppear 0.2s ease-out both;
-        }
-        .bubble-tail-received::after {
-          content:''; position:absolute; bottom:0; left:-6px;
-          border-right:7px solid var(--received-bubble-bg,#1f2937);
-          border-top:6px solid transparent; border-bottom:0;
-          animation: tailAppear 0.2s ease-out 0.05s both;
-        }
-        @keyframes tailAppear { from{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
-
-        /* ── Typing indicator ── */
-        @keyframes typingBounce {
-          0%,60%,100% { transform:translateY(0); opacity:0.4; }
-          30%          { transform:translateY(-6px); opacity:1; }
-        }
-        .typing-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#9ca3af; animation:typingBounce 1.2s ease-in-out infinite; }
-        @keyframes typingBubbleIn { from{opacity:0;transform:translateY(10px) scale(0.9)} to{opacity:1;transform:translateY(0) scale(1)} }
-        .typing-bubble { animation: typingBubbleIn 0.25s ease-out both; }
-
-        /* ── Check pop ── */
-        @keyframes checkPop { 0%{transform:scale(0) rotate(-20deg);opacity:0} 60%{transform:scale(1.3) rotate(5deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
-        .check-pop { animation: checkPop 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
-
-        /* ── Send button ── */
-        @keyframes sendBtnAppear { from{transform:scale(0) rotate(-45deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
-        .send-btn-anim { animation: sendBtnAppear 0.2s cubic-bezier(0.34,1.56,0.64,1) both; }
-      `}</style>
     </MainLayout>
   );
 }

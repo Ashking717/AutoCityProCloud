@@ -79,13 +79,13 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
   // ── Theme ────────────────────────────────────────────────────────────────
   const t = {
     cardBg:        isDark ? '#000'                   : '#fff',
-    cardBorder:    isDark ? '#1f2937'                : 'rgba(0,0,0,0.08)',
+    cardBorder:    'var(--ac-border)',
     cardHover:     isDark ? 'var(--autocity-accent)'                : 'var(--autocity-accent-40)',
     title:         isDark ? '#fff'                   : '#111827',
     sub:           isDark ? '#6b7280'                : '#9ca3af',
     divider:       isDark ? '#1f2937'                : 'rgba(0,0,0,0.06)',
     inputBg:       isDark ? '#000'                   : '#f9fafb',
-    inputBorder:   isDark ? '#1f2937'                : 'rgba(0,0,0,0.10)',
+    inputBorder:   'var(--ac-border)',
     inputText:     isDark ? '#fff'                   : '#111827',
     hint:          isDark ? '#64748b'                : '#9ca3af',
     label:         isDark ? '#d1d5db'                : '#374151',
@@ -93,7 +93,7 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
     bannerBorder:  isDark ? 'var(--autocity-accent-18)'   : 'var(--autocity-accent-15)',
     bannerText:    isDark ? '#fca5a5'                : '#b91c1c',
     modalBg:       isDark ? '#000'                   : '#fff',
-    modalBorder:   isDark ? '#1f2937'                : 'rgba(0,0,0,0.10)',
+    modalBorder:   'var(--ac-border)',
     cancelBorder:  isDark ? '#374151'                : 'rgba(0,0,0,0.12)',
     cancelText:    isDark ? '#d1d5db'                : '#374151',
     iconBg:        isDark ? 'var(--autocity-accent-15)'   : 'var(--autocity-accent-08)',
@@ -202,7 +202,7 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
       {/* How-to banner */}
       <div className="rounded-xl p-4 flex items-start gap-3"
         style={{ background: t.bannerBg, border: `1px solid ${t.bannerBorder}` }}>
-        <Zap className="h-5 w-5 flex-shrink-0 mt-0.5 text-[color:var(--autocity-accent)]" />
+        <Zap className="h-5 w-5 flex-shrink-0 mt-0.5 text-ac-link" />
         <div>
           <p className="text-sm font-semibold mb-1" style={{ color: t.title }}>AI Provider Key Management</p>
           <ol className="text-xs space-y-1" style={{ color: t.bannerText }}>
@@ -217,14 +217,14 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
       {/* Add button */}
       <div className="flex justify-end">
         <button onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold text-sm group">
+          className="flex items-center gap-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold text-sm group">
           <Plus className="h-4 w-4 group-hover:scale-110 transition-transform" />Add Provider
         </button>
       </div>
 
       {loading && (
         <div className="flex items-center justify-center py-12">
-          <RefreshCw className="h-8 w-8 animate-spin text-[color:var(--autocity-accent)]" />
+          <RefreshCw className="h-8 w-8 animate-spin text-ac-link" />
         </div>
       )}
 
@@ -233,14 +233,14 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
           style={{ background: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
           <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
             style={{ background: t.iconBg, border: `1px solid ${t.iconBorder}` }}>
-            <Key className="h-8 w-8 text-[color:var(--autocity-accent)]" />
+            <Key className="h-8 w-8 text-ac-link" />
           </div>
           <p className="text-lg font-semibold mb-2" style={{ color: t.title }}>No AI provider configured</p>
           <p className="text-sm mb-6" style={{ color: t.sub }}>
             Add an OpenAI or Anthropic key to power the AI assistant, OCR, and voice features.
           </p>
           <button onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold">
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold">
             <Plus className="h-4 w-4" />Add Provider
           </button>
         </div>
@@ -443,7 +443,7 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
                   <p className="text-xs" style={{ color: t.hint }}>
                     Get your key from{' '}
                     <a href={PROVIDERS[form.provider].docsUrl} target="_blank" rel="noreferrer"
-                      className="underline hover:text-[color:var(--autocity-accent)] transition-colors">
+                      className="underline hover:text-ac-link transition-colors">
                       {PROVIDERS[form.provider].name} dashboard
                     </a>.
                   </p>
@@ -505,7 +505,7 @@ export default function AIProviderTab({ isDark, outletId }: Props) {
                   className="px-5 py-2.5 rounded-lg font-medium transition-all"
                   style={{ border: `1px solid ${t.cancelBorder}`, color: t.cancelText }}>Cancel</button>
                 <button onClick={handleSave} disabled={saving || !form.apiKey || testResult === 'fail'}
-                  className="px-5 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                  className="px-5 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                   {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}
                   {saving ? 'Saving…' : 'Save Provider'}
                 </button>

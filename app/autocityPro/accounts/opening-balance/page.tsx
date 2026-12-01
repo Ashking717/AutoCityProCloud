@@ -290,22 +290,22 @@ export default function OpeningBalancePage() {
 
   const getAccountTypeIcon = (type: string) => {
     switch (type) {
-      case 'asset': return <TrendingUp className="h-4 w-4 text-green-400" />;
-      case 'liability': return <TrendingDown className="h-4 w-4 text-red-400" />;
-      case 'revenue': return <DollarSign className="h-4 w-4 text-blue-400" />;
-      case 'expense': return <CreditCard className="h-4 w-4 text-orange-400" />;
-      case 'equity': return <BarChart3 className="h-4 w-4 text-purple-400" />;
-      default: return <Wallet className="h-4 w-4 text-gray-400" />;
+      case 'asset': return <TrendingUp className="h-4 w-4 text-ac-positive" />;
+      case 'liability': return <TrendingDown className="h-4 w-4 text-ac-negative" />;
+      case 'revenue': return <DollarSign className="h-4 w-4 text-ac-info" />;
+      case 'expense': return <CreditCard className="h-4 w-4 text-ac-warning" />;
+      case 'equity': return <BarChart3 className="h-4 w-4 text-ac-info" />;
+      default: return <Wallet className="h-4 w-4 text-ac-muted" />;
     }
   };
 
   if (checking) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <div className="min-h-screen bg-ac-page flex items-center justify-center">
           <div className="text-center">
-            <RefreshCw className="h-16 w-16 animate-spin text-[color:var(--autocity-accent)] mx-auto mb-4" />
-            <p className="text-gray-400">Checking opening balance status...</p>
+            <RefreshCw className="h-16 w-16 animate-spin text-ac-link mx-auto mb-4" />
+            <p className="text-ac-muted">Checking opening balance status...</p>
           </div>
         </div>
       </MainLayout>
@@ -314,34 +314,34 @@ export default function OpeningBalancePage() {
 
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
+      <div className="min-h-screen bg-ac-page">
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.push('/autocityPro/accounts')}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-bold text-white">Opening Balance</h1>
-                  <p className="text-xs text-white/60">{entries.length} accounts</p>
+                  <h1 className="text-xl font-bold text-ac-text">Opening Balance</h1>
+                  <p className="text-xs text-ac-muted">{entries.length} accounts</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <button aria-label="Add entry"
                   onClick={addEntry}
                   disabled={availableAccounts.length === 0}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all disabled:opacity-50"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all disabled:opacity-50"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
-                <button
+                <button aria-label="More actions"
                   onClick={() => setShowMobileMenu(true)}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -350,19 +350,19 @@ export default function OpeningBalancePage() {
             
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="mobile-balance-date" className="block text-xs text-white/60 mb-1">As of Date</label>
+                <label htmlFor="mobile-balance-date" className="block text-xs text-ac-muted mb-1">As of Date</label>
                 <input
                   id="mobile-balance-date"
                   type="date"
                   value={balanceDate}
                   onChange={(e) => setBalanceDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm"
+                  className="w-full px-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-lg text-ac-text text-sm"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   onClick={() => setShowMobileMenu(true)}
-                  className="w-full px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm hover:bg-white/20"
+                  className="w-full px-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-lg text-ac-text text-sm hover:bg-ac-panel"
                 >
                   Actions
                 </button>
@@ -372,23 +372,23 @@ export default function OpeningBalancePage() {
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-light)] dark:from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-light)] dark:via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-light)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg">
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div className="flex items-center space-x-4">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.push('/autocityPro/accounts')}
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised hover:bg-ac-panel transition-all"
                 >
-                  <ArrowLeft className="h-5 w-5 text-white" />
+                  <ArrowLeft className="h-5 w-5 text-ac-text" />
                 </button>
                 <div className="flex items-center space-x-3">
-                  <Wallet className="h-8 w-8 text-white" />
+                  <Wallet className="h-8 w-8 text-ac-text" />
                   <div>
-                    <h1 className="text-3xl font-bold text-white">
+                    <h1 className="text-3xl font-bold text-ac-text">
                       Opening Balance Entry
                     </h1>
-                    <p className="text-white/80 mt-1">
+                    <p className="text-ac-muted mt-1">
                       Enter opening balances for all accounts with existing balances
                     </p>
                   </div>
@@ -399,7 +399,7 @@ export default function OpeningBalancePage() {
                   <button
                     onClick={handleReset}
                     disabled={resetting}
-                    className="flex items-center space-x-2 px-4 py-2.5 bg-red-900/20 border border-red-800/50 text-red-400 rounded-lg hover:bg-red-900/30 hover:text-red-300 disabled:opacity-50 group"
+                    className="flex items-center space-x-2 px-4 py-2.5 bg-red-500/10 border border-red-500/30 text-ac-negative rounded-lg hover:bg-red-500/10 hover:text-ac-negative disabled:opacity-50 group"
                   >
                     <RotateCcw className={`h-4 w-4 ${resetting ? 'animate-spin' : 'group-hover:rotate-180 transition-transform'}`} />
                     <span>{resetting ? 'Resetting...' : 'Reset'}</span>
@@ -407,7 +407,7 @@ export default function OpeningBalancePage() {
                 )}
                 <button
                   onClick={() => router.push("/autocityPro/accounts")}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/20 transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text rounded-lg hover:bg-ac-panel transition-all group"
                 >
                   <span>Cancel</span>
                 </button>
@@ -416,7 +416,7 @@ export default function OpeningBalancePage() {
 
             {/* Date Selection - Desktop */}
             <div className="mt-6 max-w-md">
-              <label htmlFor="desktop-balance-date" className="block text-sm font-medium text-white mb-2">
+              <label htmlFor="desktop-balance-date" className="block text-sm font-medium text-ac-text mb-2">
                 As of Date
               </label>
               <input
@@ -424,7 +424,7 @@ export default function OpeningBalancePage() {
                 type="date"
                 value={balanceDate}
                 onChange={(e) => setBalanceDate(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="w-full px-4 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-lg text-ac-text focus:ring-2 focus:ring-ac-link focus:border-transparent"
               />
             </div>
           </div>
@@ -434,29 +434,29 @@ export default function OpeningBalancePage() {
           <div className="max-w-6xl mx-auto">
             {/* Existing Opening Balance Warning */}
             {existingStatus?.hasOpeningBalance && (
-              <div className="bg-gradient-to-br from-yellow-900/20 to-black border border-yellow-800/50 rounded-xl p-6 mb-6">
+              <div className="bg-gradient-to-br from-yellow-500/10 to-ac-panel border border-yellow-500/30 rounded-xl p-6 mb-6">
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="h-6 w-6 text-yellow-400 flex-shrink-0" />
+                  <AlertTriangle className="h-6 w-6 text-ac-warning flex-shrink-0" />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-yellow-400">
+                    <h3 className="font-semibold text-ac-warning">
                       Opening Balance Already Posted
                     </h3>
-                    <p className="text-sm text-yellow-300 mt-1">
-                      Voucher <strong className="text-white">{existingStatus.voucherNumber}</strong> was posted on{' '}
+                    <p className="text-sm text-ac-warning mt-1">
+                      Voucher <strong className="text-ac-text">{existingStatus.voucherNumber}</strong> was posted on{' '}
                       {new Date(existingStatus.voucherDate || '').toLocaleDateString()}.
                     </p>
-                    <p className="text-sm text-yellow-300 mt-2">
-                      You can <strong className="text-white">reverse</strong> it to start over, or add all balances below to replace it through an audited reversal.
+                    <p className="text-sm text-ac-warning mt-2">
+                      You can <strong className="text-ac-text">reverse</strong> it to start over, or add all balances below to replace it through an audited reversal.
                     </p>
                     
                     {existingStatus.accountsWithBalance && existingStatus.accountsWithBalance.length > 0 && (
                       <div className="mt-3">
-                        <p className="text-sm font-medium text-yellow-400">Current balances:</p>
+                        <p className="text-sm font-medium text-ac-warning">Current balances:</p>
                         <div className="mt-2 max-h-32 overflow-y-auto space-y-1">
                           {existingStatus.accountsWithBalance.map((acc: any) => (
-                            <div key={acc._id} className="text-sm text-yellow-300 flex justify-between py-1 px-2 bg-yellow-900/20 rounded">
+                            <div key={acc._id} className="text-sm text-ac-warning flex justify-between py-1 px-2 bg-yellow-500/10 rounded">
                               <span>{acc.code || acc.accountNumber} - {acc.name || acc.accountName}</span>
-                              <span className="font-medium text-white">QAR {(acc.currentBalance || 0).toFixed(2)}</span>
+                              <span className="font-medium text-ac-text">QAR {(acc.currentBalance || 0).toFixed(2)}</span>
                             </div>
                           ))}
                         </div>
@@ -468,11 +468,11 @@ export default function OpeningBalancePage() {
             )}
 
             {/* Instructions */}
-            <div className="bg-gradient-to-br from-blue-900/20 to-black border border-blue-800/50 rounded-xl p-6 mb-6">
-              <h3 className="font-semibold text-blue-400 mb-3">
+            <div className="bg-gradient-to-br from-blue-500/10 to-ac-panel border border-blue-500/30 rounded-xl p-6 mb-6">
+              <h3 className="font-semibold text-ac-info mb-3">
                 📋 Instructions:
               </h3>
-              <ul className="text-sm text-blue-300 space-y-2">
+              <ul className="text-sm text-ac-info space-y-2">
                 <li className="flex items-start gap-2">
                   <div className="w-2 h-2 bg-blue-400 rounded-full mt-1.5 flex-shrink-0"></div>
                   <span><strong>Add ALL accounts</strong> with existing balances at once (Cash, Bank, Inventory, etc.)</span>
@@ -497,15 +497,15 @@ export default function OpeningBalancePage() {
             </div>
 
             {/* Entries */}
-            <div className="bg-black border border-gray-800 rounded-2xl shadow-xl p-6 mb-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-white">
+                <h2 className="text-xl font-bold text-ac-text">
                   Account Balances ({entries.length} accounts)
                 </h2>
                 <button
                   onClick={addEntry}
                   disabled={availableAccounts.length === 0}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] disabled:opacity-50 disabled:cursor-not-allowed transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all group"
                 >
                   <Plus className="h-4 w-4 group-hover:rotate-90 transition-transform" />
                   <span>Add Account</span>
@@ -514,10 +514,10 @@ export default function OpeningBalancePage() {
 
               <div className="space-y-3">
                 {entries.length === 0 ? (
-                  <div className="text-center py-12 text-gray-500">
-                    <Calculator className="h-12 w-12 mx-auto mb-3 text-gray-700" />
-                    <p className="text-gray-400">No accounts added yet</p>
-                    <p className="text-sm text-gray-500 mt-1">
+                  <div className="text-center py-12 text-ac-muted">
+                    <Calculator className="h-12 w-12 mx-auto mb-3 text-ac-text" />
+                    <p className="text-ac-muted">No accounts added yet</p>
+                    <p className="text-sm text-ac-muted mt-1">
                       Click "Add Account" to start adding opening balances
                     </p>
                   </div>
@@ -528,16 +528,16 @@ export default function OpeningBalancePage() {
                       {entries.map((entry, index) => (
                         <div
                           key={entry.id}
-                          className="bg-gradient-to-br from-[#0A0A0A] to-black border border-gray-800 rounded-xl p-4 hover:border-[color:var(--autocity-accent)] transition-colors"
+                          className="bg-ac-panel border border-ac-border rounded-xl p-4 hover:border-ac-link transition-colors"
                         >
                           <div className="flex justify-between items-start mb-3">
                             <div className="flex-1 min-w-0 mr-2">
-                              <label htmlFor={`entry-account-${index}`} className="block text-xs text-white/60 mb-1">Select Account</label>
+                              <label htmlFor={`entry-account-${index}`} className="block text-xs text-ac-muted mb-1">Select Account</label>
                               <select
                                 id={`entry-account-${index}`}
                                 value={entry.accountId}
                                 onChange={(e) => updateEntry(index, "accountId", e.target.value)}
-                                className="w-full px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                                className="w-full px-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-lg text-ac-text text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
                               >
                                 <option value="">Choose account...</option>
                                 {availableAccounts.map((acc) => (
@@ -552,9 +552,9 @@ export default function OpeningBalancePage() {
                                 )}
                               </select>
                             </div>
-                            <button
+                            <button aria-label="Remove entry"
                               onClick={() => removeEntry(index)}
-                              className="p-1.5 rounded-lg bg-white/5 text-gray-400 hover:text-red-400 hover:bg-red-900/20 transition-colors"
+                              className="p-1.5 rounded-lg bg-ac-raised text-ac-muted hover:text-ac-negative hover:bg-red-500/10 transition-colors"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -565,27 +565,27 @@ export default function OpeningBalancePage() {
                               <div className="flex items-center gap-2 mb-3">
                                 {getAccountTypeIcon(entry.accountType)}
                                 <span className={`px-2 py-1 text-xs font-semibold rounded-full capitalize ${
-                                  entry.accountType === 'asset' ? 'bg-green-900/30 text-green-400 border border-green-800/50' :
-                                  entry.accountType === 'liability' ? 'bg-red-900/30 text-red-400 border border-red-800/50' :
-                                  entry.accountType === 'equity' ? 'bg-purple-900/30 text-purple-400 border border-purple-800/50' :
-                                  entry.accountType === 'revenue' ? 'bg-blue-900/30 text-blue-400 border border-blue-800/50' :
-                                  'bg-orange-900/30 text-orange-400 border border-orange-800/50'
+                                  entry.accountType === 'asset' ? 'bg-green-500/10 text-ac-positive border border-green-500/30' :
+                                  entry.accountType === 'liability' ? 'bg-red-500/10 text-ac-negative border border-red-500/30' :
+                                  entry.accountType === 'equity' ? 'bg-violet-500/10 text-ac-info border border-purple-500/30' :
+                                  entry.accountType === 'revenue' ? 'bg-blue-500/10 text-ac-info border border-blue-500/30' :
+                                  'bg-orange-500/10 text-ac-warning border border-orange-500/30'
                                 }`}>
                                   {entry.accountType}
                                 </span>
                                 <span className={`text-xs font-medium ${
                                   entry.accountType === "asset" || entry.accountType === "expense" 
-                                    ? "text-green-400" 
-                                    : "text-red-400"
+                                    ? "text-ac-positive"
+                                    : "text-ac-negative"
                                 }`}>
                                   {entry.accountType === "asset" || entry.accountType === "expense" ? "DEBIT" : "CREDIT"}
                                 </span>
                               </div>
 
                               <div>
-                                <label htmlFor={`entry-balance-${index}`} className="block text-xs text-white/60 mb-1">Balance Amount</label>
+                                <label htmlFor={`entry-balance-${index}`} className="block text-xs text-ac-muted mb-1">Balance Amount</label>
                                 <div className="relative">
-                                  <span className="absolute left-3 top-2.5 text-gray-400 text-sm">QAR</span>
+                                  <span className="absolute left-3 top-2.5 text-ac-muted text-sm">QAR</span>
                                   <input
                                     id={`entry-balance-${index}`}
                                     type="number"
@@ -593,7 +593,7 @@ export default function OpeningBalancePage() {
                                     onChange={(e) => updateEntry(index, "balance", parseFloat(e.target.value) || 0)}
                                     step="0.01"
                                     min="0"
-                                    className="w-full pl-14 pr-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                                    className="w-full pl-14 pr-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-lg text-ac-text focus:ring-2 focus:ring-ac-link focus:border-transparent"
                                     placeholder="0.00"
                                   />
                                 </div>
@@ -606,24 +606,24 @@ export default function OpeningBalancePage() {
 
                     {/* Desktop Table */}
                     <div className="hidden md:block overflow-x-auto">
-                      <table className="min-w-full divide-y divide-gray-800">
+                      <table className="min-w-full divide-y divide-ac-border">
                         <thead>
-                          <tr className="bg-[#0A0A0A]">
-                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">Account</th>
-                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">Type</th>
-                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">Debit/Credit</th>
-                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">Balance</th>
-                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider"></th>
+                          <tr className="bg-ac-panel">
+                            <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Account</th>
+                            <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Type</th>
+                            <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Debit/Credit</th>
+                            <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Balance</th>
+                            <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider"></th>
                           </tr>
                         </thead>
-                        <tbody className="bg-black divide-y divide-gray-800">
+                        <tbody className="bg-ac-panel divide-y divide-ac-border">
                           {entries.map((entry, index) => (
-                            <tr key={entry.id} className="hover:bg-gray-900 transition-colors">
+                            <tr key={entry.id} className="hover:bg-ac-panel transition-colors">
                               <td className="px-6 py-4">
                                 <select
                                   value={entry.accountId}
                                   onChange={(e) => updateEntry(index, "accountId", e.target.value)}
-                                  className="w-full px-3 py-2 bg-black border border-gray-800 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                                 >
                                   <option value="">Select account...</option>
                                   {availableAccounts.map((acc) => (
@@ -641,11 +641,11 @@ export default function OpeningBalancePage() {
                               <td className="px-6 py-4">
                                 {entry.accountType && (
                                   <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full capitalize ${
-                                    entry.accountType === 'asset' ? 'bg-green-900/30 text-green-400 border border-green-800/50' :
-                                    entry.accountType === 'liability' ? 'bg-red-900/30 text-red-400 border border-red-800/50' :
-                                    entry.accountType === 'equity' ? 'bg-purple-900/30 text-purple-400 border border-purple-800/50' :
-                                    entry.accountType === 'revenue' ? 'bg-blue-900/30 text-blue-400 border border-blue-800/50' :
-                                    'bg-orange-900/30 text-orange-400 border border-orange-800/50'
+                                    entry.accountType === 'asset' ? 'bg-green-500/10 text-ac-positive border border-green-500/30' :
+                                    entry.accountType === 'liability' ? 'bg-red-500/10 text-ac-negative border border-red-500/30' :
+                                    entry.accountType === 'equity' ? 'bg-violet-500/10 text-ac-info border border-purple-500/30' :
+                                    entry.accountType === 'revenue' ? 'bg-blue-500/10 text-ac-info border border-blue-500/30' :
+                                    'bg-orange-500/10 text-ac-warning border border-orange-500/30'
                                   }`}>
                                     {getAccountTypeIcon(entry.accountType)}
                                     <span>{entry.accountType}</span>
@@ -656,8 +656,8 @@ export default function OpeningBalancePage() {
                                 {entry.accountType && (
                                   <span className={`text-sm font-medium ${
                                     entry.accountType === "asset" || entry.accountType === "expense" 
-                                      ? "text-green-400" 
-                                      : "text-red-400"
+                                      ? "text-ac-positive"
+                                      : "text-ac-negative"
                                   }`}>
                                     {entry.accountType === "asset" || entry.accountType === "expense" ? "DEBIT" : "CREDIT"}
                                   </span>
@@ -665,7 +665,7 @@ export default function OpeningBalancePage() {
                               </td>
                               <td className="px-6 py-4">
                                 <div className="relative max-w-xs">
-                                  <span className="absolute left-3 top-2 text-gray-400">QAR</span>
+                                  <span className="absolute left-3 top-2 text-ac-muted">QAR</span>
                                   <input
                                     type="number"
                                     value={entry.balance || ''}
@@ -678,15 +678,15 @@ export default function OpeningBalancePage() {
                                     }
                                     step="0.01"
                                     min="0"
-                                    className="w-full pl-14 pr-3 py-2 bg-black border border-gray-800 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                                    className="w-full pl-14 pr-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                                     placeholder="0.00"
                                   />
                                 </div>
                               </td>
                               <td className="px-6 py-4">
-                                <button
+                                <button aria-label="Remove entry"
                                   onClick={() => removeEntry(index)}
-                                  className="p-2 text-red-400 hover:bg-red-900/20 hover:text-red-300 rounded-lg transition-colors"
+                                  className="p-2 text-ac-negative hover:bg-red-500/10 hover:text-ac-negative rounded-lg transition-colors"
                                 >
                                   <Trash2 className="h-4 w-4" />
                                 </button>
@@ -703,29 +703,29 @@ export default function OpeningBalancePage() {
 
             {/* Summary */}
             {entries.length > 0 && (
-              <div className="bg-black border border-gray-800 rounded-2xl shadow-xl p-6 mb-6">
-                <h2 className="text-xl font-bold text-white mb-6">
+              <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
+                <h2 className="text-xl font-bold text-ac-text mb-6">
                   Balance Check (Debits = Credits)
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                   {/* Debits Column */}
-                  <div className="p-4 bg-gradient-to-br from-green-900/20 to-black border border-green-800/50 rounded-xl">
-                    <p className="text-sm text-green-400 font-medium mb-3">
+                  <div className="p-4 bg-gradient-to-br from-green-500/10 to-ac-panel border border-green-500/30 rounded-xl">
+                    <p className="text-sm text-ac-positive font-medium mb-3">
                       DEBITS (Normal Balance)
                     </p>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Assets:</span>
-                        <span className="font-medium text-white">QAR {totals.assets.toFixed(2)}</span>
+                        <span className="text-ac-text">Assets:</span>
+                        <span className="font-medium text-ac-text">QAR {totals.assets.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Expenses:</span>
-                        <span className="font-medium text-white">QAR {totals.expenses.toFixed(2)}</span>
+                        <span className="text-ac-text">Expenses:</span>
+                        <span className="font-medium text-ac-text">QAR {totals.expenses.toFixed(2)}</span>
                       </div>
                     </div>
-                    <div className="border-t border-green-800/50 mt-3 pt-3">
-                      <div className="flex justify-between font-bold text-green-400">
+                    <div className="border-t border-green-500/30 mt-3 pt-3">
+                      <div className="flex justify-between font-bold text-ac-positive">
                         <span>Total Debits:</span>
                         <span>QAR {totals.totalDebits.toFixed(2)}</span>
                       </div>
@@ -733,26 +733,26 @@ export default function OpeningBalancePage() {
                   </div>
 
                   {/* Credits Column */}
-                  <div className="p-4 bg-gradient-to-br from-red-900/20 to-black border border-red-800/50 rounded-xl">
-                    <p className="text-sm text-red-400 font-medium mb-3">
+                  <div className="p-4 bg-gradient-to-br from-red-500/10 to-ac-panel border border-red-500/30 rounded-xl">
+                    <p className="text-sm text-ac-negative font-medium mb-3">
                       CREDITS (Normal Balance)
                     </p>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Liabilities:</span>
-                        <span className="font-medium text-white">QAR {totals.liabilities.toFixed(2)}</span>
+                        <span className="text-ac-text">Liabilities:</span>
+                        <span className="font-medium text-ac-text">QAR {totals.liabilities.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Equity:</span>
-                        <span className="font-medium text-white">QAR {totals.equity.toFixed(2)}</span>
+                        <span className="text-ac-text">Equity:</span>
+                        <span className="font-medium text-ac-text">QAR {totals.equity.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-300">Revenue:</span>
-                        <span className="font-medium text-white">QAR {totals.revenue.toFixed(2)}</span>
+                        <span className="text-ac-text">Revenue:</span>
+                        <span className="font-medium text-ac-text">QAR {totals.revenue.toFixed(2)}</span>
                       </div>
                     </div>
-                    <div className="border-t border-red-800/50 mt-3 pt-3">
-                      <div className="flex justify-between font-bold text-red-400">
+                    <div className="border-t border-red-500/30 mt-3 pt-3">
+                      <div className="flex justify-between font-bold text-ac-negative">
                         <span>Total Credits:</span>
                         <span>QAR {totals.totalCredits.toFixed(2)}</span>
                       </div>
@@ -763,19 +763,19 @@ export default function OpeningBalancePage() {
                   <div
                     className={`p-4 border rounded-xl ${
                       isBalanced
-                        ? "bg-gradient-to-br from-emerald-900/20 to-black border-emerald-800/50"
-                        : "bg-gradient-to-br from-orange-900/20 to-black border-orange-800/50"
+                        ? "bg-gradient-to-br from-emerald-500/10 to-ac-panel border-emerald-500/30"
+                        : "bg-gradient-to-br from-orange-500/10 to-ac-panel border-orange-500/30"
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-3">
                       {isBalanced ? (
-                        <CheckCircle className="h-5 w-5 text-emerald-400" />
+                        <CheckCircle className="h-5 w-5 text-ac-positive" />
                       ) : (
-                        <AlertCircle className="h-5 w-5 text-orange-400" />
+                        <AlertCircle className="h-5 w-5 text-ac-warning" />
                       )}
                       <p
                         className={`text-sm font-medium ${
-                          isBalanced ? "text-emerald-400" : "text-orange-400"
+                          isBalanced ? "text-ac-positive" : "text-ac-warning"
                         }`}
                       >
                         {isBalanced ? "✓ BALANCED" : "⚠ DIFFERENCE"}
@@ -783,13 +783,13 @@ export default function OpeningBalancePage() {
                     </div>
                     <p
                       className={`text-3xl font-bold mt-2 ${
-                        isBalanced ? "text-emerald-400" : "text-orange-400"
+                        isBalanced ? "text-ac-positive" : "text-ac-warning"
                       }`}
                     >
                       QAR {Math.abs(totals.difference).toFixed(2)}
                     </p>
                     {!isBalanced && (
-                      <p className="text-xs text-orange-400 mt-2">
+                      <p className="text-xs text-ac-warning mt-2">
                         {totals.difference > 0 ? "Debits > Credits" : "Credits > Debits"}
                       </p>
                     )}
@@ -797,8 +797,8 @@ export default function OpeningBalancePage() {
                 </div>
 
                 {!isBalanced && (
-                  <div className="p-4 bg-gradient-to-br from-yellow-900/20 to-black border border-yellow-800/50 rounded-xl">
-                    <p className="text-sm text-yellow-400">
+                  <div className="p-4 bg-gradient-to-br from-yellow-500/10 to-ac-panel border border-yellow-500/30 rounded-xl">
+                    <p className="text-sm text-ac-warning">
                       <strong>Note:</strong> An "Opening Balance Equity" account will be
                       automatically created with QAR{" "}
                       {Math.abs(totals.difference).toFixed(2)} to balance the journal entry.
@@ -811,7 +811,7 @@ export default function OpeningBalancePage() {
                   <button
                     onClick={handleSubmit}
                     disabled={loading || entries.length === 0}
-                    className="flex items-center space-x-2 px-6 py-3 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] disabled:opacity-50 disabled:cursor-not-allowed transition-all group"
+                    className="flex items-center space-x-2 px-6 py-3 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all group"
                   >
                     <Save className="h-5 w-5 group-hover:scale-110 transition-transform" />
                     <span>
@@ -831,12 +831,12 @@ export default function OpeningBalancePage() {
       {/* Mobile Action Menu */}
       {showMobileMenu && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-black to-[#0A0A0A] rounded-t-3xl border-t border-gray-800 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto bg-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Actions</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Actions</h2>
+              <button aria-label="Close"
                 onClick={() => setShowMobileMenu(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -848,7 +848,7 @@ export default function OpeningBalancePage() {
                   setShowMobileMenu(false);
                 }}
                 disabled={availableAccounts.length === 0}
-                className="w-full p-4 bg-black border border-gray-800 rounded-xl text-gray-300 font-semibold hover:bg-gray-900 hover:border-[color:var(--autocity-accent)] transition-all flex items-center justify-between active:scale-95 disabled:opacity-50"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised hover:border-ac-link transition-all flex items-center justify-between active:scale-95 disabled:opacity-50"
               >
                 <span>Add Account</span>
                 <Plus className="h-5 w-5" />
@@ -860,7 +860,7 @@ export default function OpeningBalancePage() {
                     setShowMobileMenu(false);
                   }}
                   disabled={resetting}
-                  className="w-full p-4 bg-black border border-gray-800 rounded-xl text-red-400 font-semibold hover:bg-red-900/20 hover:border-red-800 transition-all flex items-center justify-between active:scale-95"
+                  className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-negative font-semibold hover:bg-red-500/10 hover:border-red-800 transition-all flex items-center justify-between active:scale-95"
                 >
                   <span>{resetting ? 'Resetting...' : 'Reset Balance'}</span>
                   <RotateCcw className={`h-5 w-5 ${resetting ? 'animate-spin' : ''}`} />
@@ -872,7 +872,7 @@ export default function OpeningBalancePage() {
                   setShowMobileMenu(false);
                 }}
                 disabled={loading || entries.length === 0}
-                className="w-full p-4 bg-[color:var(--autocity-accent)] text-white rounded-xl font-semibold hover:bg-[color:var(--autocity-accent-strong)] transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 transition-all flex items-center justify-between active:scale-95"
               >
                 <span>{loading ? 'Posting...' : 'Post Balances'}</span>
                 <Save className="h-5 w-5" />
@@ -882,7 +882,7 @@ export default function OpeningBalancePage() {
                   router.push('/autocityPro/accounts');
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-black border border-gray-800 rounded-xl text-gray-300 font-semibold hover:bg-gray-900 hover:border-[color:var(--autocity-accent)] transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised hover:border-ac-link transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Cancel</span>
                 <ChevronLeft className="h-5 w-5" />

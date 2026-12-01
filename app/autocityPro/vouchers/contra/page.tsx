@@ -331,31 +331,31 @@ export default function ContraVoucherPage() {
   
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
+      <div className="min-h-screen bg-ac-page">
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <ArrowLeftRight className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">Contra</span>
+                  <ArrowLeftRight className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">Contra</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-white text-xs font-medium">{entries.length} entries</span>
+                  <span className="text-ac-text text-xs font-medium">{entries.length} entries</span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1">
                   {isBalanced ? (
                     <>
                       <div className="h-2 w-2 rounded-full bg-green-500"></div>
-                      <span className="text-green-400 text-xs font-medium">Balanced</span>
+                      <span className="text-ac-positive text-xs font-medium">Balanced</span>
                     </>
                   ) : (
                     <>
-                      <AlertCircle className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                      <span className="text-[color:var(--autocity-accent)] text-xs font-medium">Unbalanced</span>
+                      <AlertCircle className="h-3 w-3 text-ac-link" />
+                      <span className="text-ac-link text-xs font-medium">Unbalanced</span>
                     </>
                   )}
                 </div>
@@ -365,34 +365,34 @@ export default function ContraVoucherPage() {
         )}
 
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.back()}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-bold text-white">Contra Voucher</h1>
-                  <p className="text-xs text-white/60">Cash & Bank Transfer</p>
+                  <h1 className="text-xl font-bold text-ac-text">Contra Voucher</h1>
+                  <p className="text-xs text-ac-muted">Cash & Bank Transfer</p>
                 </div>
               </div>
             </div>
             
-            <div className="flex items-center justify-between pt-3 border-t border-white/10">
+            <div className="flex items-center justify-between pt-3 border-t border-ac-border">
               <div>
-                <p className="text-xs text-white/60 mb-1">Total Amount</p>
-                <p className="text-sm font-semibold text-[color:var(--autocity-accent)]">
+                <p className="text-xs text-ac-muted mb-1">Total Amount</p>
+                <p className="text-sm font-semibold text-ac-link">
                   {formatCompactCurrency(totals.totalDebit)}
                 </p>
               </div>
               <div className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
                 isBalanced 
-                  ? 'bg-green-900/20 text-green-400 border border-green-800/50'
-                  : 'bg-red-900/20 text-red-400 border border-red-800/50'
+                  ? 'bg-green-500/10 text-ac-positive border border-green-500/30'
+                  : 'bg-red-500/10 text-ac-negative border border-red-500/30'
               }`}>
                 {isBalanced ? 'Balanced' : 'Unbalanced'}
               </div>
@@ -401,33 +401,33 @@ export default function ContraVoucherPage() {
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-light)] dark:from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-light)] dark:via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-light)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg">
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div className="flex items-center space-x-4">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.push('/autocityPro/vouchers')}
-                  className="text-white hover:text-slate-200 p-2 rounded-xl hover:bg-white/10 transition-all"
+                  className="text-ac-text hover:text-ac-text p-2 rounded-xl hover:bg-ac-raised transition-all"
                 >
                   <ArrowLeft className="h-6 w-6" />
                 </button>
                 <div className="flex items-center space-x-3">
-                  <ArrowLeftRight className="h-8 w-8 text-white" />
+                  <ArrowLeftRight className="h-8 w-8 text-ac-text" />
                   <div>
-                    <h1 className="text-3xl font-bold text-white">Contra Voucher</h1>
-                    <p className="text-white/80 mt-1">Transfer between cash & bank accounts</p>
+                    <h1 className="text-3xl font-bold text-ac-text">Contra Voucher</h1>
+                    <p className="text-ac-muted mt-1">Transfer between cash & bank accounts</p>
                   </div>
                 </div>
               </div>
               
               <div className="flex items-center space-x-3">
                 {isBalanced ? (
-                  <div className="flex items-center text-green-300 bg-green-900/30 px-4 py-2 rounded-full border border-green-800/50">
+                  <div className="flex items-center text-ac-positive bg-green-500/10 px-4 py-2 rounded-full border border-green-500/30">
                     <div className="h-2 w-2 rounded-full bg-green-500 mr-2"></div>
                     <span className="text-sm">Balanced</span>
                   </div>
                 ) : (
-                  <div className="flex items-center text-red-300 bg-red-900/30 px-4 py-2 rounded-full border border-red-800/50">
+                  <div className="flex items-center text-ac-negative bg-red-500/10 px-4 py-2 rounded-full border border-red-500/30">
                     <AlertCircle className="h-4 w-4 mr-2" />
                     <span className="text-sm">Unbalanced</span>
                   </div>
@@ -440,53 +440,53 @@ export default function ContraVoucherPage() {
         <div className="px-4 md:px-8 pt-[180px] md:pt-6 pb-6">
           {/* Stats Cards - Mobile Optimized */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <ArrowLeftRight className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <ArrowLeftRight className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Entries</p>
-              <p className="text-lg md:text-xl font-bold text-white">{entries.length}</p>
+              <p className="text-xs text-ac-muted mb-1">Entries</p>
+              <p className="text-lg md:text-xl font-bold text-ac-text">{entries.length}</p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Debit</p>
-              <p className="text-lg md:text-xl font-bold text-[color:var(--autocity-accent)] truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Debit</p>
+              <p className="text-lg md:text-xl font-bold text-ac-link truncate">
                 {formatCompactCurrency(totals.totalDebit)}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
-                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                  <DollarSign className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Credit</p>
-              <p className="text-lg md:text-xl font-bold text-[color:var(--autocity-accent)] truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Credit</p>
+              <p className="text-lg md:text-xl font-bold text-ac-link truncate">
                 {formatCompactCurrency(totals.totalCredit)}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 hover:border-[color:var(--autocity-accent-30)] transition-all active:scale-[0.98]">
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 bg-[color:var(--autocity-accent-10)] rounded-xl">
                   {isBalanced ? (
                     <div className="h-4 w-4 md:h-5 md:w-5 rounded-full bg-green-500"></div>
                   ) : (
-                    <AlertCircle className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                    <AlertCircle className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                   )}
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Status</p>
+              <p className="text-xs text-ac-muted mb-1">Status</p>
               <p className={`text-lg md:text-xl font-bold ${
-                isBalanced ? 'text-green-400' : 'text-red-400'
+                isBalanced ? 'text-ac-positive' : 'text-ac-negative'
               }`}>
                 {isBalanced ? '✓ OK' : '✗ Error'}
               </p>
@@ -495,15 +495,15 @@ export default function ContraVoucherPage() {
 
           {/* Quick Voucher Section */}
           {showQuickVoucher && (
-            <div className="bg-gradient-to-br from-[var(--autocity-accent-10)] via-[#0A0A0A] to-[#050505] border border-[color:var(--autocity-accent-30)] rounded-2xl p-6 mb-6">
+            <div className="bg-gradient-to-br from-[var(--autocity-accent-10)] via-ac-panel to-ac-panel border border-[color:var(--autocity-accent-30)] rounded-2xl p-6 mb-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[color:var(--autocity-accent)] rounded-xl">
-                    <Zap className="h-5 w-5 text-white" />
+                  <div className="p-2 bg-ac-action rounded-xl">
+                    <Zap className="h-5 w-5 text-ac-on-accent" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-white">Quick Voucher</h2>
-                    <p className="text-xs text-slate-400">Fast cash/bank transfer</p>
+                    <h2 className="text-lg font-bold text-ac-text">Quick Voucher</h2>
+                    <p className="text-xs text-ac-muted">Fast cash/bank transfer</p>
                   </div>
                 </div>
               </div>
@@ -511,20 +511,20 @@ export default function ContraVoucherPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Type Selection */}
                 <div className="col-span-full">
-                  <span className="block text-sm font-medium text-slate-300 mb-2">Transaction Type</span>
+                  <span className="block text-sm font-medium text-ac-text mb-2">Transaction Type</span>
                   <div className="grid grid-cols-2 gap-3">
                     <button
                       onClick={() => setQuickVoucherType('withdrawal')}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
                         quickVoucherType === 'withdrawal'
-                          ? 'border-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)]'
-                          : 'border-white/10 bg-white/5 hover:border-white/20'
+                          ? 'border-ac-link bg-[color:var(--autocity-accent-10)]'
+                          : 'border-ac-border bg-ac-raised hover:border-ac-border'
                       }`}
                     >
-                      <Wallet className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                      <Wallet className="h-5 w-5 text-ac-link" />
                       <div className="text-left">
-                        <p className="text-sm font-semibold text-white">Withdrawal</p>
-                        <p className="text-xs text-slate-400">From Bank</p>
+                        <p className="text-sm font-semibold text-ac-text">Withdrawal</p>
+                        <p className="text-xs text-ac-muted">From Bank</p>
                       </div>
                     </button>
                     
@@ -532,14 +532,14 @@ export default function ContraVoucherPage() {
                       onClick={() => setQuickVoucherType('deposit')}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
                         quickVoucherType === 'deposit'
-                          ? 'border-[color:var(--autocity-accent)] bg-[color:var(--autocity-accent-10)]'
-                          : 'border-white/10 bg-white/5 hover:border-white/20'
+                          ? 'border-ac-link bg-[color:var(--autocity-accent-10)]'
+                          : 'border-ac-border bg-ac-raised hover:border-ac-border'
                       }`}
                     >
-                      <Building2 className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                      <Building2 className="h-5 w-5 text-ac-link" />
                       <div className="text-left">
-                        <p className="text-sm font-semibold text-white">Deposit</p>
-                        <p className="text-xs text-slate-400">To Bank</p>
+                        <p className="text-sm font-semibold text-ac-text">Deposit</p>
+                        <p className="text-xs text-ac-muted">To Bank</p>
                       </div>
                     </button>
                   </div>
@@ -547,17 +547,17 @@ export default function ContraVoucherPage() {
                 
                 {/* Bank Account */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Bank Account
+                  <label className="block text-sm font-medium text-ac-text mb-1">Bank Account
                   <select
                     value={selectedBankAccount}
                     onChange={(e) => setSelectedBankAccount(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                    className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                   >
-                    <option value="" className="text-slate-800">Select Bank Account</option>
+                    <option value="" className="text-ac-text">Select Bank Account</option>
                     {cashBankAccounts
                       .filter(a => a.accountName.toLowerCase().includes('bank'))
                       .map(acc => (
-                        <option key={acc._id} value={acc._id} className="text-slate-800">
+                        <option key={acc._id} value={acc._id} className="text-ac-text">
                           {acc.accountCode} - {acc.accountName}
                         </option>
                       ))}
@@ -567,17 +567,17 @@ export default function ContraVoucherPage() {
                 
                 {/* Cash Account */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Cash Account
+                  <label className="block text-sm font-medium text-ac-text mb-1">Cash Account
                   <select
                     value={selectedCashAccount}
                     onChange={(e) => setSelectedCashAccount(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                    className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                   >
-                    <option value="" className="text-slate-800">Select Cash Account</option>
+                    <option value="" className="text-ac-text">Select Cash Account</option>
                     {cashBankAccounts
                       .filter(a => a.accountName.toLowerCase().includes('cash') && !a.accountName.toLowerCase().includes('bank'))
                       .map(acc => (
-                        <option key={acc._id} value={acc._id} className="text-slate-800">
+                        <option key={acc._id} value={acc._id} className="text-ac-text">
                           {acc.accountCode} - {acc.accountName}
                         </option>
                       ))}
@@ -587,7 +587,7 @@ export default function ContraVoucherPage() {
                 
                 {/* Amount */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Amount (QAR)
+                  <label className="block text-sm font-medium text-ac-text mb-1">Amount (QAR)
                   <input
                     type="number"
                     value={quickAmount}
@@ -595,7 +595,7 @@ export default function ContraVoucherPage() {
                     min="0"
                     step="0.01"
                     placeholder="0.00"
-                    className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white text-right text-lg font-semibold"
+                    className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right text-lg font-semibold"
                   />
                   </label>
                 </div>
@@ -604,7 +604,7 @@ export default function ContraVoucherPage() {
                 <div className="flex items-end">
                   <button
                     onClick={handleQuickVoucher}
-                    className="w-full px-4 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 transition-all active:scale-95 font-semibold"
+                    className="w-full px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all active:scale-95 font-semibold"
                   >
                     Create Quick Voucher
                   </button>
@@ -616,7 +616,7 @@ export default function ContraVoucherPage() {
           {!showQuickVoucher && (
             <button
               onClick={() => setShowQuickVoucher(true)}
-              className="w-full mb-6 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent-20)] to-[var(--autocity-accent-20)] border border-[color:var(--autocity-accent-30)] text-white rounded-xl hover:from-[var(--autocity-accent)]/30 hover:to-[var(--autocity-accent-strong)]/30 transition-all active:scale-95 flex items-center justify-center gap-2"
+              className="w-full mb-6 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent-20)] to-[var(--autocity-accent-20)] border border-[color:var(--autocity-accent-30)] text-ac-text rounded-xl hover:from-[var(--autocity-accent)]/30 hover:to-[var(--autocity-accent-strong)]/30 transition-all active:scale-95 flex items-center justify-center gap-2"
             >
               <Zap className="h-5 w-5" />
               <span className="font-semibold">Show Quick Voucher</span>
@@ -624,42 +624,42 @@ export default function ContraVoucherPage() {
           )}
           
           {/* Basic Information */}
-          <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 md:p-6 mb-6">
-            <h2 className="text-lg font-semibold text-white mb-4">Voucher Details</h2>
+          <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 md:p-6 mb-6">
+            <h2 className="text-lg font-semibold text-ac-text mb-4">Voucher Details</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
-                  Date <span className="text-[color:var(--autocity-accent)]">*</span>
+                <label className="block text-sm font-medium text-ac-text mb-1">
+                  Date <span className="text-ac-link">*</span>
                 <input
                   type="date"
                   value={formData.date}
                   onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                  className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
                 </label>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Reference Number
+                <label className="block text-sm font-medium text-ac-text mb-1">Reference Number
                 <input
                   type="text"
                   value={formData.referenceNumber}
                   onChange={(e) => setFormData({ ...formData, referenceNumber: e.target.value })}
                   placeholder="Optional"
-                  className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                  className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
                 </label>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
-                  Narration <span className="text-[color:var(--autocity-accent)]">*</span>
+                <label className="block text-sm font-medium text-ac-text mb-1">
+                  Narration <span className="text-ac-link">*</span>
                 <input
                   type="text"
                   value={formData.narration}
                   onChange={(e) => setFormData({ ...formData, narration: e.target.value })}
                   placeholder="e.g., Withdrawal from bank"
-                  className="w-full px-3 py-2.5 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                  className="w-full px-3 py-2.5 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
                 </label>
               </div>
@@ -667,28 +667,28 @@ export default function ContraVoucherPage() {
           </div>
           
           {/* Entries - Mobile */}
-          <div className="md:hidden bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl overflow-hidden mb-6">
-            <div className="px-4 py-4 border-b border-white/10 flex justify-between items-center">
+          <div className="md:hidden bg-ac-panel border border-ac-border rounded-2xl overflow-hidden mb-6">
+            <div className="px-4 py-4 border-b border-ac-border flex justify-between items-center">
               <div>
-                <h2 className="text-lg font-semibold text-white">Entries</h2>
-                <p className="text-xs text-slate-400 mt-1">Cash & Bank Only</p>
+                <h2 className="text-lg font-semibold text-ac-text">Entries</h2>
+                <p className="text-xs text-ac-muted mt-1">Cash & Bank Only</p>
               </div>
-              <button
+              <button aria-label="Add entry"
                 onClick={addEntry}
-                className="p-2 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] active:scale-95 transition-all"
+                className="p-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 active:scale-95 transition-all"
               >
                 <Plus className="h-5 w-5" />
               </button>
             </div>
             
-            <div className="divide-y divide-white/10 p-4 space-y-4">
+            <div className="divide-y divide-ac-border p-4 space-y-4">
               {entries.map((entry, index) => (
-                <div key={entry.id} className="pb-4 pt-4 first:pt-0 border-b border-white/10 last:border-0 last:pb-0">
+                <div key={entry.id} className="pb-4 pt-4 first:pt-0 border-b border-ac-border last:border-0 last:pb-0">
                   <div className="flex justify-between items-center mb-3">
-                    <h3 className="text-sm font-medium text-white">Entry #{index + 1}</h3>
-                    <button
+                    <h3 className="text-sm font-medium text-ac-text">Entry #{index + 1}</h3>
+                    <button aria-label="Remove entry"
                       onClick={() => removeEntry(index)}
-                      className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded-lg transition-colors"
+                      className="p-1.5 text-ac-negative hover:text-ac-negative hover:bg-red-500/10 rounded-lg transition-colors"
                       disabled={entries.length <= 2}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -697,15 +697,15 @@ export default function ContraVoucherPage() {
                   
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">Account
+                      <label className="block text-xs font-medium text-ac-text mb-1">Account
                       <select
                         value={entry.accountId}
                         onChange={(e) => updateEntry(index, 'accountId', e.target.value)}
-                        className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm"
+                        className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm"
                       >
-                        <option value="" className="text-slate-800">Select Account</option>
+                        <option value="" className="text-ac-text">Select Account</option>
                         {cashBankAccounts.map(acc => (
-                          <option key={acc._id} value={acc._id} className="text-slate-800">
+                          <option key={acc._id} value={acc._id} className="text-ac-text">
                             {acc.accountCode} - {acc.accountName}
                           </option>
                         ))}
@@ -714,40 +714,40 @@ export default function ContraVoucherPage() {
                     </div>
                     
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">Narration
+                      <label className="block text-xs font-medium text-ac-text mb-1">Narration
                       <input
                         type="text"
                         value={entry.narration}
                         onChange={(e) => updateEntry(index, 'narration', e.target.value)}
                         placeholder="Entry description"
-                        className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm"
+                        className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm"
                       />
                       </label>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-slate-300 mb-1">Debit (QAR)
+                        <label className="block text-xs font-medium text-ac-text mb-1">Debit (QAR)
                         <input
                           type="number"
                           value={entry.debit || ''}
                           onChange={(e) => updateEntry(index, 'debit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm text-right"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm text-right"
                           placeholder="0.00"
                         />
                         </label>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-slate-300 mb-1">Credit (QAR)
+                        <label className="block text-xs font-medium text-ac-text mb-1">Credit (QAR)
                         <input
                           type="number"
                           value={entry.credit || ''}
                           onChange={(e) => updateEntry(index, 'credit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg text-white text-sm text-right"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text text-sm text-right"
                           placeholder="0.00"
                         />
                         </label>
@@ -758,17 +758,17 @@ export default function ContraVoucherPage() {
               ))}
               
               {/* Totals */}
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-4 border-t border-ac-border">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm text-slate-300">Total Debit:</span>
-                  <span className="text-sm font-semibold text-white">QAR {totals.totalDebit.toFixed(2)}</span>
+                  <span className="text-sm text-ac-text">Total Debit:</span>
+                  <span className="text-sm font-semibold text-ac-text">QAR {totals.totalDebit.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm text-slate-300">Total Credit:</span>
-                  <span className="text-sm font-semibold text-white">QAR {totals.totalCredit.toFixed(2)}</span>
+                  <span className="text-sm text-ac-text">Total Credit:</span>
+                  <span className="text-sm font-semibold text-ac-text">QAR {totals.totalCredit.toFixed(2)}</span>
                 </div>
-                <div className={`flex justify-between items-center pt-3 border-t border-white/10 ${
-                  isBalanced ? 'text-green-400' : 'text-red-400'
+                <div className={`flex justify-between items-center pt-3 border-t border-ac-border ${
+                  isBalanced ? 'text-ac-positive' : 'text-ac-negative'
                 }`}>
                   <span className="text-sm font-medium">Difference:</span>
                   <span className="text-sm font-bold">
@@ -781,15 +781,15 @@ export default function ContraVoucherPage() {
           </div>
           
           {/* Entries - Desktop */}
-          <div className="hidden md:block bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl overflow-hidden mb-6">
-            <div className="px-6 py-4 border-b border-white/10 flex justify-between items-center">
+          <div className="hidden md:block bg-ac-panel border border-ac-border rounded-2xl overflow-hidden mb-6">
+            <div className="px-6 py-4 border-b border-ac-border flex justify-between items-center">
               <div>
-                <h2 className="text-lg font-semibold text-white">Entries</h2>
-                <p className="text-sm text-slate-400 mt-1">Cash & Bank Accounts Only</p>
+                <h2 className="text-lg font-semibold text-ac-text">Entries</h2>
+                <p className="text-sm text-ac-muted mt-1">Cash & Bank Accounts Only</p>
               </div>
               <button
                 onClick={addEntry}
-                className="flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 transition-opacity active:scale-95"
+                className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-opacity active:scale-95"
               >
                 <Plus className="h-5 w-5" />
                 <span>Add Entry</span>
@@ -797,28 +797,28 @@ export default function ContraVoucherPage() {
             </div>
             
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-white/10 text-sm">
-                <thead className="bg-[#050505]">
+              <table className="min-w-full divide-y divide-ac-border text-sm">
+                <thead className="bg-ac-panel">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Account</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">Narration</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300 uppercase tracking-wider">Debit (QAR)</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300 uppercase tracking-wider">Credit (QAR)</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-slate-300 uppercase tracking-wider">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Account</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-ac-text uppercase tracking-wider">Narration</th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-ac-text uppercase tracking-wider">Debit (QAR)</th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-ac-text uppercase tracking-wider">Credit (QAR)</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-ac-text uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-ac-border">
                   {entries.map((entry, index) => (
-                    <tr key={entry.id} className="hover:bg-white/5 transition-colors">
+                    <tr key={entry.id} className="hover:bg-ac-raised transition-colors">
                       <td className="px-4 py-4">
                         <select
                           value={entry.accountId}
                           onChange={(e) => updateEntry(index, 'accountId', e.target.value)}
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                         >
-                          <option value="" className="text-slate-800">Select Account</option>
+                          <option value="" className="text-ac-text">Select Account</option>
                           {cashBankAccounts.map(acc => (
-                            <option key={acc._id} value={acc._id} className="text-slate-800">
+                            <option key={acc._id} value={acc._id} className="text-ac-text">
                               {acc.accountCode} - {acc.accountName}
                             </option>
                           ))}
@@ -830,7 +830,7 @@ export default function ContraVoucherPage() {
                           value={entry.narration}
                           onChange={(e) => updateEntry(index, 'narration', e.target.value)}
                           placeholder="Entry description"
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                         />
                       </td>
                       <td className="px-4 py-4">
@@ -840,7 +840,7 @@ export default function ContraVoucherPage() {
                           onChange={(e) => updateEntry(index, 'debit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white text-right"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                           placeholder="0.00"
                         />
                       </td>
@@ -851,14 +851,14 @@ export default function ContraVoucherPage() {
                           onChange={(e) => updateEntry(index, 'credit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-[#050505] border border-white/10 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent text-white text-right"
+                          className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                           placeholder="0.00"
                         />
                       </td>
                       <td className="px-4 py-4 text-center">
-                        <button
+                        <button aria-label="Remove entry"
                           onClick={() => removeEntry(index)}
-                          className="p-2 text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="p-2 text-ac-negative hover:text-ac-negative hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           disabled={entries.length <= 2}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -866,28 +866,28 @@ export default function ContraVoucherPage() {
                       </td>
                     </tr>
                   ))}
-                  <tr className="bg-[#050505]">
-                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                  <tr className="bg-ac-panel">
+                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                       Total:
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <p className="text-sm font-bold text-white">
+                      <p className="text-sm font-bold text-ac-text">
                         QAR {totals.totalDebit.toFixed(2)}
                       </p>
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <p className="text-sm font-bold text-white">
+                      <p className="text-sm font-bold text-ac-text">
                         QAR {totals.totalCredit.toFixed(2)}
                       </p>
                     </td>
                     <td className="px-4 py-4"></td>
                   </tr>
-                  <tr className={`${isBalanced ? 'bg-green-900/20' : 'bg-red-900/20'}`}>
-                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                  <tr className={`${isBalanced ? 'bg-green-500/10' : 'bg-red-500/10'}`}>
+                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                       Difference:
                     </td>
                     <td colSpan={2} className="px-4 py-4 text-right">
-                      <p className={`text-sm font-bold ${isBalanced ? 'text-green-400' : 'text-red-400'}`}>
+                      <p className={`text-sm font-bold ${isBalanced ? 'text-ac-positive' : 'text-ac-negative'}`}>
                         QAR {Math.abs(totals.difference).toFixed(2)}
                         {!isBalanced && ' (Must be zero)'}
                       </p>
@@ -904,11 +904,11 @@ export default function ContraVoucherPage() {
             <button
               onClick={() => handleSubmit('draft')}
               disabled={loading}
-              className="w-full md:w-auto flex items-center justify-center space-x-2 px-6 py-3.5 bg-[#050505] border border-white/10 text-white rounded-xl hover:bg-white/5 disabled:opacity-50 transition-colors active:scale-[0.98]"
+              className="w-full md:w-auto flex items-center justify-center space-x-2 px-6 py-3.5 bg-ac-panel border border-ac-border text-ac-text rounded-xl hover:bg-ac-raised disabled:opacity-50 transition-colors active:scale-[0.98]"
             >
               {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-ac-border"></div>
                   <span>Saving...</span>
                 </>
               ) : (
@@ -921,11 +921,11 @@ export default function ContraVoucherPage() {
             <button
               onClick={() => handleSubmit('posted')}
               disabled={loading || !isBalanced}
-              className="w-full md:w-auto flex items-center justify-center space-x-2 px-6 py-3.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:opacity-90 disabled:opacity-50 transition-all active:scale-[0.98]"
+              className="w-full md:w-auto flex items-center justify-center space-x-2 px-6 py-3.5 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 disabled:opacity-50 transition-all active:scale-[0.98]"
             >
               {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-ac-border"></div>
                   <span>Posting...</span>
                 </>
               ) : (

@@ -71,7 +71,7 @@ export default function ActivityLogsPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:           isDark ? '#050505'                                              : '#f3f4f6',
+    pageBg:           'var(--ac-page)',
     // Desktop header
     headerBgFrom:     isDark ? 'var(--autocity-header-from-dark)'                                              : 'var(--autocity-header-from-light)',
     headerBgVia:      isDark ? 'var(--autocity-header-via-dark)'                                              : 'var(--autocity-header-via-light)',
@@ -84,39 +84,39 @@ export default function ActivityLogsPage() {
     headerBtnText:    isDark ? '#ffffff'                                              : 'var(--autocity-header-text-light)',
     headerBtnHover:   isDark ? 'rgba(255,255,255,0.20)'                               : 'rgba(0,0,0,0.14)',
     // Mobile header
-    mobileHeaderBg:   isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'     : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHeaderBg:   'var(--ac-panel)',
     mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.08)',
     mobileHeaderTitle:  isDark ? '#ffffff'                                            : '#111827',
     mobileHeaderSub:    isDark ? 'rgba(255,255,255,0.60)'                             : '#6b7280',
     mobileBtnBg:        isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
     mobileBtnText:      isDark ? 'rgba(255,255,255,0.80)'                             : '#374151',
-    mobileSearchBg:     isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                             : 'rgba(0,0,0,0.12)',
-    mobileSearchText:   isDark ? '#ffffff'                                            : '#111827',
-    mobileSearchPH:     isDark ? 'rgba(255,255,255,0.70)'                             : '#9ca3af',
+    mobileSearchBg:     'var(--ac-raised)',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText:   'var(--ac-text)',
+    mobileSearchPH:     'var(--ac-muted)',
     // Main content container
-    containerBg:        isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'            : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    containerBorder:    isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.08)',
+    containerBg:        'var(--ac-panel)',
+    containerBorder:    'var(--ac-border)',
     // Filter panel
-    filterPanelBg:      isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.03)',
-    filterPanelBorder:  isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.08)',
-    filterInputBg:      isDark ? '#0A0A0A'                                            : '#ffffff',
-    filterInputBorder:  isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
-    filterInputText:    isDark ? '#ffffff'                                            : '#111827',
+    filterPanelBg:      'var(--ac-panel)',
+    filterPanelBorder:  'var(--ac-border)',
+    filterInputBg:      'var(--ac-raised)',
+    filterInputBorder:  'var(--ac-border)',
+    filterInputText:    'var(--ac-text)',
     filterInputPH:      isDark ? '#64748b'                                            : '#9ca3af',
-    filterLabelText:    isDark ? '#94a3b8'                                            : '#6b7280',
+    filterLabelText:    'var(--ac-muted)',
     // Table
-    tableHeadBg:        isDark ? '#050505'                                            : '#f3f4f6',
+    tableHeadBg:        'var(--ac-raised)',
     tableHeadText:      isDark ? '#94a3b8'                                            : '#6b7280',
-    tableRowDivider:    isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
+    tableRowDivider:    'var(--ac-border)',
     tableRowHover:      isDark ? 'rgba(255,255,255,0.02)'                             : 'rgba(0,0,0,0.02)',
-    tableCellPrimary:   isDark ? '#ffffff'                                            : '#111827',
-    tableCellSecondary: isDark ? '#cbd5e1'                                            : '#374151',
-    tableCellMuted:     isDark ? '#64748b'                                            : '#9ca3af',
+    tableCellPrimary:   'var(--ac-text)',
+    tableCellSecondary: 'var(--ac-muted)',
+    tableCellMuted:     'var(--ac-muted)',
     // Mobile cards
-    mobileCardBgFrom:   isDark ? '#0A0A0A'                                            : '#ffffff',
-    mobileCardBgTo:     isDark ? '#050505'                                            : '#f9fafb',
-    mobileCardBorder:   isDark ? 'rgba(255,255,255,0.08)'                             : 'rgba(0,0,0,0.06)',
+    mobileCardBgFrom:   'var(--ac-panel)',
+    mobileCardBgTo:     'var(--ac-raised)',
+    mobileCardBorder:   'var(--ac-border)',
     mobileCardLabel:    isDark ? '#64748b'                                            : '#9ca3af',
     mobileCardDivider:  isDark ? 'rgba(255,255,255,0.07)'                             : 'rgba(0,0,0,0.06)',
     // Pagination
@@ -126,8 +126,8 @@ export default function ActivityLogsPage() {
     paginationMuted:    isDark ? '#94a3b8'                                            : '#6b7280',
     paginationDivider:  isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
     // Mobile action menu / filter modal
-    modalBg:            isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'            : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:        isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.08)',
+    modalBg:            'var(--ac-panel)',
+    modalBorder:        'var(--ac-border)',
     modalTitle:         isDark ? '#ffffff'                                            : '#111827',
     modalCloseBg:       isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
     modalCloseText:     isDark ? '#9ca3af'                                            : '#6b7280',
@@ -382,7 +382,7 @@ export default function ActivityLogsPage() {
           <div className="hidden md:block space-y-4 mb-6">
             <div className="flex gap-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-3 h-5 w-5 text-[color:var(--autocity-accent)]" />
+                <Search className="absolute left-3 top-3 h-5 w-5 text-ac-link" />
                 <input
                   type="text"
                   value={searchTerm}
@@ -395,7 +395,7 @@ export default function ActivityLogsPage() {
               </div>
               <button
                 onClick={handleSearch}
-                className="px-6 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 transition-opacity"
+                className="px-6 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-opacity"
               >
                 Search
               </button>
@@ -672,7 +672,7 @@ export default function ActivityLogsPage() {
                 </button>
                 <button
                   onClick={() => setShowFilters(false)}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold active:scale-95 transition-all"
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-xl text-ac-on-accent font-semibold active:scale-95 transition-all"
                 >
                   Apply
                 </button>

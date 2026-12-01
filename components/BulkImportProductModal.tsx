@@ -190,7 +190,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
 
   // ── Theme tokens (matches ProductsClient exactly) ────────────────────────
   const th = {
-    pageBg:            isDark ? '#050505'  : '#f3f4f6',
+    pageBg:            'var(--ac-page)',
     headerBgFrom:    isDark ? 'var(--autocity-header-from-dark)' : 'var(--autocity-header-from-light)',
     headerBgVia:     isDark ? 'var(--autocity-header-via-dark)' : 'var(--autocity-header-via-light)',
     headerBgTo:      isDark ? 'var(--autocity-header-to-dark)' : 'var(--autocity-header-to-light)',
@@ -200,21 +200,21 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
     headerBtnBg:     isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
     headerBtnBorder: isDark ? 'rgba(255,255,255,0.20)' : 'rgba(0,0,0,0.15)',
     headerBtnText:   isDark ? '#ffffff' : 'var(--autocity-header-text-light)',
-    containerBg:     isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)' : '#ffffff',
-    containerBorder: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
-    cardBg:          isDark ? 'rgba(10,10,10,0.50)' : 'rgba(255,255,255,0.80)',
-    cardBorder:      isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)',
-    inputBg:         isDark ? '#050505' : '#ffffff',
-    inputBorder:     isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)',
-    inputText:       isDark ? '#ffffff' : '#111827',
-    labelText:       isDark ? '#d1d5db' : '#374151',
-    mutedText:       isDark ? '#9ca3af' : '#6b7280',
-    faintText:       isDark ? '#6b7280' : '#9ca3af',
+    containerBg:     'var(--ac-panel)',
+    containerBorder: 'var(--ac-border)',
+    cardBg:          'var(--ac-panel)',
+    cardBorder:      'var(--ac-border)',
+    inputBg:         'var(--ac-raised)',
+    inputBorder:     'var(--ac-border)',
+    inputText:       'var(--ac-text)',
+    labelText:       'var(--ac-muted)',
+    mutedText:       'var(--ac-muted)',
+    faintText:       'var(--ac-muted)',
     divider:         isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
     rowHover:        isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
     rowBorder:       isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
-    primaryText:     isDark ? '#ffffff' : '#111827',
-    secondaryText:   isDark ? '#d1d5db' : '#374151',
+    primaryText:     'var(--ac-text)',
+    secondaryText:   'var(--ac-muted)',
     pillBg:          isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
     pillBorder:      isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)',
     infoBg:          isDark ? 'var(--autocity-accent-05)' : 'var(--autocity-accent-04)',
@@ -562,7 +562,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                   className="flex items-start gap-3 p-5 rounded-2xl"
                   style={{ background: th.infoBg, border: `1px solid ${th.infoBorder}` }}
                 >
-                  <Info className="h-4 w-4 text-[color:var(--autocity-accent)] mt-0.5 shrink-0" />
+                  <Info className="h-4 w-4 text-ac-link mt-0.5 shrink-0" />
                   <div className="flex-1">
                     <p className="text-sm font-medium" style={{ color: th.primaryText }}>Need a template?</p>
                     <p className="text-xs mt-1" style={{ color: th.mutedText }}>
@@ -733,7 +733,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                 <button
                   onClick={applyMapping}
                   disabled={!hasMappedName}
-                  className="px-6 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl text-sm font-medium hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-6 py-2 bg-ac-action text-ac-on-accent rounded-xl text-sm font-medium hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Preview & Validate →
                 </button>
@@ -950,7 +950,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                   <button
                     onClick={startImport}
                     disabled={stats.valid === 0}
-                    className="px-6 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+                    className="px-6 py-2 bg-ac-action text-ac-on-accent rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
                   >
                     <Upload className="h-4 w-4" />
                     Import {stats.valid} Product{stats.valid !== 1 ? "s" : ""}
@@ -968,7 +968,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                 style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}
               >
                 <div className="inline-flex p-4 rounded-2xl" style={{ background: 'var(--autocity-accent-10)' }}>
-                  <Loader2 className="h-9 w-9 text-[color:var(--autocity-accent)] animate-spin" />
+                  <Loader2 className="h-9 w-9 text-ac-link animate-spin" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold" style={{ color: th.primaryText }}>Importing Products…</h3>
@@ -1019,7 +1019,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                   {rows.filter(r => r.errors.length === 0).map(row => (
                     <div key={row._rowIndex} className="flex items-center gap-3 px-4 py-3">
                       <span className="shrink-0 w-5">
-                        {row.status === "importing" ? <Loader2 className="h-4 w-4 text-[color:var(--autocity-accent)] animate-spin" />
+                        {row.status === "importing" ? <Loader2 className="h-4 w-4 text-ac-link animate-spin" />
                         : row.status === "success"  ? <Check    className="h-4 w-4 text-emerald-400" />
                         : row.status === "error"    ? <XCircle  className="h-4 w-4 text-red-400" />
                         : <span className="h-4 w-4 rounded-full border block" style={{ borderColor: th.pillBorder }} />}
@@ -1157,7 +1157,7 @@ export default function BulkImportClient({ initialUser, categories, nextSKU }: B
                   </button>
                   <button
                     onClick={() => router.push("/autocityPro/products")}
-                    className="px-6 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity active:scale-95"
+                    className="px-6 py-2.5 bg-ac-action text-ac-on-accent rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity active:scale-95"
                   >
                     View Products →
                   </button>

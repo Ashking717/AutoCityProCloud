@@ -234,32 +234,32 @@ export default function PaymentVoucherPage() {
   return (
     <MainLayout user={user} onLogout={handleLogout}>
       {/* Header Section */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 border border-purple-500/30 shadow-lg overflow-hidden">
-        <div className="p-8">
-          <div className="flex justify-between items-center">
+      <div className="bg-gradient-to-br from-[var(--autocity-header-from-light)] via-[var(--autocity-header-via-light)] to-[var(--autocity-header-to-light)] dark:from-[var(--autocity-header-from-dark)] dark:via-[var(--autocity-header-via-dark)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg overflow-hidden">
+        <div className="p-4 sm:p-6 lg:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-4">
-              <button
+              <button aria-label="Go back"
                 onClick={() => router.push('/autocityPro/vouchers')}
-                className="text-white hover:text-slate-200"
+                className="text-ac-text hover:text-ac-text"
               >
                 <ArrowLeft className="h-6 w-6" />
               </button>
               <div className="flex items-center space-x-3">
-                <DollarSign className="h-8 w-8 text-white" />
+                <DollarSign className="h-8 w-8 text-ac-text" />
                 <div>
-                  <h1 className="text-2xl font-bold text-white">Payment Voucher</h1>
-                  <p className="text-purple-100">Record payments made</p>
+                  <h1 className="text-2xl font-bold text-ac-text">Payment Voucher</h1>
+                  <p className="text-ac-text">Record payments made</p>
                 </div>
               </div>
             </div>
             
             <div className="flex items-center space-x-3">
               {isBalanced ? (
-                <div className="flex items-center text-green-300 bg-green-900/30 px-3 py-1.5 rounded-full border border-green-800/50">
+                <div className="flex items-center text-ac-positive bg-ac-panel px-3 py-1.5 rounded-full border border-green-500/30">
                   <span className="text-sm">Balanced</span>
                 </div>
               ) : (
-                <div className="flex items-center text-red-300 bg-red-900/30 px-3 py-1.5 rounded-full border border-red-800/50">
+                <div className="flex items-center text-ac-negative bg-ac-panel px-3 py-1.5 rounded-full border border-red-500/30">
                   <AlertCircle className="h-4 w-4 mr-2" />
                   <span className="text-sm">Unbalanced</span>
                 </div>
@@ -270,78 +270,78 @@ export default function PaymentVoucherPage() {
       </div>
       
       {/* Main Content */}
-      <div className="p-8 bg-slate-800 min-h-screen">
+      <div className="p-4 sm:p-6 lg:p-8 bg-ac-page min-h-screen">
         <div className="max-w-6xl mx-auto">
           {/* How it works section */}
           <div className="mb-6">
             <button
               onClick={() => setShowHelp(!showHelp)}
-              className="w-full flex items-center justify-between p-4 bg-slate-900/50 border border-slate-700 rounded-lg hover:bg-slate-900 transition-colors"
+              className="w-full flex items-center justify-between p-4 bg-ac-panel border border-ac-border rounded-lg hover:bg-ac-raised transition-colors"
             >
               <div className="flex items-center space-x-3">
-                <Info className="h-5 w-5 text-red-400" />
-                <span className="text-slate-200 font-medium">How it works?</span>
+                <Info className="h-5 w-5 text-ac-negative" />
+                <span className="text-ac-text font-medium">How it works?</span>
               </div>
               {showHelp ? (
-                <ChevronUp className="h-5 w-5 text-slate-400" />
+                <ChevronUp className="h-5 w-5 text-ac-muted" />
               ) : (
-                <ChevronDown className="h-5 w-5 text-slate-400" />
+                <ChevronDown className="h-5 w-5 text-ac-muted" />
               )}
             </button>
             
             {showHelp && (
-              <div className="mt-2 bg-slate-900/50 border border-slate-700 rounded-lg p-6">
+              <div className="mt-2 bg-ac-panel border border-ac-border rounded-lg p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-100 mb-3">Payment Voucher Basics</h3>
-                    <p className="text-slate-300 mb-4">
+                    <h3 className="text-lg font-semibold text-ac-text mb-3">Payment Voucher Basics</h3>
+                    <p className="text-ac-text mb-4">
                       A <strong>Payment Voucher</strong> documents money paid out by the business. 
                       It's used to record expenses, supplier payments, salaries, bills, and other outgoing payments.
                     </p>
                     
                     <div className="space-y-3">
                       <div className="flex items-start space-x-3">
-                        <div className="bg-red-900/30 p-2 rounded-lg">
-                          <DollarSign className="h-4 w-4 text-red-400" />
+                        <div className="bg-red-500/10 p-2 rounded-lg">
+                          <DollarSign className="h-4 w-4 text-ac-negative" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-medium text-slate-100">Debit Side</h4>
-                          <p className="text-sm text-slate-400">Expense or asset account receiving the benefit</p>
+                          <h4 className="text-sm font-medium text-ac-text">Debit Side</h4>
+                          <p className="text-sm text-ac-muted">Expense or asset account receiving the benefit</p>
                         </div>
                       </div>
                       
                       <div className="flex items-start space-x-3">
-                        <div className="bg-slate-800/50 p-2 rounded-lg">
-                          <DollarSign className="h-4 w-4 text-slate-400" />
+                        <div className="bg-ac-raised p-2 rounded-lg">
+                          <DollarSign className="h-4 w-4 text-ac-muted" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-medium text-slate-100">Credit Side</h4>
-                          <p className="text-sm text-slate-400">Cash or Bank account that paid the money</p>
+                          <h4 className="text-sm font-medium text-ac-text">Credit Side</h4>
+                          <p className="text-sm text-ac-muted">Cash or Bank account that paid the money</p>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="mt-4 p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                      <p className="text-sm text-slate-300 italic">
+                    <div className="mt-4 p-3 bg-ac-raised rounded-lg border border-ac-border">
+                      <p className="text-sm text-ac-text italic">
                         <strong>Golden Rule:</strong> "Credit what goes out" - When paying money, credit Cash/Bank account
                       </p>
                     </div>
                   </div>
                   
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-100 mb-3">Example Transactions</h3>
+                    <h3 className="text-lg font-semibold text-ac-text mb-3">Example Transactions</h3>
                     <div className="space-y-3">
                       {exampleTransactions.map((example, index) => (
-                        <div key={example.description} className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                          <p className="text-sm text-slate-200 mb-1">{example.description}</p>
+                        <div key={example.description} className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                          <p className="text-sm text-ac-text mb-1">{example.description}</p>
                           <div className="grid grid-cols-3 gap-2 text-xs">
-                            <div className="text-red-400">
+                            <div className="text-ac-negative">
                               Debit: {example.debit}
                             </div>
-                            <div className="text-slate-400">
+                            <div className="text-ac-muted">
                               Credit: {example.credit}
                             </div>
-                            <div className="text-slate-300 text-right">
+                            <div className="text-ac-text text-right">
                               {example.amount}
                             </div>
                           </div>
@@ -349,17 +349,17 @@ export default function PaymentVoucherPage() {
                       ))}
                     </div>
                     
-                    <div className="mt-4 p-3 bg-red-900/20 rounded-lg border border-red-800/50">
-                      <p className="text-sm text-red-300">
+                    <div className="mt-4 p-3 bg-red-500/10 rounded-lg border border-red-500/30">
+                      <p className="text-sm text-ac-negative">
                         <strong>Tip:</strong> Start with Expense/Asset account on Debit side when making payments
                       </p>
                     </div>
                   </div>
                 </div>
                 
-                <div className="mt-4 pt-4 border-t border-slate-700">
-                  <h4 className="text-sm font-semibold text-slate-100 mb-2">Quick Steps:</h4>
-                  <ol className="list-decimal list-inside space-y-2 text-sm text-slate-300">
+                <div className="mt-4 pt-4 border-t border-ac-border">
+                  <h4 className="text-sm font-semibold text-ac-text mb-2">Quick Steps:</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-ac-text">
                     <li>Select payment date and add description</li>
                     <li>Add at least 2 entries (one debit, one credit)</li>
                     <li>Debit the Expense/Asset account receiving benefit</li>
@@ -373,11 +373,11 @@ export default function PaymentVoucherPage() {
           </div>
           
           {/* Information Banner */}
-          <div className="bg-red-900/20 border-l-4 border-red-500 p-4 mb-6 rounded-lg border border-red-800/30">
+          <div className="bg-red-500/10 border-l-4 border-red-500 p-4 mb-6 rounded-lg border border-red-500/30">
             <div className="flex items-start">
-              <AlertCircle className="h-5 w-5 text-red-400 mr-3 mt-0.5 flex-shrink-0" />
+              <AlertCircle className="h-5 w-5 text-ac-negative mr-3 mt-0.5 flex-shrink-0" />
               <div>
-                <p className="text-sm text-red-300">
+                <p className="text-sm text-ac-negative">
                   <strong>Payment Voucher</strong> is used to record payments made to suppliers, vendors, 
                   or for expenses. Typically includes credit to Cash/Bank account.
                 </p>
@@ -386,37 +386,37 @@ export default function PaymentVoucherPage() {
           </div>
           
           {/* Basic Information */}
-          <div className="bg-slate-900 rounded-lg border border-slate-700 p-6 mb-6">
-            <h2 className="text-lg font-semibold text-slate-100 mb-4">Payment Details</h2>
+          <div className="bg-ac-panel rounded-lg border border-ac-border p-6 mb-6">
+            <h2 className="text-lg font-semibold text-ac-text mb-4">Payment Details</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="payment-date" className="block text-sm font-medium text-slate-300 mb-1">
-                  Payment Date <span className="text-red-400">*</span>
+                <label htmlFor="payment-date" className="block text-sm font-medium text-ac-text mb-1">
+                  Payment Date <span className="text-ac-negative">*</span>
                 </label>
                 <input
                   id="payment-date"
                   type="date"
                   value={formData.date}
                   onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
               </div>
               
               <div>
-                <label htmlFor="payment-ref" className="block text-sm font-medium text-slate-300 mb-1">Reference Number</label>
+                <label htmlFor="payment-ref" className="block text-sm font-medium text-ac-text mb-1">Reference Number</label>
                 <input
                   id="payment-ref"
                   type="text"
                   value={formData.referenceNumber}
                   onChange={(e) => setFormData({ ...formData, referenceNumber: e.target.value })}
                   placeholder="Optional (e.g., Invoice #, PO #)"
-                  className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
               </div>
               
               <div>
-                <label htmlFor="payment-desc" className="block text-sm font-medium text-slate-300 mb-1">
-                  Payment Description <span className="text-red-400">*</span>
+                <label htmlFor="payment-desc" className="block text-sm font-medium text-ac-text mb-1">
+                  Payment Description <span className="text-ac-negative">*</span>
                 </label>
                 <input
                   id="payment-desc"
@@ -424,22 +424,22 @@ export default function PaymentVoucherPage() {
                   value={formData.narration}
                   onChange={(e) => setFormData({ ...formData, narration: e.target.value })}
                   placeholder="What was this payment for? (e.g., Payment to supplier)"
-                  className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                 />
               </div>
             </div>
           </div>
           
           {/* Entries */}
-          <div className="bg-slate-900 rounded-lg border border-slate-700 overflow-hidden mb-6">
-            <div className="px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+          <div className="bg-ac-panel rounded-lg border border-ac-border overflow-hidden mb-6">
+            <div className="px-4 sm:px-6 py-4 border-b border-ac-border flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold text-slate-100">Accounting Entries</h2>
-                <p className="text-sm text-slate-400 mt-1">Debit: What you get | Credit: What you give</p>
+                <h2 className="text-lg font-semibold text-ac-text">Accounting Entries</h2>
+                <p className="text-sm text-ac-muted mt-1">Debit: What you get | Credit: What you give</p>
               </div>
               <button
                 onClick={addEntry}
-                className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:opacity-90 transition-opacity"
+                className="flex items-center space-x-2 px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-opacity"
               >
                 <Plus className="h-5 w-5" />
                 <span>Add Entry</span>
@@ -447,28 +447,28 @@ export default function PaymentVoucherPage() {
             </div>
             
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-700">
-                <thead className="bg-slate-800">
+              <table className="w-full min-w-[40rem] divide-y divide-ac-border">
+                <thead className="bg-ac-raised">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-300 uppercase tracking-wider">Account</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-300 uppercase tracking-wider">Narration</th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-slate-300 uppercase tracking-wider">Debit (QAR)</th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-slate-300 uppercase tracking-wider">Credit (QAR)</th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-slate-300 uppercase tracking-wider">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-ac-text uppercase tracking-wider">Account</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-ac-text uppercase tracking-wider">Narration</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-ac-text uppercase tracking-wider">Debit (QAR)</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-ac-text uppercase tracking-wider">Credit (QAR)</th>
+                    <th className="px-4 py-3 text-center text-xs font-medium text-ac-text uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-slate-900 divide-y divide-slate-800">
+                <tbody className="bg-ac-panel divide-y divide-ac-border">
                   {entries.map((entry, index) => (
-                    <tr key={entry.id} className="hover:bg-slate-800/50 transition-colors">
+                    <tr key={entry.id} className="hover:bg-ac-raised transition-colors">
                       <td className="px-4 py-4">
                         <select
                           value={entry.accountId}
                           onChange={(e) => updateEntry(index, 'accountId', e.target.value)}
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                          className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                         >
-                          <option value="" className="text-slate-800">Select Account</option>
+                          <option value="" className="bg-ac-panel text-ac-text">Select Account</option>
                           {accounts.map(acc => (
-                            <option key={acc._id} value={acc._id} className="text-slate-800">
+                            <option key={acc._id} value={acc._id} className="bg-ac-panel text-ac-text">
                               {acc.accountCode} - {acc.accountName}
                             </option>
                           ))}
@@ -480,7 +480,7 @@ export default function PaymentVoucherPage() {
                           value={entry.narration}
                           onChange={(e) => updateEntry(index, 'narration', e.target.value)}
                           placeholder="Entry description (e.g., Office supplies purchase)"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                          className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                         />
                       </td>
                       <td className="px-4 py-4">
@@ -490,7 +490,7 @@ export default function PaymentVoucherPage() {
                           onChange={(e) => updateEntry(index, 'debit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100 text-right"
+                          className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                           placeholder="0.00"
                         />
                       </td>
@@ -501,14 +501,14 @@ export default function PaymentVoucherPage() {
                           onChange={(e) => updateEntry(index, 'credit', e.target.value)}
                           min="0"
                           step="0.01"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100 text-right"
+                          className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                           placeholder="0.00"
                         />
                       </td>
                       <td className="px-4 py-4 text-center">
                         <button
                           onClick={() => removeEntry(index)}
-                          className="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="text-ac-negative hover:text-ac-negative hover:bg-red-500/10 p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           disabled={entries.length <= 2}
                           title={entries.length <= 2 ? "At least 2 entries required" : "Remove entry"}
                         >
@@ -517,28 +517,28 @@ export default function PaymentVoucherPage() {
                       </td>
                     </tr>
                   ))}
-                  <tr className="bg-slate-800">
-                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                  <tr className="bg-ac-raised">
+                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                       Total:
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <p className="text-sm font-bold text-slate-100">
+                      <p className="text-sm font-bold text-ac-text">
                         QAR {totals.totalDebit.toFixed(2)}
                       </p>
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <p className="text-sm font-bold text-slate-100">
+                      <p className="text-sm font-bold text-ac-text">
                         QAR {totals.totalCredit.toFixed(2)}
                       </p>
                     </td>
                     <td className="px-4 py-4"></td>
                   </tr>
-                  <tr className={`${isBalanced ? 'bg-green-900/20' : 'bg-red-900/20'}`}>
-                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                  <tr className={`${isBalanced ? 'bg-green-500/10' : 'bg-red-500/10'}`}>
+                    <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                       Balance:
                     </td>
                     <td colSpan={2} className="px-4 py-4 text-right">
-                      <p className={`text-sm font-bold ${isBalanced ? 'text-green-400' : 'text-red-400'}`}>
+                      <p className={`text-sm font-bold ${isBalanced ? 'text-ac-positive' : 'text-ac-negative'}`}>
                         QAR {Math.abs(totals.difference).toFixed(2)}
                         {!isBalanced && ' (Must be zero)'}
                       </p>
@@ -551,46 +551,46 @@ export default function PaymentVoucherPage() {
           </div>
           
           {/* Common Payment Types */}
-          <div className="bg-slate-900 rounded-lg border border-slate-700 p-6 mb-6">
-            <h3 className="text-lg font-semibold text-slate-100 mb-4">Common Payment Types</h3>
+          <div className="bg-ac-panel rounded-lg border border-ac-border p-6 mb-6">
+            <h3 className="text-lg font-semibold text-ac-text mb-4">Common Payment Types</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Supplier Payments</h4>
-                <p className="text-xs text-slate-400">Debit: Purchases/Inventory, Credit: Cash/Bank</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Supplier Payments</h4>
+                <p className="text-xs text-ac-muted">Debit: Purchases/Inventory, Credit: Cash/Bank</p>
               </div>
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Salary Payments</h4>
-                <p className="text-xs text-slate-400">Debit: Salary Expense, Credit: Bank Account</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Salary Payments</h4>
+                <p className="text-xs text-ac-muted">Debit: Salary Expense, Credit: Bank Account</p>
               </div>
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Expense Payments</h4>
-                <p className="text-xs text-slate-400">Debit: Expense Account, Credit: Cash Account</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Expense Payments</h4>
+                <p className="text-xs text-ac-muted">Debit: Expense Account, Credit: Cash Account</p>
               </div>
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Rent Payments</h4>
-                <p className="text-xs text-slate-400">Debit: Rent Expense, Credit: Bank Account</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Rent Payments</h4>
+                <p className="text-xs text-ac-muted">Debit: Rent Expense, Credit: Bank Account</p>
               </div>
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Loan Repayments</h4>
-                <p className="text-xs text-slate-400">Debit: Loan Payable, Credit: Cash/Bank</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Loan Repayments</h4>
+                <p className="text-xs text-ac-muted">Debit: Loan Payable, Credit: Cash/Bank</p>
               </div>
-              <div className="p-3 bg-slate-800/30 rounded-lg border border-slate-700">
-                <h4 className="text-sm font-medium text-slate-100 mb-1">Utility Bills</h4>
-                <p className="text-xs text-slate-400">Debit: Utility Expense, Credit: Bank Account</p>
+              <div className="p-3 bg-ac-raised rounded-lg border border-ac-border">
+                <h4 className="text-sm font-medium text-ac-text mb-1">Utility Bills</h4>
+                <p className="text-xs text-ac-muted">Debit: Utility Expense, Credit: Bank Account</p>
               </div>
             </div>
           </div>
           
           {/* Action Buttons */}
-          <div className="flex justify-end space-x-3">
+          <div className="flex flex-wrap justify-end gap-3">
             <button
               onClick={() => handleSubmit('draft')}
               disabled={loading}
-              className="flex items-center space-x-2 px-6 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-700 disabled:opacity-50 transition-colors"
+              className="flex items-center space-x-2 px-6 py-3 border border-ac-border text-ac-text rounded-lg hover:bg-ac-raised disabled:opacity-50 transition-colors"
             >
               {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-slate-300"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-ac-border"></div>
                   <span>Saving...</span>
                 </>
               ) : (
@@ -603,11 +603,11 @@ export default function PaymentVoucherPage() {
             <button
               onClick={() => handleSubmit('posted')}
               disabled={loading || !isBalanced}
-              className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="flex items-center space-x-2 px-6 py-3 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-ac-border"></div>
                   <span>Posting...</span>
                 </>
               ) : (

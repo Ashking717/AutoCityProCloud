@@ -130,7 +130,7 @@ export default function PurchasesPortalPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:          isDark ? '#050505'                                                   : '#f3f4f6',
+    pageBg:          'var(--ac-page)',
     // Header
     headerBgFrom:    isDark ? 'var(--autocity-header-from-dark)'                                                   : 'var(--autocity-header-from-light)',
     headerBgVia:     isDark ? 'var(--autocity-header-via-dark)'                                                   : 'var(--autocity-header-via-light)',
@@ -144,21 +144,21 @@ export default function PurchasesPortalPage() {
     csvBtnText:      isDark ? '#ffffff'                                                   : 'var(--autocity-header-text-light)',
     csvBtnHoverBg:   isDark ? 'rgba(255,255,255,0.20)'                                    : 'rgba(0,0,0,0.14)',
     // Mobile header
-    mobileHeaderBg:  isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'           : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHeaderBg:  'var(--ac-panel)',
     mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                                : 'rgba(0,0,0,0.08)',
     mobileHeaderTitle: isDark ? '#ffffff'                                                 : '#111827',
     mobileHeaderSub: isDark ? 'rgba(255,255,255,0.60)'                                   : '#6b7280',
     mobileBtnBg:     isDark ? 'rgba(255,255,255,0.05)'                                   : 'rgba(0,0,0,0.05)',
     mobileBtnText:   isDark ? 'rgba(255,255,255,0.80)'                                   : '#374151',
-    mobileSearchBg:  isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                                : 'rgba(0,0,0,0.12)',
-    mobileSearchText:   isDark ? '#ffffff'                                               : '#111827',
+    mobileSearchBg:  'var(--ac-raised)',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText:   'var(--ac-text)',
     mobileSearchPlaceholder: isDark ? 'rgba(255,255,255,0.70)'                           : '#9ca3af',
     // Desktop search bar
-    searchBg:        isDark ? '#0A0A0A'                                                  : '#ffffff',
-    searchBorder:    isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.10)',
-    searchText:      isDark ? '#ffffff'                                                  : '#111827',
-    searchPlaceholder: isDark ? '#9ca3af'                                                : '#6b7280',
+    searchBg:        'var(--ac-raised)',
+    searchBorder:    'var(--ac-border)',
+    searchText:      'var(--ac-text)',
+    searchPlaceholder: 'var(--ac-muted)',
     filterBtnBg:     isDark ? 'transparent'                                              : 'transparent',
     filterBtnBorder: isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.10)',
     filterBtnText:   isDark ? '#ffffff'                                                  : '#374151',
@@ -171,11 +171,11 @@ export default function PurchasesPortalPage() {
     clearBtnBg:      isDark ? 'var(--autocity-accent-10)'                                     : 'var(--autocity-accent-07)',
     clearBtnBorder:  isDark ? 'var(--autocity-accent-30)'                                     : 'var(--autocity-accent-25)',
     // Stat cards
-    cardBgFrom:      isDark ? '#0A0A0A'                                                  : '#ffffff',
-    cardBgTo:        isDark ? '#050505'                                                  : '#f9fafb',
-    cardBorder:      isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.08)',
-    cardLabel:       isDark ? '#9ca3af'                                                  : '#6b7280',
-    cardValue:       isDark ? '#ffffff'                                                  : '#111827',
+    cardBgFrom:      'var(--ac-panel)',
+    cardBgTo:        'var(--ac-raised)',
+    cardBorder:      'var(--ac-border)',
+    cardLabel:       'var(--ac-muted)',
+    cardValue:       'var(--ac-text)',
     // Quick Actions
     sectionTitle:    isDark ? '#ffffff'                                                  : '#111827',
     sectionSub:      isDark ? '#9ca3af'                                                  : '#6b7280',
@@ -191,14 +191,14 @@ export default function PurchasesPortalPage() {
     // Tables
     tableBgFrom:     isDark ? '#0A0A0A'                                                  : '#ffffff',
     tableBgTo:       isDark ? '#050505'                                                  : '#f9fafb',
-    tableBorder:     isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.08)',
-    tableHeadBg:     isDark ? '#050505'                                                  : '#f3f4f6',
+    tableBorder:     'var(--ac-border)',
+    tableHeadBg:     'var(--ac-raised)',
     tableHeadText:   isDark ? '#9ca3af'                                                  : '#6b7280',
     tableDivider:    isDark ? 'rgba(255,255,255,0.05)'                                   : 'rgba(0,0,0,0.06)',
     tableRowHover:   isDark ? 'rgba(255,255,255,0.02)'                                   : 'rgba(0,0,0,0.02)',
-    tableCellPrimary: isDark ? '#ffffff'                                                 : '#111827',
-    tableCellSecondary: isDark ? '#d1d5db'                                               : '#374151',
-    tableCellMuted:  isDark ? '#9ca3af'                                                  : '#6b7280',
+    tableCellPrimary: 'var(--ac-text)',
+    tableCellSecondary: 'var(--ac-muted)',
+    tableCellMuted:  'var(--ac-muted)',
     emptyIcon:       isDark ? '#4b5563'                                                  : '#d1d5db',
     emptyText:       isDark ? '#9ca3af'                                                  : '#6b7280',
     // Section headings
@@ -214,8 +214,8 @@ export default function PurchasesPortalPage() {
     islandText:      isDark ? '#ffffff'                                                  : '#111827',
     islandDivider:   isDark ? 'rgba(255,255,255,0.20)'                                   : 'rgba(0,0,0,0.12)',
     // Mobile menus / modals
-    modalBg:         isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'                  : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:     isDark ? 'rgba(255,255,255,0.10)'                                   : 'rgba(0,0,0,0.08)',
+    modalBg:         'var(--ac-panel)',
+    modalBorder:     'var(--ac-border)',
     modalTitle:      isDark ? '#ffffff'                                                  : '#111827',
     modalCloseBg:    isDark ? 'rgba(255,255,255,0.05)'                                   : 'rgba(0,0,0,0.05)',
     modalCloseText:  isDark ? '#9ca3af'                                                  : '#6b7280',
@@ -607,7 +607,7 @@ export default function PurchasesPortalPage() {
             >
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                  <ShoppingBag className="h-3 w-3 text-ac-link" />
                   <span className="text-xs font-semibold" style={{ color: th.islandText }}>{stats.totalPurchases}</span>
                 </div>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }} />
@@ -697,7 +697,7 @@ export default function PurchasesPortalPage() {
           <div className="hidden md:block space-y-4 mb-6">
             <div className="flex gap-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-3 h-5 w-5 text-[color:var(--autocity-accent)]" />
+                <Search className="absolute left-3 top-3 h-5 w-5 text-ac-link" />
                 <input type="text" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
                   placeholder="Search purchases, expenses, categories, suppliers..."
                   className="w-full pl-10 pr-4 py-2 rounded-lg focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent transition-colors duration-500"
@@ -775,7 +775,7 @@ export default function PurchasesPortalPage() {
                       Clear
                     </button>
                     <button onClick={() => setShowFilters(false)}
-                      className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold active:scale-95 transition-all"
+                      className="flex-1 px-4 py-3 bg-ac-action rounded-xl text-ac-on-accent font-semibold active:scale-95 transition-all"
                     >
                       Apply
                     </button>
@@ -836,7 +836,7 @@ export default function PurchasesPortalPage() {
                         <span className="hidden md:inline">{action.title}</span>
                       </h3>
                       <p className="text-[10px] md:text-xs line-clamp-2 mb-2 md:mb-3" style={{ color: th.actionCardDesc }}>{action.description}</p>
-                      <div className="flex items-center text-[color:var(--autocity-accent)] group-hover:text-[color:var(--autocity-accent-strong)] transition-colors">
+                      <div className="flex items-center text-ac-link group-hover:text-[color:var(--autocity-accent-strong)] transition-colors">
                         <span className="text-xs font-medium">Go</span>
                         <ArrowRight className="h-3 w-3 ml-1" />
                       </div>
@@ -856,7 +856,7 @@ export default function PurchasesPortalPage() {
                   Move quantity from one shelf, store, or warehouse to another without changing total stock.
                 </p>
               </div>
-              <Package className="h-6 w-6 text-[color:var(--autocity-accent)]" />
+              <Package className="h-6 w-6 text-ac-link" />
             </div>
 
             <div className="rounded-2xl shadow-xl p-4 md:p-5 transition-colors duration-500"
@@ -907,7 +907,7 @@ export default function PurchasesPortalPage() {
                             <button
                               type="button"
                               onClick={() => setTransferItems([])}
-                              className="text-xs font-medium text-[color:var(--autocity-accent)]"
+                              className="text-xs font-medium text-ac-link"
                             >
                               Clear all
                             </button>
@@ -964,7 +964,7 @@ export default function PurchasesPortalPage() {
                         </div>
                       )}
                       <div className="relative">
-                        <Search className="absolute left-3 top-3 h-4 w-4 text-[color:var(--autocity-accent)]" />
+                        <Search className="absolute left-3 top-3 h-4 w-4 text-ac-link" />
                         <input
                           id="transfer-product-search"
                           type="text"
@@ -1176,7 +1176,7 @@ export default function PurchasesPortalPage() {
                 />
                 <button
                   onClick={createStockLocation}
-                  className="px-4 py-2 rounded-lg active:scale-95 transition-all text-[color:var(--autocity-accent)]"
+                  className="px-4 py-2 rounded-lg active:scale-95 transition-all text-ac-link"
                   style={{ background: th.clearBtnBg, border: `1px solid ${th.clearBtnBorder}` }}
                 >
                   Add Location
@@ -1190,7 +1190,7 @@ export default function PurchasesPortalPage() {
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-4">
               <div>
                 <h2 className="text-lg md:text-xl font-bold flex items-center gap-2" style={{ color: th.sectionTitle }}>
-                  <Barcode className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                  <Barcode className="h-5 w-5 text-ac-link" />
                   Barcode Printing
                 </h2>
                 <p className="text-xs md:text-sm mt-1" style={{ color: th.sectionSub }}>
@@ -1199,7 +1199,7 @@ export default function PurchasesPortalPage() {
               </div>
               <button
                 onClick={() => router.push("/autocityPro/products")}
-                className="w-fit px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-[color:var(--autocity-accent)] active:scale-95 transition-all"
+                className="w-fit px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-ac-link active:scale-95 transition-all"
                 style={{ background: th.clearBtnBg, border: `1px solid ${th.clearBtnBorder}` }}
               >
                 Manage Products
@@ -1229,7 +1229,7 @@ export default function PurchasesPortalPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 mb-4">
                 <div className="relative">
-                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-[color:var(--autocity-accent)]" />
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-link" />
                   <input
                     type="text"
                     value={barcodeSearchTerm}
@@ -1298,7 +1298,7 @@ export default function PurchasesPortalPage() {
                         <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                           <div className="flex items-center gap-2 rounded-lg px-3 py-2 min-w-0"
                             style={{ background: th.selectBg, border: `1px solid ${th.selectBorder}` }}>
-                            <QrCode className="h-4 w-4 flex-shrink-0 text-[color:var(--autocity-accent)]" />
+                            <QrCode className="h-4 w-4 flex-shrink-0 text-ac-link" />
                             <span className="truncate font-mono text-xs" style={{ color: ready ? th.tableCellPrimary : th.mobileCardLabel }}>
                               {barcodeText}
                             </span>
@@ -1340,7 +1340,7 @@ export default function PurchasesPortalPage() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg md:text-xl font-bold" style={{ color: th.sectionTitle }}>Recent Categories</h2>
               <button onClick={() => router.push('/autocityPro/categories/new')}
-                className="flex items-center space-x-2 active:scale-95 transition-all text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)]"
+                className="flex items-center space-x-2 active:scale-95 transition-all text-ac-link hover:text-[color:var(--autocity-accent-strong)]"
               >
                 <PlusCircle className="h-4 w-4" /><span className="text-sm">Add New</span>
               </button>
@@ -1386,7 +1386,7 @@ export default function PurchasesPortalPage() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg md:text-xl font-bold" style={{ color: th.sectionTitle }}>Top Suppliers</h2>
               <button onClick={() => router.push('/autocityPro/suppliers/new')}
-                className="flex items-center space-x-2 active:scale-95 transition-all text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)]"
+                className="flex items-center space-x-2 active:scale-95 transition-all text-ac-link hover:text-[color:var(--autocity-accent-strong)]"
               >
                 <PlusCircle className="h-4 w-4" /><span className="text-sm">Add New</span>
               </button>
@@ -1457,7 +1457,7 @@ export default function PurchasesPortalPage() {
                         <p className="text-sm font-medium capitalize" style={{ color: th.tableCellPrimary }}>{trans.type}</p>
                         <p className="text-xs" style={{ color: th.mobileCardLabel }}>{trans.vendor || trans.category}</p>
                       </div>
-                      <span className="text-sm font-bold text-[color:var(--autocity-accent)]">{formatCompactCurrency(trans.amount)}</span>
+                      <span className="text-sm font-bold text-ac-link">{formatCompactCurrency(trans.amount)}</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs" style={{ color: th.mobileCardLabel }}>
                       <span>{trans.date}</span><span>•</span><span className="capitalize">{trans.status}</span>
@@ -1494,7 +1494,7 @@ export default function PurchasesPortalPage() {
                 setShowMobileMenu(false);
                 setTimeout(() => document.getElementById("barcode-printing")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
               }}
-                className="w-full p-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-2xl text-white font-semibold transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-action rounded-2xl text-ac-on-accent font-semibold transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Barcode Printing</span>
                 <Barcode className="h-5 w-5" />

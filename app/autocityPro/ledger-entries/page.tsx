@@ -392,21 +392,21 @@ export default function LedgerEntriesPage() {
 
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505] text-white">
+      <div className="min-h-screen bg-ac-page text-ac-text">
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Receipt className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">
+                  <Receipt className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">
                     {statistics.entriesCount} entries
                   </span>
                 </div>
-                <div className="h-3 w-px bg-white/20"></div>
+                <div className="h-3 w-px bg-ac-border"></div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-green-400 text-xs font-medium">
+                  <span className="text-ac-positive text-xs font-medium">
                     {statistics.totalDebit.toFixed(0)}
                   </span>
                 </div>
@@ -416,35 +416,35 @@ export default function LedgerEntriesPage() {
         )}
 
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={() => router.back()}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-bold text-white">
+                  <h1 className="text-xl font-bold text-ac-text">
                     Ledger Entries
                   </h1>
-                  <p className="text-xs text-white/60">
+                  <p className="text-xs text-ac-muted">
                     {statistics.entriesCount} entries
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <button aria-label="Show filters"
                   onClick={() => setShowFilters(true)}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <Filter className="h-4 w-4" />
                 </button>
-                <button
+                <button aria-label="More actions"
                   onClick={() => setShowMobileMenu(true)}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -452,30 +452,30 @@ export default function LedgerEntriesPage() {
             </div>
 
             <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/70" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                 placeholder="Search entries..."
-                className="w-full pl-10 pr-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-white/70 text-sm focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-xl text-ac-text placeholder-ac-muted text-sm focus:ring-2 focus:ring-ac-link focus:border-transparent"
               />
             </div>
           </div>
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border-b border-white/5 shadow-lg">
+        <div className="hidden md:block py-12 bg-gradient-to-br from-[var(--autocity-header-from-light)] dark:from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-light)] dark:via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-light)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg">
           <div className="px-8">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-3">
-                <Receipt className="h-8 w-8 text-white" />
+                <Receipt className="h-8 w-8 text-ac-text" />
                 <div>
-                  <h1 className="text-3xl font-bold text-white">
+                  <h1 className="text-3xl font-bold text-ac-text">
                     Ledger Entries
                   </h1>
-                  <p className="text-white/80 mt-1">
+                  <p className="text-ac-muted mt-1">
                     All accounting transactions
                   </p>
                 </div>
@@ -483,14 +483,14 @@ export default function LedgerEntriesPage() {
               <div className="flex space-x-3">
                 <button
                   onClick={downloadCSV}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/20 transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text rounded-lg hover:bg-ac-panel transition-all group"
                 >
                   <FileDown className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   <span>Export CSV</span>
                 </button>
                 <button
                   onClick={() => resetAndFetch()}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/20 transition-all group"
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-raised backdrop-blur-sm border border-ac-border text-ac-text rounded-lg hover:bg-ac-panel transition-all group"
                 >
                   <RefreshCw className="h-4 w-4 group-hover:scale-110 transition-transform" />
                   <span>Refresh</span>
@@ -503,64 +503,64 @@ export default function LedgerEntriesPage() {
         <div className="px-4 md:px-8 pt-[180px] md:pt-6 pb-6">
           {/* Statistics Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6">
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 md:p-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 md:p-6">
               <div className="flex items-center justify-between mb-2">
-                <div className="p-2 bg-blue-900/20 rounded-xl">
-                  <Receipt className="h-4 w-4 md:h-5 md:w-5 text-blue-400" />
+                <div className="p-2 bg-blue-500/10 rounded-xl">
+                  <Receipt className="h-4 w-4 md:h-5 md:w-5 text-ac-info" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Entries</p>
-              <p className="text-lg md:text-2xl font-bold text-white">
+              <p className="text-xs text-ac-muted mb-1">Total Entries</p>
+              <p className="text-lg md:text-2xl font-bold text-ac-text">
                 {statistics.entriesCount}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 md:p-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 md:p-6">
               <div className="flex items-center justify-between mb-2">
-                <div className="p-2 bg-green-900/20 rounded-xl">
-                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-green-400" />
+                <div className="p-2 bg-green-500/10 rounded-xl">
+                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-ac-positive" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Debit</p>
-              <p className="text-lg md:text-2xl font-bold text-green-400 truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Debit</p>
+              <p className="text-lg md:text-2xl font-bold text-ac-positive truncate">
                 QAR {statistics.totalDebit.toFixed(2)}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 md:p-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 md:p-6">
               <div className="flex items-center justify-between mb-2">
-                <div className="p-2 bg-red-900/20 rounded-xl">
-                  <TrendingDown className="h-4 w-4 md:h-5 md:w-5 text-red-400" />
+                <div className="p-2 bg-red-500/10 rounded-xl">
+                  <TrendingDown className="h-4 w-4 md:h-5 md:w-5 text-ac-negative" />
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Total Credit</p>
-              <p className="text-lg md:text-2xl font-bold text-red-400 truncate">
+              <p className="text-xs text-ac-muted mb-1">Total Credit</p>
+              <p className="text-lg md:text-2xl font-bold text-ac-negative truncate">
                 QAR {statistics.totalCredit.toFixed(2)}
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-4 md:p-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-4 md:p-6">
               <div className="flex items-center justify-between mb-2">
                 <div
                   className={`p-2 rounded-xl ${
                     Math.abs(statistics.difference) < 0.01
-                      ? "bg-green-900/20"
-                      : "bg-orange-900/20"
+                      ? "bg-green-500/10"
+                      : "bg-orange-500/10"
                   }`}
                 >
                   {Math.abs(statistics.difference) < 0.01 ? (
-                    <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-green-400" />
+                    <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-ac-positive" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 md:h-5 md:w-5 text-orange-400" />
+                    <AlertCircle className="h-4 w-4 md:h-5 md:w-5 text-ac-warning" />
                   )}
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mb-1">Difference</p>
+              <p className="text-xs text-ac-muted mb-1">Difference</p>
               <p
                 className={`text-lg md:text-2xl font-bold truncate ${
                   Math.abs(statistics.difference) < 0.01
-                    ? "text-green-400"
-                    : "text-orange-400"
+                    ? "text-ac-positive"
+                    : "text-ac-warning"
                 }`}
               >
                 QAR {Math.abs(statistics.difference).toFixed(2)}
@@ -569,17 +569,17 @@ export default function LedgerEntriesPage() {
           </div>
 
           {/* Desktop Filters */}
-          <div className="hidden md:block bg-slate-800 border border-slate-700 rounded-2xl shadow p-6 mb-6">
+          <div className="hidden md:block bg-ac-raised border border-ac-border rounded-2xl shadow p-6 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               <div className="relative">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-ac-muted" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder="Search..."
-                  className="w-full pl-10 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-400"
+                  className="w-full pl-10 pr-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text placeholder-ac-muted"
                 />
               </div>
 
@@ -587,7 +587,7 @@ export default function LedgerEntriesPage() {
                 <select
                   value={voucherTypeFilter}
                   onChange={(e) => handleVoucherTypeChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 >
                   {voucherTypes.map((type) => (
                     <option key={type.value} value={type.value}>
@@ -601,7 +601,7 @@ export default function LedgerEntriesPage() {
                 <select
                   value={referenceTypeFilter}
                   onChange={(e) => handleReferenceTypeChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 >
                   {referenceTypes.map((type) => (
                     <option key={type.value} value={type.value}>
@@ -616,7 +616,7 @@ export default function LedgerEntriesPage() {
                   type="date"
                   value={dateRange.fromDate}
                   onChange={(e) => handleFromDateChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 />
               </div>
 
@@ -625,7 +625,7 @@ export default function LedgerEntriesPage() {
                   type="date"
                   value={dateRange.toDate}
                   onChange={(e) => handleToDateChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 />
               </div>
             </div>
@@ -633,14 +633,14 @@ export default function LedgerEntriesPage() {
             <div className="flex gap-3 mt-4">
               <button
                 onClick={handleSearch}
-                className="flex-1 px-4 py-2 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-all flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-2"
               >
                 <Search className="h-4 w-4" />
                 <span>Search</span>
               </button>
               <button
                 onClick={clearFilters}
-                className="px-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white hover:bg-slate-800 transition-all"
+                className="px-4 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text hover:bg-ac-raised transition-all"
               >
                 Clear
               </button>
@@ -650,15 +650,15 @@ export default function LedgerEntriesPage() {
           {/* Entries List */}
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--autocity-accent)]"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ac-link"></div>
             </div>
           ) : entries.length === 0 ? (
-            <div className="bg-gradient-to-br from-[#0A0A0A] to-[#050505] border border-white/10 rounded-2xl p-8 text-center">
-              <Receipt className="h-12 w-12 mx-auto mb-4 text-slate-600" />
-              <p className="text-slate-400 text-lg font-medium">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-8 text-center">
+              <Receipt className="h-12 w-12 mx-auto mb-4 text-ac-muted" />
+              <p className="text-ac-muted text-lg font-medium">
                 No entries found
               </p>
-              <p className="text-slate-500 text-sm mt-1">
+              <p className="text-ac-muted text-sm mt-1">
                 Try adjusting your filters
               </p>
             </div>
@@ -669,70 +669,70 @@ export default function LedgerEntriesPage() {
                 {entries.map((entry) => (
                   <div
                     key={entry._id}
-                    className="bg-gradient-to-br from-[#0A0A0A] to-slate-900 border border-white/10 rounded-xl p-4"
+                    className="bg-ac-panel border border-ac-border rounded-xl p-4"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <div
                           className={`p-2 rounded-xl ${
                             entry.voucherType === "payment"
-                              ? "bg-red-900/20"
+                              ? "bg-red-500/10"
                               : entry.voucherType === "receipt"
-                              ? "bg-green-900/20"
-                              : "bg-blue-900/20"
+                              ? "bg-green-500/10"
+                              : "bg-blue-500/10"
                           }`}
                         >
                           {getVoucherTypeIcon(entry.voucherType)}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-white">
+                          <p className="text-sm font-bold text-ac-text">
                             {entry.voucherNumber}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-ac-muted">
                             {new Date(entry.date).toLocaleDateString()}
                           </p>
                         </div>
                       </div>
                       {entry.isReversal && (
-                        <span className="px-2 py-1 text-xs font-semibold rounded-full bg-orange-900/30 text-orange-400">
+                        <span className="px-2 py-1 text-xs font-semibold rounded-full bg-orange-500/10 text-ac-warning">
                           Reversal
                         </span>
                       )}
                     </div>
 
                     <div className="mb-3">
-                      <p className="text-xs text-slate-500 mb-1">Account</p>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-xs text-ac-muted mb-1">Account</p>
+                      <p className="text-sm font-semibold text-ac-text">
                         {entry.accountName}
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-ac-muted">
                         {entry.accountNumber}
                       </p>
                     </div>
 
                     <div className="mb-3">
-                      <p className="text-xs text-slate-500 mb-1">Narration</p>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-xs text-ac-muted mb-1">Narration</p>
+                      <p className="text-sm text-ac-text">
                         {entry.narration}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/5">
+                    <div className="grid grid-cols-2 gap-3 pt-3 border-t border-ac-border">
                       <div>
-                        <span className="text-[10px] text-slate-500 uppercase">
+                        <span className="text-[10px] text-ac-muted uppercase">
                           Debit
                         </span>
-                        <p className="text-sm font-semibold text-green-400">
+                        <p className="text-sm font-semibold text-ac-positive">
                           {entry.debit > 0
                             ? `QAR ${entry.debit.toFixed(2)}`
                             : "-"}
                         </p>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 uppercase">
+                        <span className="text-[10px] text-ac-muted uppercase">
                           Credit
                         </span>
-                        <p className="text-sm font-semibold text-red-400">
+                        <p className="text-sm font-semibold text-ac-negative">
                           {entry.credit > 0
                             ? `QAR ${entry.credit.toFixed(2)}`
                             : "-"}
@@ -741,8 +741,8 @@ export default function LedgerEntriesPage() {
                     </div>
 
                     {entry.referenceType && (
-                      <div className="mt-3 pt-3 border-t border-white/5">
-                        <p className="text-xs text-slate-500">
+                      <div className="mt-3 pt-3 border-t border-ac-border">
+                        <p className="text-xs text-ac-muted">
                           Reference: {entry.referenceType}
                           {entry.referenceNumber &&
                             ` - ${entry.referenceNumber}`}
@@ -754,40 +754,40 @@ export default function LedgerEntriesPage() {
               </div>
 
               {/* Desktop Table */}
-              <div className="hidden md:block bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden">
-                <table className="min-w-full divide-y divide-slate-700">
-                  <thead className="bg-slate-900">
+              <div className="hidden md:block bg-ac-raised border border-ac-border rounded-2xl shadow-xl overflow-hidden">
+                <table className="min-w-full divide-y divide-ac-border">
+                  <thead className="bg-ac-panel">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase">
                         Date
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase">
                         Voucher
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase">
                         Account
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase">
                         Narration
                       </th>
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-right text-xs font-semibold text-ac-text uppercase">
                         Debit
                       </th>
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-right text-xs font-semibold text-ac-text uppercase">
                         Credit
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300 uppercase">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-ac-text uppercase">
                         Reference
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-700">
+                  <tbody className="divide-y divide-ac-border">
                     {entries.map((entry) => (
                       <tr
                         key={entry._id}
-                        className="hover:bg-slate-700/50 transition-colors"
+                        className="hover:bg-ac-raised transition-colors"
                       >
-                        <td className="px-6 py-4 text-sm text-slate-300">
+                        <td className="px-6 py-4 text-sm text-ac-text">
                           {new Date(entry.date).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4">
@@ -795,19 +795,19 @@ export default function LedgerEntriesPage() {
                             <span
                               className={`px-3 py-1 text-xs font-semibold rounded-full capitalize ${
                                 entry.voucherType === "payment"
-                                  ? "bg-red-900/30 text-red-400"
+                                  ? "bg-red-500/10 text-ac-negative"
                                   : entry.voucherType === "receipt"
-                                  ? "bg-green-900/30 text-green-400"
-                                  : "bg-blue-900/30 text-blue-400"
+                                  ? "bg-green-500/10 text-ac-positive"
+                                  : "bg-blue-500/10 text-ac-info"
                               }`}
                             >
                               {entry.voucherType}
                             </span>
-                            <span className="text-sm font-medium text-[color:var(--autocity-accent)]">
+                            <span className="text-sm font-medium text-ac-link">
                               {entry.voucherNumber}
                             </span>
                             {entry.isReversal && (
-                              <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-orange-900/30 text-orange-400">
+                              <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-orange-500/10 text-ac-warning">
                                 Rev
                               </span>
                             )}
@@ -815,31 +815,31 @@ export default function LedgerEntriesPage() {
                         </td>
                         <td className="px-6 py-4">
                           <div>
-                            <p className="text-sm font-medium text-white">
+                            <p className="text-sm font-medium text-ac-text">
                               {entry.accountName}
                             </p>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-ac-muted">
                               {entry.accountNumber}
                             </p>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-sm text-slate-300 max-w-xs truncate">
+                        <td className="px-6 py-4 text-sm text-ac-text max-w-xs truncate">
                           {entry.narration}
                         </td>
-                        <td className="px-6 py-4 text-sm text-right font-semibold text-green-400">
+                        <td className="px-6 py-4 text-sm text-right font-semibold text-ac-positive">
                           {entry.debit > 0
                             ? `QAR ${entry.debit.toFixed(2)}`
                             : "-"}
                         </td>
-                        <td className="px-6 py-4 text-sm text-right font-semibold text-red-400">
+                        <td className="px-6 py-4 text-sm text-right font-semibold text-ac-negative">
                           {entry.credit > 0
                             ? `QAR ${entry.credit.toFixed(2)}`
                             : "-"}
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-400">
+                        <td className="px-6 py-4 text-xs text-ac-muted">
                           {entry.referenceType || "-"}
                           {entry.referenceNumber && (
-                            <span className="block text-[color:var(--autocity-accent)]">
+                            <span className="block text-ac-link">
                               {entry.referenceNumber}
                             </span>
                           )}
@@ -854,23 +854,23 @@ export default function LedgerEntriesPage() {
               <div ref={observerTarget} className="py-12 min-h-[100px]">
                 {loadingMore && (
                   <div className="flex flex-col items-center justify-center gap-3">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[color:var(--autocity-accent)]"></div>
-                    <p className="text-sm text-slate-400">Loading more entries...</p>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ac-link"></div>
+                    <p className="text-sm text-ac-muted">Loading more entries...</p>
                   </div>
                 )}
                 {!hasMore && entries.length > 0 && (
                   <div className="text-center">
-                    <p className="text-slate-500 text-lg">
+                    <p className="text-ac-muted text-lg">
                       ✓ All entries loaded
                     </p>
-                    <p className="text-slate-600 text-sm mt-1">
+                    <p className="text-ac-muted text-sm mt-1">
                       Showing all {entries.length} of {statistics.entriesCount} entries
                     </p>
                   </div>
                 )}
                 {hasMore && !loadingMore && entries.length > 0 && (
                   <div className="text-center">
-                    <p className="text-slate-600 text-sm">
+                    <p className="text-ac-muted text-sm">
                       Scroll down to load more...
                     </p>
                   </div>
@@ -887,26 +887,26 @@ export default function LedgerEntriesPage() {
       {/* Mobile Filter Modal */}
       {showFilters && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto bg-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Filters</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Filters</h2>
+              <button aria-label="Close"
                 onClick={() => setShowFilters(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="space-y-4">
               <div>
-                <label htmlFor="filter-voucher-type" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="filter-voucher-type" className="block text-sm font-medium text-ac-text mb-2">
                   Voucher Type
                 </label>
                 <select
                   id="filter-voucher-type"
                   value={voucherTypeFilter}
                   onChange={(e) => handleVoucherTypeChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 >
                   {voucherTypes.map((type) => (
                     <option key={type.value} value={type.value}>
@@ -917,14 +917,14 @@ export default function LedgerEntriesPage() {
               </div>
 
               <div>
-                <label htmlFor="filter-reference-type" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="filter-reference-type" className="block text-sm font-medium text-ac-text mb-2">
                   Reference Type
                 </label>
                 <select
                   id="filter-reference-type"
                   value={referenceTypeFilter}
                   onChange={(e) => handleReferenceTypeChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 >
                   {referenceTypes.map((type) => (
                     <option key={type.value} value={type.value}>
@@ -935,7 +935,7 @@ export default function LedgerEntriesPage() {
               </div>
 
               <div>
-                <label htmlFor="filter-from-date" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="filter-from-date" className="block text-sm font-medium text-ac-text mb-2">
                   From Date
                 </label>
                 <input
@@ -943,12 +943,12 @@ export default function LedgerEntriesPage() {
                   type="date"
                   value={dateRange.fromDate}
                   onChange={(e) => handleFromDateChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 />
               </div>
 
               <div>
-                <label htmlFor="filter-to-date" className="block text-sm font-medium text-gray-300 mb-2">
+                <label htmlFor="filter-to-date" className="block text-sm font-medium text-ac-text mb-2">
                   To Date
                 </label>
                 <input
@@ -956,7 +956,7 @@ export default function LedgerEntriesPage() {
                   type="date"
                   value={dateRange.toDate}
                   onChange={(e) => handleToDateChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/10 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-ac-panel border border-ac-border rounded-lg text-ac-text"
                 />
               </div>
 
@@ -966,7 +966,7 @@ export default function LedgerEntriesPage() {
                     clearFilters();
                     setShowFilters(false);
                   }}
-                  className="flex-1 px-4 py-3 bg-[#0A0A0A] border border-white/10 rounded-lg text-gray-300 hover:text-white transition-colors active:scale-95"
+                  className="flex-1 px-4 py-3 bg-ac-panel border border-ac-border rounded-lg text-ac-text hover:text-ac-text transition-colors active:scale-95"
                 >
                   Clear
                 </button>
@@ -975,7 +975,7 @@ export default function LedgerEntriesPage() {
                     setShowFilters(false);
                     handleSearch();
                   }}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg text-white font-semibold active:scale-95 transition-all"
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-lg text-ac-on-accent font-semibold active:scale-95 transition-all"
                 >
                   Apply
                 </button>
@@ -988,12 +988,12 @@ export default function LedgerEntriesPage() {
       {/* Mobile Action Menu */}
       {showMobileMenu && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-[#0A0A0A] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto bg-ac-panel rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Actions</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Actions</h2>
+              <button aria-label="Close"
                 onClick={() => setShowMobileMenu(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-panel active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1004,7 +1004,7 @@ export default function LedgerEntriesPage() {
                   downloadCSV();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Export CSV</span>
                 <FileDown className="h-5 w-5" />
@@ -1015,7 +1015,7 @@ export default function LedgerEntriesPage() {
                   setShowMobileMenu(false);
                   toast.success("Entries refreshed");
                 }}
-                className="w-full p-4 bg-[#0A0A0A] border border-white/10 rounded-xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-95"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-95"
               >
                 <span>Refresh Data</span>
                 <RefreshCw className="h-5 w-5" />

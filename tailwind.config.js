@@ -17,6 +17,21 @@ module.exports = {
     },
     extend: {
       colors: {
+        ac: {
+          "page": "var(--ac-page)",
+          "panel": "var(--ac-panel)",
+          "raised": "var(--ac-raised)",
+          "text": "var(--ac-text)",
+          "muted": "var(--ac-muted)",
+          "border": "var(--ac-border)",
+          "action": "var(--ac-action)",
+          "on-accent": "var(--ac-on-accent)",
+          "link": "var(--ac-link)",
+          "positive": "var(--ac-positive)",
+          "negative": "var(--ac-negative)",
+          "info": "var(--ac-info)",
+          "warning": "var(--ac-warning)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

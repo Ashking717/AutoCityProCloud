@@ -65,7 +65,7 @@ export default function LedgersPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? "#050505"                                               : "#f3f4f6",
+    pageBg: 'var(--ac-page)',
     headerBgFrom:       isDark ? "var(--autocity-header-from-dark)"                                               : "var(--autocity-header-from-light)",
     headerBgVia:        isDark ? "var(--autocity-header-via-dark)"                                               : "var(--autocity-header-via-light)",
     headerBgTo:         isDark ? "var(--autocity-header-to-dark)"                                               : "var(--autocity-header-to-light)",
@@ -74,49 +74,49 @@ export default function LedgersPage() {
     headerSub:          isDark ? "rgba(255,255,255,0.80)"                                : "var(--autocity-header-sub-light)",
     headerBtnBg:        isDark ? "#ffffff"                                               : "var(--autocity-header-text-light)",
     headerBtnText:      isDark ? "var(--autocity-accent)"                                               : "#ffffff",
-    mobileHeaderBg:     isDark ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"      : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    mobileHeaderBorder: isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    mobileHeaderTitle:  isDark ? "#ffffff"                                               : "#111827",
-    mobileHeaderSub:    isDark ? "rgba(255,255,255,0.60)"                                : "#6b7280",
-    mobileBtnBg:        isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.05)",
-    mobileBtnText:      isDark ? "rgba(255,255,255,0.80)"                               : "#374151",
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     mobileSearchBg:     isDark ? "rgba(255,255,255,0.08)"                               : "#ffffff",
-    mobileSearchBorder: isDark ? "rgba(255,255,255,0.12)"                               : "rgba(0,0,0,0.12)",
-    mobileSearchText:   isDark ? "#ffffff"                                               : "#111827",
-    filterPanelBg:      isDark ? "#0A0A0A"                                               : "#ffffff",
-    filterPanelBorder:  isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    filterInputBg:      isDark ? "#111111"                                               : "#ffffff",
-    filterInputBorder:  isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.10)",
-    filterInputText:    isDark ? "#ffffff"                                               : "#111827",
-    filterIcon:         isDark ? "#6b7280"                                               : "#9ca3af",
-    cardBg:             isDark ? "#0A0A0A"                                               : "#ffffff",
-    cardBorder:         isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText: 'var(--ac-text)',
+    filterPanelBg: 'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterInputBg: 'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
+    filterIcon: 'var(--ac-muted)',
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
     cardHoverBorder:    isDark ? "var(--autocity-accent-30)"                                  : "var(--autocity-accent-40)",
-    cardTitle:          isDark ? "#ffffff"                                               : "#111827",
-    cardSubtext:        isDark ? "#9ca3af"                                               : "#6b7280",
-    cardMuted:          isDark ? "#6b7280"                                               : "#9ca3af",
-    innerBg:            isDark ? "#111111"                                               : "#f3f4f6",
-    innerBorder:        isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
+    cardTitle: 'var(--ac-text)',
+    cardSubtext: 'var(--ac-muted)',
+    cardMuted: 'var(--ac-muted)',
+    innerBg: 'var(--ac-raised)',
+    innerBorder: 'var(--ac-border)',
     summaryCardBg:      isDark ? "#111111"                                               : "#f9fafb",
-    summaryCardBorder:  isDark ? "rgba(255,255,255,0.08)"                               : "rgba(0,0,0,0.08)",
+    summaryCardBorder: 'var(--ac-border)',
     tableHeaderBg:      isDark ? "#111111"                                               : "#f9fafb",
     tableHeaderText:    isDark ? "#9ca3af"                                               : "#6b7280",
-    tableRowHover:      isDark ? "rgba(255,255,255,0.02)"                               : "rgba(0,0,0,0.02)",
-    tableBorder:        isDark ? "rgba(255,255,255,0.04)"                               : "rgba(0,0,0,0.06)",
+    tableRowHover: 'var(--ac-raised)',
+    tableBorder: 'var(--ac-border)',
     actionBtnBg:        isDark ? "#111111"                                               : "#f3f4f6",
-    actionBtnBorder:    isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.08)",
-    actionBtnText:      isDark ? "#9ca3af"                                               : "#6b7280",
-    emptyIcon:          isDark ? "#374151"                                               : "#d1d5db",
-    emptyText:          isDark ? "#9ca3af"                                               : "#6b7280",
+    actionBtnBorder: 'var(--ac-border)',
+    actionBtnText: 'var(--ac-muted)',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     modalBg:            isDark ? "linear-gradient(180deg,#0A0A0A,#050505)"              : "linear-gradient(180deg,#ffffff,#f9fafb)",
-    modalBorder:        isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.08)",
-    modalTitle:         isDark ? "#ffffff"                                               : "#111827",
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:       isDark ? "rgba(255,255,255,0.05)"                               : "rgba(0,0,0,0.05)",
-    modalCloseText:     isDark ? "#9ca3af"                                               : "#6b7280",
+    modalCloseText: 'var(--ac-muted)',
     modalSelectBg:      isDark ? "#111111"                                               : "#ffffff",
-    modalSelectBorder:  isDark ? "rgba(255,255,255,0.10)"                               : "rgba(0,0,0,0.10)",
-    modalSelectText:    isDark ? "#ffffff"                                               : "#111827",
-    modalLabel:         isDark ? "#d1d5db"                                               : "#374151",
+    modalSelectBorder: 'var(--ac-border)',
+    modalSelectText: 'var(--ac-text)',
+    modalLabel: 'var(--ac-text)',
   };
 
   const selectStyle = { background: th.filterInputBg, border: `1px solid ${th.filterInputBorder}`, color: th.filterInputText };
@@ -202,11 +202,11 @@ setLedgerSummary({
 
   const getTypeBadge = (type: string) => {
     const map: Record<string, string> = {
-      asset:     isDark ? "bg-green-500/20 text-green-300 border-green-500/30"    : "bg-green-50 text-green-700 border-green-200",
-      liability: isDark ? "bg-red-500/20 text-red-300 border-red-500/30"          : "bg-red-50 text-red-700 border-red-200",
-      equity:    isDark ? "bg-purple-500/20 text-purple-300 border-purple-500/30" : "bg-purple-50 text-purple-700 border-purple-200",
-      revenue:   isDark ? "bg-blue-500/20 text-blue-300 border-blue-500/30"       : "bg-blue-50 text-blue-700 border-blue-200",
-      expense:   isDark ? "bg-orange-500/20 text-orange-300 border-orange-500/30" : "bg-orange-50 text-orange-700 border-orange-200",
+      asset:     isDark ? "bg-green-500/20 text-ac-positive border-green-500/30"    : "bg-green-50 text-green-700 border-green-200",
+      liability: isDark ? "bg-red-500/20 text-ac-negative border-red-500/30"          : "bg-red-50 text-red-700 border-red-200",
+      equity:    isDark ? "bg-purple-500/20 text-ac-info border-purple-500/30" : "bg-purple-50 text-purple-700 border-purple-200",
+      revenue:   isDark ? "bg-blue-500/20 text-ac-info border-blue-500/30"       : "bg-blue-50 text-blue-700 border-blue-200",
+      expense:   isDark ? "bg-orange-500/20 text-ac-warning border-orange-500/30" : "bg-orange-50 text-orange-700 border-orange-200",
     };
     return map[type] || (isDark ? "bg-gray-500/20 text-gray-300" : "bg-gray-100 text-gray-600");
   };
@@ -237,14 +237,14 @@ const fmt = (n: any) =>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 {view !== "accounts" && (
-                  <button onClick={() => setView("accounts")} className="p-2 rounded-xl active:scale-95"
+                  <button aria-label="Back to accounts" onClick={() => setView("accounts")} className="p-2 rounded-xl active:scale-95"
                     style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                 )}
                 <div>
                   <h1 className="text-xl font-bold flex items-center gap-2" style={{ color: th.mobileHeaderTitle }}>
-                    <BookOpen className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                    <BookOpen className="h-5 w-5 text-ac-link" />
                     {view === "accounts" ? "Ledgers" : view === "ledger" ? selectedAccount?.name : "Trial Balance"}
                   </h1>
                   <p className="text-xs flex items-center gap-1" style={{ color: th.mobileHeaderSub }}>
@@ -256,13 +256,13 @@ const fmt = (n: any) =>
               <div className="flex gap-2">
                 {view === "accounts" && (
                   <>
-                    <button onClick={() => setShowMobileFilters(true)} className="p-2 rounded-xl active:scale-95"
+                    <button aria-label="Show filters" onClick={() => setShowMobileFilters(true)} className="p-2 rounded-xl active:scale-95"
                       style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                       <Filter className="h-4 w-4" />
                     </button>
                     <button onClick={() => { setView("trialBalance"); fetchTrialBalance(); }}
                       className="flex items-center gap-1 px-3 py-2 text-white rounded-lg text-xs font-semibold"
-                      style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                      style={{ background: "var(--ac-action)" }}>
                       <BarChart3 className="h-3 w-3" />TB
                     </button>
                   </>
@@ -285,7 +285,7 @@ const fmt = (n: any) =>
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-4">
                 {view !== "accounts" && (
-                  <button onClick={() => setView("accounts")} className="p-2 rounded-lg"
+                  <button aria-label="Back to accounts" onClick={() => setView("accounts")} className="p-2 rounded-lg"
                     style={{ background: "rgba(255,255,255,0.10)", color: th.headerTitle }}>
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -355,7 +355,7 @@ const fmt = (n: any) =>
                     ))}
                   </select>
                   <button onClick={fetchAccounts} className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm"
-                    style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))", color: "#ffffff" }}>
+                    style={{ background: "var(--ac-action)", color: "#ffffff" }}>
                     <RefreshCw className="h-4 w-4" />Refresh
                   </button>
                 </div>
@@ -364,7 +364,7 @@ const fmt = (n: any) =>
               {/* Accounts Grid */}
               {loading ? (
                 <div className="text-center py-16">
-                  <RefreshCw className="h-10 w-10 mx-auto animate-spin text-[color:var(--autocity-accent)] mb-4" />
+                  <RefreshCw className="h-10 w-10 mx-auto animate-spin text-ac-link mb-4" />
                   <p style={{ color: th.emptyText }}>Loading accounts...</p>
                 </div>
               ) : filteredAccounts.length === 0 ? (
@@ -401,7 +401,7 @@ const fmt = (n: any) =>
                         </div>
                         <div className="rounded-lg p-2" style={{ background: th.innerBg }}>
                           <p className="text-xs" style={{ color: th.cardMuted }}>Current</p>
-                          <p className="text-sm font-bold text-[color:var(--autocity-accent)]">{fmt(acc.currentBalance)}</p>
+                          <p className="text-sm font-bold text-ac-link">{fmt(acc.currentBalance)}</p>
                         </div>
                       </div>
                       <div className="mt-3 flex items-center gap-1 text-xs" style={{ color: th.cardMuted }}>
@@ -433,7 +433,7 @@ const fmt = (n: any) =>
                   </div>
                   <button onClick={() => fetchLedger(selectedAccount)}
                     className="px-4 py-2 rounded-lg text-sm text-white font-semibold"
-                    style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                    style={{ background: "var(--ac-action)" }}>
                     Apply & Refresh
                   </button>
                 </div>
@@ -480,7 +480,7 @@ const fmt = (n: any) =>
                         <td className="px-4 py-3" style={{ color: th.cardTitle }}>{e.narration}</td>
                         <td className="px-4 py-3 text-right" style={{ color: isDark ? "#f87171" : "#dc2626" }}>{e.debit > 0 ? fmt(e.debit) : ""}</td>
                         <td className="px-4 py-3 text-right" style={{ color: isDark ? "#86efac" : "#15803d" }}>{e.credit > 0 ? fmt(e.credit) : ""}</td>
-                        <td className="px-4 py-3 text-right font-semibold text-[color:var(--autocity-accent)]">{fmt(e.balance)}</td>
+                        <td className="px-4 py-3 text-right font-semibold text-ac-link">{fmt(e.balance)}</td>
                       </tr>
                     ))}
                     {ledgerEntries.length === 0 && (
@@ -505,7 +505,7 @@ const fmt = (n: any) =>
                     <div className="flex gap-4 text-sm">
                       {e.debit > 0 && <span style={{ color: isDark ? "#f87171" : "#dc2626" }}>Dr: {fmt(e.debit)}</span>}
                       {e.credit > 0 && <span style={{ color: isDark ? "#86efac" : "#15803d" }}>Cr: {fmt(e.credit)}</span>}
-                      <span className="ml-auto font-semibold text-[color:var(--autocity-accent)]">{fmt(e.balance)}</span>
+                      <span className="ml-auto font-semibold text-ac-link">{fmt(e.balance)}</span>
                     </div>
                   </div>
                 ))}
@@ -531,7 +531,7 @@ const fmt = (n: any) =>
                       className="w-full px-3 py-2 rounded-lg text-sm" style={selectStyle} />
                   </div>
                   <button onClick={fetchTrialBalance} className="px-4 py-2 rounded-lg text-sm text-white font-semibold"
-                    style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                    style={{ background: "var(--ac-action)" }}>
                     Apply & Refresh
                   </button>
                 </div>
@@ -570,7 +570,7 @@ const fmt = (n: any) =>
     <td className="px-4 py-3 text-right" style={{ color: th.cardSubtext }}>{fmt(a.openingBalance || 0)}</td>
     <td className="px-4 py-3 text-right" style={{ color: isDark ? "#f87171" : "#dc2626" }}>{fmt(a.periodDebit || 0)}</td>
     <td className="px-4 py-3 text-right" style={{ color: isDark ? "#86efac" : "#15803d" }}>{fmt(a.periodCredit || 0)}</td>
-    <td className="px-4 py-3 text-right font-semibold text-[color:var(--autocity-accent)]">{fmtDrCr(a.closingBalance || 0, a.accountType)}</td>
+    <td className="px-4 py-3 text-right font-semibold text-ac-link">{fmtDrCr(a.closingBalance || 0, a.accountType)}</td>
   </tr>
 ))}
                     {/* Totals Row */}
@@ -607,7 +607,7 @@ const fmt = (n: any) =>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div><p style={{ color: th.cardMuted }}>Dr</p><p style={{ color: isDark ? "#f87171" : "#dc2626" }}>{fmt(a.periodDebit || 0)}</p></div>
                       <div><p style={{ color: th.cardMuted }}>Cr</p><p style={{ color: isDark ? "#86efac" : "#15803d" }}>{fmt(a.periodCredit || 0)}</p></div>
-                      <div><p style={{ color: th.cardMuted }}>Closing</p><p className="text-[color:var(--autocity-accent)] font-semibold">{fmtDrCr(a.closingBalance || 0, a.type)}</p></div>
+                      <div><p style={{ color: th.cardMuted }}>Closing</p><p className="text-ac-link font-semibold">{fmtDrCr(a.closingBalance || 0, a.type)}</p></div>
                     </div>
                   </div>
                 ))}
@@ -626,7 +626,7 @@ const fmt = (n: any) =>
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Filters</h2>
-              <button onClick={() => setShowMobileFilters(false)} className="p-2 rounded-xl"
+              <button aria-label="Close" onClick={() => setShowMobileFilters(false)} className="p-2 rounded-xl"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                 <X className="h-5 w-5" />
               </button>
@@ -650,7 +650,7 @@ const fmt = (n: any) =>
                 </button>
                 <button onClick={() => setShowMobileFilters(false)}
                   className="flex-1 px-4 py-3 rounded-xl text-white font-semibold"
-                  style={{ background: "linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))" }}>
+                  style={{ background: "var(--ac-action)" }}>
                   Apply
                 </button>
               </div>

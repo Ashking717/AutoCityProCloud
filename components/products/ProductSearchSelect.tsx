@@ -44,7 +44,7 @@ export default function ProductSearchSelect({
 
   return (
     <div className="relative">
-      <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-[color:var(--autocity-accent)]" />
+      <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-ac-link" />
       <input
         ref={inputRef}
         type="text"
@@ -61,7 +61,7 @@ export default function ProductSearchSelect({
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={onClear}
-          className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-lg p-1.5 hover:bg-white/10"
+          className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-lg p-1.5 hover:bg-ac-raised"
           aria-label="Clear selected product"
         >
           <X className="h-4 w-4" style={{ color: secondaryColor }} />
@@ -81,7 +81,7 @@ export default function ProductSearchSelect({
                 onSelect(product);
                 setFocused(false);
               }}
-              className="flex w-full items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-left last:border-b-0 hover:bg-white/10"
+              className="flex w-full items-center justify-between gap-3 border-b border-ac-border px-4 py-3 text-left last:border-b-0 hover:bg-ac-raised"
             >
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold" style={{ color: primaryColor }}>

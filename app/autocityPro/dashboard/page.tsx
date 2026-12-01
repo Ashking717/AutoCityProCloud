@@ -181,7 +181,7 @@ const DashboardDynamicIsland = ({ th, stats, isDark, formatCompactCurrency }: {
         </div>
         <div className="h-3 w-px" style={{ background: th.islandDivider }} />
         <div className="flex items-center gap-1.5">
-          <Zap className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+          <Zap className="h-3 w-3 text-ac-link" />
           <span className="text-xs font-semibold" style={{ color: th.islandText }}>{formatCompactCurrency(stats.todaySales)}</span>
         </div>
         {stats.lowStockItems > 0 && (
@@ -296,7 +296,7 @@ export default function DashboardPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:          isDark ? '#050505'                              : '#f3f4f6',
+    pageBg:          'var(--ac-page)',
     // Page/section header
     speedoNeddle:    isDark ? 'white'                                : 'black',
     headerBgFrom:    isDark ? 'var(--autocity-header-from-dark)'                              : 'var(--autocity-header-from-light)',
@@ -317,15 +317,15 @@ export default function DashboardPage() {
     iconBtnHoverBorder: 'var(--autocity-accent-30)',
     iconBtnIcon:     isDark ? '#9ca3af'                              : '#6b7280',
     // Stat cards
-    cardBgFrom:      isDark ? '#0A0A0A'                              : '#ffffff',
-    cardBgTo:        isDark ? '#050505'                              : '#f9fafb',
-    cardBorder:      isDark ? 'rgba(255,255,255,0.10)'               : 'rgba(0,0,0,0.08)',
+    cardBgFrom:      'var(--ac-panel)',
+    cardBgTo:        'var(--ac-raised)',
+    cardBorder:      'var(--ac-border)',
     cardHoverBorder: 'var(--autocity-accent-30)',
     cardHoverShadow: 'var(--autocity-accent-05)',
-    cardTitle:       isDark ? '#9ca3af'                              : '#6b7280',
-    cardValue:       isDark ? '#ffffff'                              : '#111827',
+    cardTitle:       'var(--ac-text)',
+    cardValue:       'var(--ac-text)',
     cardDivider:     isDark ? 'rgba(255,255,255,0.05)'               : 'rgba(0,0,0,0.06)',
-    cardDesc:        isDark ? '#6b7280'                              : '#9ca3af',
+    cardDesc:        'var(--ac-muted)',
     // Performance section
     perfSectionBg:   isDark ? 'rgba(10,10,10,0.50)'                  : 'rgba(255,255,255,0.70)',
     perfSectionBorder: isDark ? 'rgba(255,255,255,0.05)'             : 'rgba(0,0,0,0.06)',
@@ -334,8 +334,8 @@ export default function DashboardPage() {
     chartPlaceholderBg: isDark ? 'rgba(10,10,10,0.50)'               : 'rgba(255,255,255,0.70)',
     chartPlaceholderShimmer: isDark ? 'rgba(255,255,255,0.05)'       : 'rgba(0,0,0,0.05)',
     // Activity / quick actions
-    panelBgFrom:     isDark ? '#0A0A0A'                              : '#ffffff',
-    panelBgTo:       isDark ? '#050505'                              : '#f9fafb',
+    panelBgFrom:     'var(--ac-panel)',
+    panelBgTo:       'var(--ac-raised)',
     panelBorder:     isDark ? 'rgba(255,255,255,0.10)'               : 'rgba(0,0,0,0.08)',
     activityRowBg:   isDark ? 'rgba(10,10,10,0.50)'                  : 'rgba(0,0,0,0.03)',
     activityRowHover: isDark ? '#0A0A0A'                             : 'rgba(0,0,0,0.06)',
@@ -343,7 +343,7 @@ export default function DashboardPage() {
     activityRowHoverBorder: 'var(--autocity-accent-20)',
     activityText:    isDark ? '#e5e7eb'                              : '#111827',
     activityMeta:    isDark ? '#6b7280'                              : '#9ca3af',
-    panelTitle:      isDark ? '#ffffff'                              : '#111827',
+    panelTitle:      'var(--ac-text)',
     // Quick action secondary buttons
     qaSecBg:         isDark ? 'rgba(10,10,10,0.50)'                  : 'rgba(0,0,0,0.03)',
     qaSecBorder:     isDark ? 'rgba(255,255,255,0.05)'               : 'rgba(0,0,0,0.06)',
@@ -356,9 +356,7 @@ export default function DashboardPage() {
     summaryDivider:  isDark ? 'rgba(255,255,255,0.05)'               : 'rgba(0,0,0,0.06)',
     summarySubLabel: isDark ? '#9ca3af'                              : '#6b7280',
     // Mobile header
-    mobileHeaderBg:  isDark
-      ? 'linear-gradient(135deg, #0A0A0A, #050505, #0A0A0A)'
-      : 'linear-gradient(135deg, #ffffff, #f9fafb, #ffffff)',
+    mobileHeaderBg:  'var(--ac-panel)',
     mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'            : 'rgba(0,0,0,0.08)',
     mobileHeaderTitle: isDark ? '#ffffff'                            : '#111827',
     mobileHeaderSub:   isDark ? 'rgba(255,255,255,0.60)'             : '#6b7280',
@@ -368,10 +366,8 @@ export default function DashboardPage() {
     periodBtnBorder: isDark ? 'var(--autocity-accent-20)'                 : 'var(--autocity-accent-25)',
     timeText:        isDark ? 'rgba(255,255,255,0.40)'                : '#9ca3af',
     // Mobile filter / menu modal
-    modalBg:         isDark
-      ? 'linear-gradient(180deg, #0A0A0A 0%, #050505 100%)'
-      : 'linear-gradient(180deg, #ffffff 0%, #f9fafb 100%)',
-    modalBorder:     isDark ? 'rgba(255,255,255,0.10)'               : 'rgba(0,0,0,0.08)',
+    modalBg:         'var(--ac-panel)',
+    modalBorder:     'var(--ac-border)',
     modalTitle:      isDark ? '#ffffff'                              : '#111827',
     modalCloseBg:    isDark ? 'rgba(255,255,255,0.05)'               : 'rgba(0,0,0,0.05)',
     modalCloseText:  isDark ? '#9ca3af'                              : '#6b7280',
@@ -478,7 +474,7 @@ export default function DashboardPage() {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'order':     return <ShoppingCart className="h-4 w-4 text-[color:var(--autocity-accent)]" />;
+      case 'order':     return <ShoppingCart className="h-4 w-4 text-ac-link" />;
       case 'inventory': return <Package      className="h-4 w-4 text-blue-400" />;
       case 'payment':   return <CreditCard   className="h-4 w-4 text-green-400" />;
       case 'customer':  return <Users        className="h-4 w-4 text-yellow-400" />;
@@ -544,7 +540,7 @@ if (loading && !dashboardData) {
             <div className="px-8 relative z-10">
               <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3" style={{ color: th.headerTitle }}>
                 <div className="relative">
-                  <Gauge className="h-8 w-8 text-[color:var(--autocity-accent)]" />
+                  <Gauge className="h-8 w-8 text-ac-link" />
                   {/* Fake speedometer needle revving */}
                   <div className="absolute top-[20%] left-[50%] w-[2px] h-[12px]  origin-bottom -translate-x-1/2 -translate-y-full rounded-t-full" style={{ animation: 'rev-needle 3s ease-in-out infinite', background: isDark ? 'white' : 'black' }} />
                 </div>
@@ -573,7 +569,7 @@ if (loading && !dashboardData) {
                 
                 {/* Moving Car */}
                 <div className="absolute bottom-2 left-0" style={{ animation: 'drive 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite' }}>
-                  <Car className="h-8 w-8 text-[color:var(--autocity-accent)] drop-shadow-[0_0_8px_var(--autocity-accent-70)]" />
+                  <Car className="h-8 w-8 text-ac-link drop-shadow-[0_0_8px_var(--autocity-accent-70)]" />
                   {/* Tail lights blur */}
                   <div className="absolute top-1/2 -left-4 w-6 h-2 bg-red-500/50 blur-sm rounded-full" />
                 </div>
@@ -602,12 +598,12 @@ if (loading && !dashboardData) {
           className="text-center max-w-md w-full p-8 rounded-2xl shadow-2xl"
           style={{ background: th.errorBg, border: `1px solid ${th.errorBorder}` }}
         >
-          <AlertCircle className="h-16 w-16 text-[color:var(--autocity-accent)] mx-auto mb-4" />
+          <AlertCircle className="h-16 w-16 text-ac-link mx-auto mb-4" />
           <h2 className="text-2xl font-bold mb-2" style={{ color: th.errorText }}>Unable to Load Dashboard</h2>
           <p className="mb-6" style={{ color: th.errorSubText }}>{error}</p>
           <button
             onClick={() => fetchDashboardData()}
-            className="px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-medium hover:opacity-90 transition-all duration-200 shadow-lg"
+            className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-xl font-medium hover:opacity-90 transition-all duration-200 shadow-lg"
           >
             Try Again
           </button>
@@ -729,7 +725,7 @@ if (loading && !dashboardData) {
                   className="text-3xl font-bold tracking-tight flex items-center gap-3"
                   style={{ color: th.headerTitle }}
                 >
-                  <Gauge className="h-8 w-8 text-[color:var(--autocity-accent)]" />
+                  <Gauge className="h-8 w-8 text-ac-link" />
                   Dashboard
                 </h1>
                 <div className="flex items-center gap-2 mt-2">
@@ -872,7 +868,7 @@ if (loading && !dashboardData) {
             <h2 className="text-base md:text-lg font-bold mb-4 flex items-center"
               style={{ color: th.panelTitle }}
             >
-              <Activity className="h-4 w-4 md:h-5 md:w-5 mr-2 text-[color:var(--autocity-accent)]" />
+              <Activity className="h-4 w-4 md:h-5 md:w-5 mr-2 text-ac-link" />
               Performance
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
@@ -966,7 +962,7 @@ if (loading && !dashboardData) {
               }}
             >
               <h2 className="text-sm md:text-lg font-bold mb-4 flex items-center" style={{ color: th.panelTitle }}>
-                <Activity className="h-4 w-4 md:h-5 md:w-5 mr-2 text-[color:var(--autocity-accent)]" />
+                <Activity className="h-4 w-4 md:h-5 md:w-5 mr-2 text-ac-link" />
                 Recent Activity
               </h2>
               <div className="space-y-2 md:space-y-3">
@@ -1022,7 +1018,7 @@ if (loading && !dashboardData) {
               <div className="space-y-2 md:space-y-3">
                 <button
                   onClick={() => router.push('/autocityPro/sales/new')}
-                  className="w-full p-3 md:p-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl text-white font-semibold hover:from-[#d63d3d] hover:to-[#b53535] transition-all flex items-center justify-between shadow-lg active:scale-[0.98]"
+                  className="w-full p-3 md:p-4 bg-ac-action rounded-xl text-ac-on-accent font-semibold hover:opacity-90 transition-all flex items-center justify-between shadow-lg active:scale-[0.98]"
                 >
                   <span className="text-sm">New Sale</span>
                   <ShoppingCart className="h-4 w-4 md:h-5 md:w-5" />

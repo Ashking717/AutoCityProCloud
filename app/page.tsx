@@ -447,15 +447,15 @@ const styles = `
 
   :root {
     /* Light Mode Tech Theme */
-    --bg-base: #f8f9fa;
-    --bg-panel: #ffffff;
+    --bg-base: var(--ac-page);
+    --bg-panel: var(--ac-panel);
     --bg-panel-alpha: rgba(255, 255, 255, 0.9);
-    --panel-border: rgba(0,0,0,0.08);
-    --accent-primary: #ff2a2a;
-    --text-primary: #111827;
-    --text-muted: #6b7280;
-    --text-dark: #9ca3af;
-    --input-bg: #f3f4f6;
+    --panel-border: var(--ac-border);
+    --accent-primary: var(--ac-link);
+    --text-primary: var(--ac-text);
+    --text-muted: var(--ac-muted);
+    --text-dark: var(--ac-muted);
+    --input-bg: var(--ac-raised);
     --grid-color: rgba(0,0,0,0.03);
     --shadow-color: rgba(0,0,0,0.05);
     --error-bg: rgba(255,42,42,0.08);
@@ -464,15 +464,7 @@ const styles = `
 
   .theme-dark {
     /* Dark Mode Tech Theme */
-    --bg-base: #050505;
-    --bg-panel: #0d0d10;
     --bg-panel-alpha: rgba(13, 13, 16, 0.9);
-    --panel-border: rgba(255, 255, 255, 0.05);
-    --accent-primary: #ff2a2a;
-    --text-primary: #ffffff;
-    --text-muted: #8a8a93;
-    --text-dark: #4a4a52;
-    --input-bg: #050505;
     --grid-color: rgba(255,255,255,0.02);
     --shadow-color: rgba(0,0,0,0.8);
     --error-bg: rgba(255,42,42,0.1);
@@ -511,8 +503,8 @@ const styles = `
   }
   .input-tech:focus {
     border-color: var(--accent-primary);
-    background: rgba(255,42,42,0.02);
-    box-shadow: 0 0 15px rgba(255,42,42,0.15), inset 0 0 10px rgba(255,42,42,0.05);
+    background: rgb(var(--autocity-accent-rgb) / 0.02);
+    box-shadow: 0 0 15px rgb(var(--autocity-accent-rgb) / 0.15), inset 0 0 10px rgb(var(--autocity-accent-rgb) / 0.05);
   }
   .input-tech::placeholder { color: var(--text-muted); opacity: 0.6; }
 
@@ -531,15 +523,15 @@ const styles = `
   }
   
   .btn-primary {
-    background: linear-gradient(135deg, rgba(255,42,42,0.1), rgba(255,94,0,0.1));
+    background: linear-gradient(135deg, rgb(var(--autocity-accent-rgb) / 0.1), rgb(var(--autocity-accent-rgb) / 0.1));
     border: 1px solid var(--accent-primary);
     color: var(--accent-primary);
-    box-shadow: 0 0 20px rgba(255,42,42,0.15), inset 0 0 10px rgba(255,42,42,0.1);
+    box-shadow: 0 0 20px rgb(var(--autocity-accent-rgb) / 0.15), inset 0 0 10px rgb(var(--autocity-accent-rgb) / 0.1);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-primary);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(255,42,42,0.4);
+    background: var(--ac-action);
+    color: var(--ac-on-accent);
+    box-shadow: 0 0 30px rgb(var(--autocity-accent-rgb) / 0.4);
     transform: translateY(-1px);
   }
   .btn-primary:active:not(:disabled) {
@@ -553,14 +545,14 @@ const styles = `
     animation: pulse-glow 2s infinite;
   }
   @keyframes pulse-glow {
-    0% { box-shadow: 0 0 0 0 rgba(255,42,42, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(255,42,42, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,42,42, 0); }
+    0% { box-shadow: 0 0 0 0 rgb(var(--autocity-accent-rgb) / 0.4); }
+    70% { box-shadow: 0 0 0 6px rgb(var(--autocity-accent-rgb) / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(var(--autocity-accent-rgb) / 0); }
   }
   
   .text-glow-accent {
     color: var(--accent-primary);
-    text-shadow: 0 0 15px rgba(255,42,42,0.5);
+    text-shadow: 0 0 15px rgb(var(--autocity-accent-rgb) / 0.5);
   }
 
   @keyframes fadeUp {
@@ -610,7 +602,7 @@ export default function HomePage() {
       />
       {isDark && (
         <div className="fixed inset-0 pointer-events-none z-0"
-             style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(255, 42, 42, 0.03), transparent 60%)' }} />
+             style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgb(var(--autocity-accent-rgb) / 0.03), transparent 60%)' }} />
       )}
 
       {/* Media Modal */}

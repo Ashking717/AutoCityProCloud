@@ -164,9 +164,9 @@ export default function ProductBarcodeLabelPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-950 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-ac-page text-ac-text">
         <div className="flex items-center gap-3">
-          <Loader2 className="h-5 w-5 animate-spin text-[color:var(--autocity-accent)]" />
+          <Loader2 className="h-5 w-5 animate-spin text-ac-link" />
           <span>Loading label...</span>
         </div>
       </div>
@@ -175,13 +175,13 @@ export default function ProductBarcodeLabelPage() {
 
   if (!product) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-950 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-ac-page text-ac-text">
         <div className="text-center">
-          <Package className="mx-auto mb-3 h-10 w-10 text-zinc-500" />
+          <Package className="mx-auto mb-3 h-10 w-10 text-ac-muted" />
           <p>Product not found.</p>
           <button
             onClick={() => router.push("/autocityPro/products")}
-            className="mt-4 rounded-xl bg-[color:var(--autocity-accent)] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 rounded-xl bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent"
           >
             Back to products
           </button>
@@ -191,7 +191,7 @@ export default function ProductBarcodeLabelPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
+    <div className="min-h-screen bg-ac-page text-ac-text">
       <style>{`
         @page {
           size: ${selectedSize.widthMm}mm ${selectedSize.heightMm}mm;
@@ -233,18 +233,19 @@ export default function ProductBarcodeLabelPage() {
         }
       `}</style>
 
-      <div className="no-print border-b border-white/10 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 px-4 py-5 shadow-2xl md:px-8">
+      <div className="no-print border-b border-ac-border bg-ac-panel px-4 py-5 shadow-2xl md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <button
               onClick={() => router.back()}
-              className="rounded-xl border border-white/10 bg-white/5 p-2 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+              aria-label="Back to product"
+              className="rounded-xl border border-ac-border bg-ac-raised p-2 text-ac-text transition hover:bg-ac-page hover:text-ac-text"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
             <div>
               <h1 className="text-xl font-bold">Barcode Label</h1>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-ac-muted">
                 {product.name} · SKU {product.sku}
               </p>
             </div>
@@ -254,7 +255,7 @@ export default function ProductBarcodeLabelPage() {
             <button
               onClick={ensureBarcode}
               disabled={generating || Boolean(product.barcode)}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-ac-border bg-ac-raised px-4 py-2 text-sm font-semibold text-ac-text transition hover:bg-ac-page disabled:cursor-not-allowed disabled:opacity-50"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
               {product.barcode ? "Barcode Ready" : "Generate Barcode"}
@@ -262,7 +263,7 @@ export default function ProductBarcodeLabelPage() {
             <button
               onClick={handlePrint}
               disabled={generating}
-              className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--autocity-accent)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[color:var(--autocity-accent-strong)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Printer className="h-4 w-4" />
               Print Label
@@ -271,60 +272,60 @@ export default function ProductBarcodeLabelPage() {
         </div>
       </div>
 
-      <main className="no-print mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1fr_360px] md:px-8">
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      <main className="no-print mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_360px] md:px-8">
+        <section className="min-w-0 rounded-3xl border border-ac-border bg-ac-panel p-3 sm:p-6">
           <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-2xl bg-[color:var(--autocity-accent-10)] p-3 text-[color:var(--autocity-accent)]">
+            <div className="rounded-2xl bg-[color:var(--autocity-accent-10)] p-3 text-ac-link">
               <Barcode className="h-6 w-6" />
             </div>
             <div>
               <h2 className="font-semibold">Preview</h2>
-              <p className="text-sm text-zinc-400">
-                Barcode value: <span className="font-mono text-zinc-200">{barcodeValue || "Not generated"}</span>
+              <p className="text-sm text-ac-muted">
+                Barcode value: <span className="font-mono text-ac-text">{barcodeValue || "Not generated"}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex min-h-[360px] items-center justify-center rounded-3xl bg-zinc-900/80 p-8">
-            <div className="scale-[2.4] origin-center">
-              {barcodeData ? (
+          <div className="flex min-h-[360px] items-center justify-center rounded-3xl bg-ac-raised p-3 sm:p-8">
+            {barcodeData ? (
+              <div className="origin-center sm:scale-[1.6] xl:scale-[2]">
                 <PrintableLabel barcodeData={barcodeData} product={product} sellCode={sellCode} />
-              ) : (
-                <div className="rounded-2xl border border-dashed border-white/20 p-6 text-center text-sm text-zinc-400">
-                  Generate a barcode to preview the label.
-                </div>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-ac-border p-6 text-center text-sm text-ac-muted">
+                Generate a barcode to preview the label.
+              </div>
+            )}
           </div>
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+          <div className="rounded-3xl border border-ac-border bg-ac-panel p-5">
             <h3 className="mb-4 font-semibold">Printer Setup</h3>
-            <div className="space-y-3 text-sm text-zinc-400">
+            <div className="space-y-3 text-sm text-ac-muted">
               <p className="flex gap-2">
-                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
+                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-ac-positive" />
                 Connect the barcode printer in Windows/macOS first.
               </p>
               <p className="flex gap-2">
-                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
+                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-ac-positive" />
                 Click Print Label and choose that printer in the browser print dialog.
               </p>
               <p className="flex gap-2">
-                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
+                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-ac-positive" />
                 Set paper size to match the label selected below.
               </p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-            <label className="mb-2 block text-sm font-medium text-zinc-300">
+          <div className="rounded-3xl border border-ac-border bg-ac-panel p-5">
+            <label className="mb-2 block text-sm font-medium text-ac-text">
               Label Size
             </label>
             <select
               value={labelSize}
               onChange={(event) => setLabelSize(event.target.value as LabelSizeKey)}
-              className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl border border-ac-border bg-ac-raised px-3 py-2 text-sm text-ac-text"
             >
               {Object.entries(LABEL_SIZES).map(([key, size]) => (
                 <option key={key} value={key}>
@@ -333,7 +334,7 @@ export default function ProductBarcodeLabelPage() {
               ))}
             </select>
 
-            <label className="mb-2 mt-4 block text-sm font-medium text-zinc-300">
+            <label className="mb-2 mt-4 block text-sm font-medium text-ac-text">
               Copies
             </label>
             <input
@@ -342,7 +343,7 @@ export default function ProductBarcodeLabelPage() {
               max={100}
               value={labelCount}
               onChange={(event) => setLabelCount(Number(event.target.value) || 1)}
-              className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl border border-ac-border bg-ac-raised px-3 py-2 text-sm text-ac-text"
             />
           </div>
         </aside>

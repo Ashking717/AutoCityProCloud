@@ -87,7 +87,7 @@ const PaymentToggle = ({ compact = false, th, paymentStatusFilter, setPaymentSta
     style={{ background: th.toggleBg, borderColor: th.toggleBorder }}>
     <button
       onClick={() => setPaymentStatusFilter('unpaid')}
-      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${compact ? 'flex-1 justify-center' : ''} ${paymentStatusFilter === 'unpaid' ? 'bg-[color:var(--autocity-accent)] text-white shadow-lg' : ''}`}
+      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${compact ? 'flex-1 justify-center' : ''} ${paymentStatusFilter === 'unpaid' ? 'bg-ac-action text-ac-on-accent shadow-lg' : ''}`}
       style={paymentStatusFilter !== 'unpaid' ? { color: th.toggleInactive } : {}}
     >
       <AlertCircle className="h-3 w-3" />
@@ -96,7 +96,7 @@ const PaymentToggle = ({ compact = false, th, paymentStatusFilter, setPaymentSta
     <div className="h-4 w-px" style={{ background: th.dividerStrong }} />
     <button
       onClick={() => setPaymentStatusFilter('all')}
-      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${compact ? 'flex-1 justify-center' : ''} ${paymentStatusFilter === 'all' ? 'bg-[color:var(--autocity-accent)] text-white shadow-lg' : ''}`}
+      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${compact ? 'flex-1 justify-center' : ''} ${paymentStatusFilter === 'all' ? 'bg-ac-action text-ac-on-accent shadow-lg' : ''}`}
       style={paymentStatusFilter !== 'all' ? { color: th.toggleInactive } : {}}
     >
       <FileText className="h-3 w-3" />
@@ -144,66 +144,66 @@ export default function PurchasesPage() {
     headerBtnBorder:  isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.10)',
     headerBtnText:    isDark ? '#9ca3af'                                          : '#6b7280',
     // Mobile header
-    mobileHeaderBg:   isDark ? 'linear-gradient(180deg,#000000,#0A0A0A,transparent)' : 'linear-gradient(180deg,#ffffff,#f9fafb,transparent)',
-    mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                        : 'rgba(0,0,0,0.08)',
-    mobileHeaderTitle: isDark ? '#ffffff'                                         : '#111827',
-    mobileHeaderSub:  isDark ? 'rgba(255,255,255,0.60)'                          : '#6b7280',
-    mobileBtnBg:      isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.05)',
-    mobileBtnBorder:  isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.10)',
-    mobileBtnText:    isDark ? 'rgba(255,255,255,0.80)'                          : '#374151',
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnBorder: 'var(--ac-border)',
+    mobileBtnText: 'var(--ac-text)',
     // Cards / panels
     cardBg:           isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'         : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    cardBorder:       isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.08)',
+    cardBorder: 'var(--ac-border)',
     cardBorderHover:  isDark ? 'var(--autocity-accent-30)'                            : 'var(--autocity-accent-25)',
     cardHoverOverlay: isDark ? 'var(--autocity-accent-05)'                            : 'var(--autocity-accent-03)',
     // Text
-    textPrimary:      isDark ? '#ffffff'                                          : '#111827',
-    textSecondary:    isDark ? '#9ca3af'                                          : '#6b7280',
-    textMuted:        isDark ? '#6b7280'                                          : '#9ca3af',
+    textPrimary: 'var(--ac-text)',
+    textSecondary: 'var(--ac-muted)',
+    textMuted: 'var(--ac-muted)',
     // Inputs / selects
-    inputBg:          isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.04)',
-    inputBorder:      isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.10)',
-    inputText:        isDark ? '#ffffff'                                          : '#111827',
-    inputPH:          isDark ? '#6b7280'                                          : '#9ca3af',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
+    inputPH: 'var(--ac-muted)',
     // Dividers
     divider:          isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.06)',
     dividerStrong:    isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.10)',
     // Toggle bg (unpaid/all)
     toggleBg:         isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.05)',
-    toggleBorder:     isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.08)',
+    toggleBorder: 'var(--ac-border)',
     toggleInactive:   isDark ? '#9ca3af'                                          : '#6b7280',
     // Stat inner card
     statInnerBg:      isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.04)',
-    statInnerBorder:  isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.06)',
+    statInnerBorder: 'var(--ac-border)',
     // Table head
-    tableHeadBg:      isDark ? 'rgba(255,255,255,0.05)'                          : '#f3f4f6',
-    tableHeadText:    isDark ? '#9ca3af'                                          : '#6b7280',
-    tableRowHover:    isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.02)',
+    tableHeadBg: 'var(--ac-raised)',
+    tableHeadText: 'var(--ac-muted)',
+    tableRowHover: 'var(--ac-raised)',
     tableRowDivider:  isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.06)',
     // Modal overlay
     modalOverlay:     isDark ? 'rgba(0,0,0,0.80)'                                : 'rgba(0,0,0,0.50)',
     modalBg:          isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'         : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:      isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.08)',
-    modalTitle:       isDark ? '#ffffff'                                          : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:     isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.05)',
-    modalCloseText:   isDark ? '#9ca3af'                                          : '#6b7280',
+    modalCloseText: 'var(--ac-muted)',
     // Empty state
     emptyIconBg:      isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.05)',
-    emptyIcon:        isDark ? '#4b5563'                                          : '#d1d5db',
-    emptyText:        isDark ? '#9ca3af'                                          : '#6b7280',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     // Quick date pills
     quickActiveBg:    'var(--autocity-accent)',
     quickActiveText:  '#ffffff',
     quickInactiveBg:  isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.05)',
-    quickInactiveText: isDark ? '#9ca3af'                                         : '#6b7280',
+    quickInactiveText: 'var(--ac-muted)',
     // Bulk bar
     bulkBarBg:        isDark ? 'linear-gradient(90deg,var(--autocity-accent-10),rgba(168,85,247,0.10))' : 'linear-gradient(90deg,var(--autocity-accent-07),rgba(168,85,247,0.07))',
     bulkBarBorder:    isDark ? 'var(--autocity-accent-20)'                            : 'var(--autocity-accent-20)',
     // Export modal
     exportItemBg:     isDark ? 'rgba(255,255,255,0.05)'                          : 'rgba(0,0,0,0.04)',
-    exportItemBorder: isDark ? 'rgba(255,255,255,0.10)'                          : 'rgba(0,0,0,0.08)',
+    exportItemBorder: 'var(--ac-border)',
     // Summary footer
-    summaryCardBorder: isDark ? 'rgba(255,255,255,0.10)'                         : 'rgba(0,0,0,0.08)',
+    summaryCardBorder: 'var(--ac-border)',
     // Analytics badge
     analyticsBtnActive: isDark ? 'var(--autocity-accent-10)'                          : 'var(--autocity-accent-08)',
     analyticsBtnActiveBorder: isDark ? 'var(--autocity-accent-20)'                   : 'var(--autocity-accent-20)',
@@ -212,7 +212,7 @@ export default function PurchasesPage() {
   };
 
   // Shared input class (className portion, style is separate)
-  const inputClass = 'focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/50 focus:border-[color:var(--autocity-accent-50)] text-sm';
+  const inputClass = 'focus:outline-none focus:ring-2 focus:ring-ac-link focus:border-[color:var(--autocity-accent-50)] text-sm';
   const inputStyle = { background: th.inputBg, border: `1px solid ${th.inputBorder}`, color: th.inputText };
 
   useEffect(() => {
@@ -347,8 +347,8 @@ export default function PurchasesPage() {
 
   const getStatusColor = (status: string) => {
     switch (status?.toUpperCase()) {
-      case 'COMPLETED': return isDark ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      case 'DRAFT':     return isDark ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'       : 'bg-amber-50 text-amber-700 border-amber-200';
+      case 'COMPLETED': return isDark ? 'bg-emerald-500/10 text-ac-positive border-emerald-500/20' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      case 'DRAFT':     return isDark ? 'bg-amber-500/10 text-ac-warning border-amber-500/20'       : 'bg-amber-50 text-amber-700 border-amber-200';
       case 'CANCELLED': return isDark ? 'bg-rose-500/10 text-rose-400 border-rose-500/20'           : 'bg-rose-50 text-rose-700 border-rose-200';
       default:          return isDark ? 'bg-gray-500/10 text-gray-400 border-gray-500/20'           : 'bg-gray-50 text-gray-600 border-gray-200';
     }
@@ -365,11 +365,11 @@ export default function PurchasesPage() {
 
   const getPaymentMethodColor = (method: string) => {
     const colors: Record<string, string> = isDark ? {
-      CASH:          'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      PETTY_CASH:    'bg-teal-500/10 text-teal-400 border-teal-500/20',
-      CARD:          'bg-blue-500/10 text-blue-400 border-blue-500/20',
-      BANK_TRANSFER: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-      CREDIT:        'bg-orange-500/10 text-orange-400 border-orange-500/20',
+      CASH:          'bg-emerald-500/10 text-ac-positive border-emerald-500/20',
+      PETTY_CASH:    'bg-teal-500/10 text-ac-info border-teal-500/20',
+      CARD:          'bg-blue-500/10 text-ac-info border-blue-500/20',
+      BANK_TRANSFER: 'bg-purple-500/10 text-ac-info border-purple-500/20',
+      CREDIT:        'bg-orange-500/10 text-ac-warning border-orange-500/20',
     } : {
       CASH:          'bg-emerald-50 text-emerald-700 border-emerald-200',
       PETTY_CASH:    'bg-teal-50 text-teal-700 border-teal-200',
@@ -427,7 +427,7 @@ export default function PurchasesPage() {
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-20 w-20 border-4 border-t-[color:var(--autocity-accent)] mx-auto" style={{ borderColor: `${th.divider} ${th.divider} ${th.divider} var(--autocity-accent)` }}></div>
-            <ShoppingCart className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-[color:var(--autocity-accent)]" />
+            <ShoppingCart className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-ac-link" />
           </div>
           <p className="mt-6 text-lg font-semibold" style={{ color: th.textPrimary }}>Loading Purchases</p>
           <p className="text-sm mt-2" style={{ color: th.textSecondary }}>Preparing your purchase data...</p>
@@ -447,14 +447,14 @@ export default function PurchasesPage() {
           <div className="px-4 py-3 pt-safe">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()}
+                <button aria-label="Go back" onClick={() => router.back()}
                   className="p-2.5 rounded-xl active:scale-95 transition-all border"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText, borderColor: th.mobileBtnBorder }}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div>
                   <h1 className="text-xl font-bold flex items-center gap-2" style={{ color: th.mobileHeaderTitle }}>
-                    <ShoppingCart className="h-5 w-5 text-[color:var(--autocity-accent)]" />
+                    <ShoppingCart className="h-5 w-5 text-ac-link" />
                     Purchases
                     
                   </h1>
@@ -464,7 +464,7 @@ export default function PurchasesPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => setShowAnalytics(!showAnalytics)}
+                <button aria-label="Toggle analytics" onClick={() => setShowAnalytics(!showAnalytics)}
                   className="p-2.5 rounded-xl active:scale-95 transition-all border"
                   style={{
                     background: showAnalytics ? th.analyticsBtnActive : th.analyticsBtnInactiveBg,
@@ -473,8 +473,8 @@ export default function PurchasesPage() {
                   }}>
                   <BarChart3 className="h-4 w-4" />
                 </button>
-                <button onClick={() => router.push('/autocityPro/purchases/new')}
-                  className="p-2.5 rounded-xl active:scale-95 transition-all shadow-lg border border-[color:var(--autocity-accent-20)] bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white">
+                <button aria-label="Add purchase" onClick={() => router.push('/autocityPro/purchases/new')}
+                  className="p-2.5 rounded-xl active:scale-95 transition-all shadow-lg border border-[color:var(--autocity-accent-20)] bg-ac-action text-ac-on-accent">
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
@@ -483,12 +483,12 @@ export default function PurchasesPage() {
             {/* Payment Status Toggle - Mobile */}
             <div className="flex items-center gap-2 mb-3">
               <button onClick={() => setPaymentStatusFilter('unpaid')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all ${paymentStatusFilter === 'unpaid' ? 'bg-[color:var(--autocity-accent)] text-white shadow-lg' : ''}`}
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all ${paymentStatusFilter === 'unpaid' ? 'bg-ac-action text-ac-on-accent shadow-lg' : ''}`}
                 style={paymentStatusFilter !== 'unpaid' ? { background: th.mobileBtnBg, color: th.textSecondary } : {}}>
                 <AlertCircle className="h-4 w-4" />Unpaid ({allPurchases.filter(p => p.balanceDue > 0).length})
               </button>
               <button onClick={() => setPaymentStatusFilter('all')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all ${paymentStatusFilter === 'all' ? 'bg-[color:var(--autocity-accent)] text-white shadow-lg' : ''}`}
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all ${paymentStatusFilter === 'all' ? 'bg-ac-action text-ac-on-accent shadow-lg' : ''}`}
                 style={paymentStatusFilter !== 'all' ? { background: th.mobileBtnBg, color: th.textSecondary } : {}}>
                 <FileText className="h-4 w-4" />All ({allPurchases.length})
               </button>
@@ -497,9 +497,9 @@ export default function PurchasesPage() {
             {showAnalytics && (
               <div className="grid grid-cols-3 gap-2 mb-3">
                 {[
-                  { icon: <CheckCircle className="h-3 w-3 text-emerald-400" />, label: 'Completed', value: stats.completed, valueColor: th.textPrimary },
-                  { icon: <AlertCircle className="h-3 w-3 text-orange-400" />, label: 'Balance', value: formatCompactCurrency(stats.totalDue), valueColor: '#fb923c' },
-                  { icon: <Package className="h-3 w-3 text-blue-400" />, label: 'Items', value: stats.totalItems, valueColor: th.textPrimary },
+                  { icon: <CheckCircle className="h-3 w-3 text-ac-positive" />, label: 'Completed', value: stats.completed, valueColor: th.textPrimary },
+                  { icon: <AlertCircle className="h-3 w-3 text-ac-warning" />, label: 'Balance', value: formatCompactCurrency(stats.totalDue), valueColor: '#fb923c' },
+                  { icon: <Package className="h-3 w-3 text-ac-info" />, label: 'Items', value: stats.totalItems, valueColor: th.textPrimary },
                 ].map(s => (
                   <div key={s.label} className="rounded-xl p-2.5 backdrop-blur-sm border transition-colors duration-500"
                     style={{ background: th.cardBg, borderColor: th.cardBorder }}>
@@ -517,14 +517,14 @@ export default function PurchasesPage() {
                   placeholder="Search purchases..." className={`w-full pl-10 pr-4 py-2.5 rounded-xl ${inputClass}`}
                   style={inputStyle} />
               </div>
-              <button onClick={() => setShowFilters(true)} className="p-2.5 rounded-xl active:scale-95 transition-all border relative backdrop-blur-sm"
+              <button aria-label="Show filters" onClick={() => setShowFilters(true)} className="p-2.5 rounded-xl active:scale-95 transition-all border relative backdrop-blur-sm"
                 style={{ background: th.mobileBtnBg, color: th.mobileBtnText, borderColor: th.mobileBtnBorder }}>
                 <Filter className="h-4 w-4" />
                 {(statusFilter !== 'all' || supplierFilter !== 'all' || paymentMethodFilter !== 'all' || dateRange.startDate) && (
-                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 bg-[color:var(--autocity-accent)] rounded-full border-2" style={{ borderColor: isDark ? '#000' : '#fff' }} />
+                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 bg-ac-action rounded-full border-2" style={{ borderColor: isDark ? '#000' : '#fff' }} />
                 )}
               </button>
-              <button onClick={handleRefresh} disabled={refreshing}
+              <button aria-label="Refresh" onClick={handleRefresh} disabled={refreshing}
                 className="p-2.5 rounded-xl active:scale-95 transition-all border backdrop-blur-sm disabled:opacity-50"
                 style={{ background: th.mobileBtnBg, color: th.mobileBtnText, borderColor: th.mobileBtnBorder }}>
                 <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
@@ -554,7 +554,7 @@ export default function PurchasesPage() {
           <div className="max-w-[1400px] mx-auto px-6 relative z-10">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-3 bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-2xl shadow-xl">
+                <div className="p-3 bg-ac-action rounded-2xl shadow-xl">
                   <ShoppingCart className="h-7 w-7 text-white" />
                 </div>
                 <div>
@@ -566,7 +566,7 @@ export default function PurchasesPage() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <button onClick={handleRefresh} disabled={refreshing}
+                <button aria-label="Refresh" onClick={handleRefresh} disabled={refreshing}
                   className="p-3 rounded-xl transition-all disabled:opacity-50 border hover:border-[color:var(--autocity-accent-30)]"
                   style={{ background: th.headerBtnBg, borderColor: th.headerBtnBorder }}>
                   <RefreshCw className={`h-5 w-5 ${refreshing ? 'animate-spin' : ''}`} style={{ color: th.headerBtnText }} />
@@ -577,7 +577,7 @@ export default function PurchasesPage() {
                   <Download className="h-4 w-4" />Export
                 </button>
                 <button onClick={() => router.push('/autocityPro/purchases/new')}
-                  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-xl">
+                  className="flex items-center gap-2 px-6 py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 transition-all shadow-xl">
                   <Plus className="h-5 w-5" />New Purchase Order
                 </button>
               </div>
@@ -594,24 +594,24 @@ export default function PurchasesPage() {
               <div className="lg:col-span-2 grid grid-cols-4 gap-4">
                 {[
                   {
-                    icon: <div className="p-3 bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-xl shadow-lg"><ShoppingCart className="h-5 w-5 text-white" /></div>,
-                    trendIcon: <TrendingUp className="h-4 w-4 text-emerald-400" />,
+                    icon: <div className="p-3 bg-ac-action rounded-xl shadow-lg"><ShoppingCart className="h-5 w-5 text-ac-on-accent" /></div>,
+                    trendIcon: <TrendingUp className="h-4 w-4 text-ac-positive" />,
                     label: 'Total Orders', value: stats.total,
-                    sub: <span className="text-xs text-emerald-400">↑ {stats.recentPurchasesCount} this month</span>,
+                    sub: <span className="text-xs text-ac-positive">↑ {stats.recentPurchasesCount} this month</span>,
                     hoverBorder: isDark ? 'var(--autocity-accent-30)' : 'var(--autocity-accent-25)',
                   },
                   {
                     icon: <div className="p-3 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl shadow-lg"><DollarSign className="h-5 w-5 text-white" /></div>,
-                    trendIcon: <Activity className="h-4 w-4 text-emerald-400" />,
+                    trendIcon: <Activity className="h-4 w-4 text-ac-positive" />,
                     label: 'Total Value', value: formatCompactCurrency(stats.totalAmount),
                     sub: <span className="text-xs" style={{ color: th.textMuted }}>Avg: {formatCompactCurrency(stats.averageOrderValue)}</span>,
                     hoverBorder: isDark ? 'rgba(16,185,129,0.30)' : 'rgba(16,185,129,0.25)',
                   },
                   {
                     icon: <div className="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg"><CheckCircle className="h-5 w-5 text-white" /></div>,
-                    trendIcon: <CheckCircle className="h-4 w-4 text-blue-400" />,
+                    trendIcon: <CheckCircle className="h-4 w-4 text-ac-info" />,
                     label: 'Total Paid', value: formatCompactCurrency(stats.totalPaid),
-                    sub: <span className="text-xs text-blue-400">{stats.totalAmount > 0 ? ((stats.totalPaid/stats.totalAmount)*100).toFixed(1) : 0}% of total</span>,
+                    sub: <span className="text-xs text-ac-info">{stats.totalAmount > 0 ? ((stats.totalPaid/stats.totalAmount)*100).toFixed(1) : 0}% of total</span>,
                     hoverBorder: isDark ? 'rgba(59,130,246,0.30)' : 'rgba(59,130,246,0.25)',
                   },
                   {
@@ -640,7 +640,7 @@ export default function PurchasesPage() {
               <div className="rounded-2xl p-5 border transition-colors duration-500" style={{ background: th.cardBg, borderColor: th.cardBorder }}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold flex items-center gap-2" style={{ color: th.textPrimary }}>
-                    <Star className="h-4 w-4 text-yellow-400" />Top Suppliers
+                    <Star className="h-4 w-4 text-ac-warning" />Top Suppliers
                   </h3>
                 </div>
                 <div className="space-y-3">
@@ -650,7 +650,7 @@ export default function PurchasesPage() {
                       onMouseEnter={e => (e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)')}
                       onMouseLeave={e => (e.currentTarget.style.background = th.statInnerBg)}>
                       <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${i === 0 ? 'bg-yellow-500/10 text-yellow-400' : i === 1 ? 'bg-gray-400/10 text-gray-400' : 'bg-orange-500/10 text-orange-400'}`}>
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${i === 0 ? 'bg-yellow-500/10 text-ac-warning' : i === 1 ? 'bg-gray-400/10 text-gray-400' : 'bg-orange-500/10 text-ac-warning'}`}>
                           <span className="text-sm font-bold">#{i + 1}</span>
                         </div>
                         <div>
@@ -674,7 +674,7 @@ export default function PurchasesPage() {
                   <h3 className="font-semibold" style={{ color: th.textPrimary }}>Filters & Search</h3>
                   <PaymentToggle th={th} paymentStatusFilter={paymentStatusFilter} setPaymentStatusFilter={setPaymentStatusFilter} unpaidCount={allPurchases.filter(p => p.balanceDue > 0).length} totalCount={allPurchases.length} />
                   {(statusFilter !== 'all' || supplierFilter !== 'all' || paymentMethodFilter !== 'all' || dateRange.startDate) && (
-                    <button onClick={clearFilters} className="text-xs text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent)]/80 transition-colors flex items-center gap-1">
+                    <button onClick={clearFilters} className="text-xs text-ac-link hover:underline transition-colors flex items-center gap-1">
                       <X className="h-3 w-3" />Clear all
                     </button>
                   )}
@@ -684,7 +684,7 @@ export default function PurchasesPage() {
                     const icons = [<Grid key="grid" className="h-4 w-4" />, <List key="list" className="h-4 w-4" />, <Layers key="layers" className="h-4 w-4" />];
                     return (
                       <button key={mode} onClick={() => setViewMode(mode)}
-                        className={`p-2 rounded-lg transition-all ${viewMode === mode ? 'bg-[color:var(--autocity-accent)] text-white' : ''}`}
+                        className={`p-2 rounded-lg transition-all ${viewMode === mode ? 'bg-ac-action text-ac-on-accent' : ''}`}
                         style={viewMode !== mode ? { color: th.textSecondary } : {}}>
                         {icons[i]}
                       </button>
@@ -730,7 +730,7 @@ export default function PurchasesPage() {
             <div className="mb-4 rounded-2xl p-4 flex items-center justify-between animate-in slide-in-from-top duration-300 border"
               style={{ background: th.bulkBarBg, borderColor: th.bulkBarBorder }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-[color:var(--autocity-accent-20)]"><CheckCircle className="h-5 w-5 text-[color:var(--autocity-accent)]" /></div>
+                <div className="p-2 rounded-lg bg-[color:var(--autocity-accent-20)]"><CheckCircle className="h-5 w-5 text-ac-link" /></div>
                 <div>
                   <p className="font-semibold" style={{ color: th.textPrimary }}>{selectedPurchases.size} purchases selected</p>
                   <p className="text-xs" style={{ color: th.textSecondary }}>Choose an action to apply</p>
@@ -747,10 +747,10 @@ export default function PurchasesPage() {
                   </button>
                 ))}
                 <button onClick={handleBulkDelete}
-                  className="flex items-center gap-2 px-4 py-2 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg hover:bg-red-500/20 transition-all">
+                  className="flex items-center gap-2 px-4 py-2 bg-red-500/10 border border-red-500/20 text-ac-negative rounded-lg hover:bg-red-500/20 transition-all">
                   <Trash2 className="h-4 w-4" />Delete
                 </button>
-                <button onClick={() => setSelectedPurchases(new Set())}
+                <button aria-label="Clear selection" onClick={() => setSelectedPurchases(new Set())}
                   className="p-2 rounded-lg transition-all border"
                   style={{ background: th.inputBg, borderColor: th.inputBorder, color: th.textSecondary }}>
                   <X className="h-4 w-4" />
@@ -770,7 +770,7 @@ export default function PurchasesPage() {
                 {paymentStatusFilter === 'unpaid' ? 'No unpaid purchases. Switch to "All" to view all purchases.' : 'Start by creating your first purchase order'}
               </p>
               <button onClick={() => router.push('/autocityPro/purchases/new')}
-                className="px-6 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold hover:opacity-90 transition-all inline-flex items-center gap-2 shadow-lg">
+                className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 transition-all inline-flex items-center gap-2 shadow-lg">
                 <Plus className="h-5 w-5" />Create Purchase Order
               </button>
             </div>
@@ -790,7 +790,7 @@ export default function PurchasesPage() {
                         <div className="flex items-start justify-between mb-5">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
-                              <div className="p-1.5 bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg">
+                              <div className="p-1.5 bg-ac-action rounded-lg">
                                 <FileText className="h-3.5 w-3.5 text-white" />
                               </div>
                               <h3 className="font-bold text-sm" style={{ color: th.textPrimary }}>{purchase.purchaseNumber}</h3>
@@ -811,7 +811,7 @@ export default function PurchasesPage() {
                           </div>
                           <div>
                             <div className="flex items-center gap-1 mb-1"><AlertCircle className="h-3 w-3" style={{ color: th.textMuted }} /><p className="text-[10px] font-medium" style={{ color: th.textMuted }}>Balance Due</p></div>
-                            <p className={`font-bold text-sm ${purchase.balanceDue > 0 ? 'text-orange-400' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
+                            <p className={`font-bold text-sm ${purchase.balanceDue > 0 ? 'text-ac-warning' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
                           </div>
                         </div>
                         <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: th.divider }}>
@@ -844,7 +844,7 @@ export default function PurchasesPage() {
                       onMouseEnter={e => (e.currentTarget.style.borderColor = th.cardBorderHover)}
                       onMouseLeave={e => (e.currentTarget.style.borderColor = th.cardBorder)}>
                       <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleSelectPurchase(purchase._id); } }} className="absolute top-4 left-4 z-20" onClick={e => { e.stopPropagation(); toggleSelectPurchase(purchase._id); }}>
-                        <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${selectedPurchases.has(purchase._id) ? 'bg-[color:var(--autocity-accent)] border-[color:var(--autocity-accent)]' : ''}`}
+                        <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${selectedPurchases.has(purchase._id) ? 'bg-ac-action border-[color:var(--autocity-accent)]' : ''}`}
                           style={!selectedPurchases.has(purchase._id) ? { borderColor: th.dividerStrong } : {}}>
                           {selectedPurchases.has(purchase._id) && <CheckCircle className="h-3 w-3 text-white" />}
                         </div>
@@ -854,7 +854,7 @@ export default function PurchasesPage() {
                         <div className="flex items-start justify-between mb-4 pl-8">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <div className="p-2 bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg"><FileText className="h-4 w-4 text-white" /></div>
+                              <div className="p-2 bg-ac-action rounded-lg"><FileText className="h-4 w-4 text-ac-on-accent" /></div>
                               <h3 className="font-bold" style={{ color: th.textPrimary }}>{purchase.purchaseNumber}</h3>
                             </div>
                             <div className="flex items-center gap-2" style={{ color: th.textSecondary }}>
@@ -867,12 +867,12 @@ export default function PurchasesPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-3 mb-4">
                           <div className="p-3 rounded-xl border" style={{ background: th.statInnerBg, borderColor: th.statInnerBorder }}>
-                            <div className="flex items-center gap-2 mb-1"><DollarSign className="h-3.5 w-3.5 text-emerald-400" /><p className="text-xs" style={{ color: th.textSecondary }}>Total Amount</p></div>
+                            <div className="flex items-center gap-2 mb-1"><DollarSign className="h-3.5 w-3.5 text-ac-positive" /><p className="text-xs" style={{ color: th.textSecondary }}>Total Amount</p></div>
                             <p className="font-bold" style={{ color: th.textPrimary }}>{formatCompactCurrency(purchase.grandTotal)}</p>
                           </div>
                           <div className="p-3 rounded-xl border" style={{ background: th.statInnerBg, borderColor: th.statInnerBorder }}>
-                            <div className="flex items-center gap-2 mb-1"><AlertCircle className="h-3.5 w-3.5 text-orange-400" /><p className="text-xs" style={{ color: th.textSecondary }}>Balance</p></div>
-                            <p className={`font-bold ${purchase.balanceDue > 0 ? 'text-orange-400' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
+                            <div className="flex items-center gap-2 mb-1"><AlertCircle className="h-3.5 w-3.5 text-ac-warning" /><p className="text-xs" style={{ color: th.textSecondary }}>Balance</p></div>
+                            <p className={`font-bold ${purchase.balanceDue > 0 ? 'text-ac-warning' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
                           </div>
                         </div>
                         <div className="flex items-center justify-between pt-4 border-t" style={{ borderColor: th.divider }}>
@@ -942,7 +942,7 @@ export default function PurchasesPage() {
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <div className="w-10 h-10 rounded-xl bg-ac-action flex items-center justify-center group-hover:scale-110 transition-transform">
                                   <FileText className="h-4 w-4 text-white" />
                                 </div>
                                 <span className="font-semibold" style={{ color: th.textPrimary }}>{purchase.purchaseNumber}</span>
@@ -968,7 +968,7 @@ export default function PurchasesPage() {
                             </td>
                             <td className="px-6 py-4"><span className="font-semibold" style={{ color: th.textPrimary }}>{formatCurrency(purchase.grandTotal)}</span></td>
                             <td className="px-6 py-4"><span className="font-semibold text-emerald-500">{formatCurrency(purchase.amountPaid)}</span></td>
-                            <td className="px-6 py-4"><span className={`font-semibold ${purchase.balanceDue > 0 ? 'text-orange-400' : ''}`} style={purchase.balanceDue <= 0 ? { color: th.textMuted } : {}}>{formatCurrency(purchase.balanceDue)}</span></td>
+                            <td className="px-6 py-4"><span className={`font-semibold ${purchase.balanceDue > 0 ? 'text-ac-warning' : ''}`} style={purchase.balanceDue <= 0 ? { color: th.textMuted } : {}}>{formatCurrency(purchase.balanceDue)}</span></td>
                             <td className="px-6 py-4">
                               <span className={`px-3 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1.5 w-fit ${getPaymentMethodColor(purchase.paymentMethod)}`}>
                                 {getPaymentMethodIcon(purchase.paymentMethod)}{purchase.paymentMethod?.replace('_', ' ')}
@@ -981,12 +981,12 @@ export default function PurchasesPage() {
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-2">
-                                <button onClick={e => { e.stopPropagation(); router.push(`/autocityPro/purchases/${purchase._id}`); }}
-                                  className="p-2 rounded-lg transition-all border hover:border-[color:var(--autocity-accent-30)] hover:text-[color:var(--autocity-accent)]"
+                                <button aria-label="View details" onClick={e => { e.stopPropagation(); router.push(`/autocityPro/purchases/${purchase._id}`); }}
+                                  className="p-2 rounded-lg transition-all border hover:border-[color:var(--autocity-accent-30)] hover:text-ac-link"
                                   style={{ background: th.statInnerBg, borderColor: th.statInnerBorder, color: th.textSecondary }}>
                                   <Eye className="h-4 w-4" />
                                 </button>
-                                <button onClick={e => { e.stopPropagation(); toast.success('Downloading purchase...'); }}
+                                <button aria-label="Download" onClick={e => { e.stopPropagation(); toast.success('Downloading purchase...'); }}
                                   className="p-2 rounded-lg transition-all border hover:border-blue-500/30 hover:text-blue-400"
                                   style={{ background: th.statInnerBg, borderColor: th.statInnerBorder, color: th.textSecondary }}>
                                   <Download className="h-4 w-4" />
@@ -1013,12 +1013,12 @@ export default function PurchasesPage() {
                         onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}>
                         <div className="flex items-center gap-4 flex-1">
                           <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleSelectPurchase(purchase._id); } }} onClick={e => { e.stopPropagation(); toggleSelectPurchase(purchase._id); }}>
-                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${selectedPurchases.has(purchase._id) ? 'bg-[color:var(--autocity-accent)] border-[color:var(--autocity-accent)]' : ''}`}
+                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${selectedPurchases.has(purchase._id) ? 'bg-ac-action border-[color:var(--autocity-accent)]' : ''}`}
                               style={!selectedPurchases.has(purchase._id) ? { borderColor: th.dividerStrong } : {}}>
                               {selectedPurchases.has(purchase._id) && <CheckCircle className="h-3 w-3 text-white" />}
                             </div>
                           </div>
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <div className="w-10 h-10 rounded-xl bg-ac-action flex items-center justify-center group-hover:scale-110 transition-transform">
                             <FileText className="h-4 w-4 text-white" />
                           </div>
                           <div className="flex-1">
@@ -1038,7 +1038,7 @@ export default function PurchasesPage() {
                           </div>
                           <div className="text-right">
                             <p className="text-xs mb-1" style={{ color: th.textSecondary }}>Balance</p>
-                            <p className={`font-bold ${purchase.balanceDue > 0 ? 'text-orange-400' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
+                            <p className={`font-bold ${purchase.balanceDue > 0 ? 'text-ac-warning' : 'text-emerald-500'}`}>{formatCompactCurrency(purchase.balanceDue)}</p>
                           </div>
                           <div className="text-right">
                             <p className="text-xs mb-1" style={{ color: th.textSecondary }}>Date</p>
@@ -1059,10 +1059,10 @@ export default function PurchasesPage() {
             <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
               {[
                 { icon: <ShoppingCart className="h-4 w-4" style={{ color: th.textSecondary }} />, label:'Total Orders', value: stats.total, valueStyle: { color: th.textPrimary }, hoverBorder: th.dividerStrong },
-                { icon: <DollarSign className="h-4 w-4 text-emerald-400" />, label:'Total Value', value: formatCompactCurrency(stats.totalAmount), valueStyle: { color: th.textPrimary }, hoverBorder: isDark ? 'rgba(16,185,129,0.30)' : 'rgba(16,185,129,0.25)' },
-                { icon: <CheckCircle className="h-4 w-4 text-blue-400" />, label:'Total Paid', value: formatCompactCurrency(stats.totalPaid), valueStyle: { color: '#34d399' }, hoverBorder: isDark ? 'rgba(59,130,246,0.30)' : 'rgba(59,130,246,0.25)' },
-                { icon: <AlertCircle className="h-4 w-4 text-orange-400" />, label:'Outstanding', value: formatCompactCurrency(stats.totalDue), valueStyle: { color: stats.totalDue > 0 ? '#fb923c' : '#34d399' }, hoverBorder: isDark ? 'rgba(249,115,22,0.30)' : 'rgba(249,115,22,0.25)' },
-                { icon: <Activity className="h-4 w-4 text-purple-400" />, label:'Avg. Order', value: formatCompactCurrency(stats.averageOrderValue), valueStyle: { color: th.textPrimary }, hoverBorder: isDark ? 'rgba(168,85,247,0.30)' : 'rgba(168,85,247,0.25)' },
+                { icon: <DollarSign className="h-4 w-4 text-ac-positive" />, label:'Total Value', value: formatCompactCurrency(stats.totalAmount), valueStyle: { color: th.textPrimary }, hoverBorder: isDark ? 'rgba(16,185,129,0.30)' : 'rgba(16,185,129,0.25)' },
+                { icon: <CheckCircle className="h-4 w-4 text-ac-info" />, label:'Total Paid', value: formatCompactCurrency(stats.totalPaid), valueStyle: { color: '#34d399' }, hoverBorder: isDark ? 'rgba(59,130,246,0.30)' : 'rgba(59,130,246,0.25)' },
+                { icon: <AlertCircle className="h-4 w-4 text-ac-warning" />, label:'Outstanding', value: formatCompactCurrency(stats.totalDue), valueStyle: { color: stats.totalDue > 0 ? '#fb923c' : '#34d399' }, hoverBorder: isDark ? 'rgba(249,115,22,0.30)' : 'rgba(249,115,22,0.25)' },
+                { icon: <Activity className="h-4 w-4 text-ac-info" />, label:'Avg. Order', value: formatCompactCurrency(stats.averageOrderValue), valueStyle: { color: th.textPrimary }, hoverBorder: isDark ? 'rgba(168,85,247,0.30)' : 'rgba(168,85,247,0.25)' },
               ].map(card => (
                 <div key={card.label} className="rounded-xl p-4 transition-all border cursor-default"
                   style={{ background: th.cardBg, borderColor: th.summaryCardBorder }}
@@ -1083,9 +1083,9 @@ export default function PurchasesPage() {
               style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                  <Filter className="h-5 w-5 text-[color:var(--autocity-accent)]" />Filters
+                  <Filter className="h-5 w-5 text-ac-link" />Filters
                 </h2>
-                <button onClick={() => setShowFilters(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Close" onClick={() => setShowFilters(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
               </div>
               <div className="space-y-4">
@@ -1098,7 +1098,7 @@ export default function PurchasesPage() {
                   <div key={s.label}>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.textSecondary }}>{s.label}</label>
                     <select value={s.value} onChange={e => s.onChange(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/50"
+                      className="w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-ac-link"
                       style={inputStyle}>
                       {s.opts.map(([v,l]) => <option key={v} value={v}>{l}</option>)}
                     </select>
@@ -1111,7 +1111,7 @@ export default function PurchasesPage() {
                   <div key={d.label}>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.textSecondary }}>{d.label}</label>
                     <input type="date" value={d.value} onChange={e => d.onChange(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[color:var(--autocity-accent)]/50"
+                      className="w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-ac-link"
                       style={inputStyle} />
                   </div>
                 ))}
@@ -1119,7 +1119,7 @@ export default function PurchasesPage() {
                   <button onClick={clearFilters} className="px-4 py-3 rounded-xl font-medium active:scale-95 transition-all border"
                     style={{ background: th.modalCloseBg, borderColor: th.modalBorder, color: th.textSecondary }}>Clear All</button>
                   <button onClick={() => setShowFilters(false)}
-                    className="px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-lg active:scale-95">
+                    className="px-4 py-3 bg-ac-action text-ac-on-accent rounded-xl font-semibold hover:opacity-90 transition-all shadow-lg active:scale-95">
                     Apply Filters
                   </button>
                 </div>
@@ -1135,9 +1135,9 @@ export default function PurchasesPage() {
               style={{ background: th.modalBg, borderColor: th.modalBorder }}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: th.modalTitle }}>
-                  <Download className="h-5 w-5 text-[color:var(--autocity-accent)]" />Export Purchases
+                  <Download className="h-5 w-5 text-ac-link" />Export Purchases
                 </h2>
-                <button onClick={() => setShowExportModal(false)} className="p-2 rounded-xl transition-all"
+                <button aria-label="Close" onClick={() => setShowExportModal(false)} className="p-2 rounded-xl transition-all"
                   style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
               </div>
               <div className="space-y-3 mb-6">
@@ -1158,17 +1158,17 @@ export default function PurchasesPage() {
                         <p className="text-xs" style={{ color: th.textSecondary }}>{exp.sub}</p>
                       </div>
                     </div>
-                    <ChevronRight className="h-5 w-5 transition-colors group-hover:text-[color:var(--autocity-accent)]" style={{ color: th.textMuted }} />
+                    <ChevronRight className="h-5 w-5 transition-colors group-hover:text-ac-link" style={{ color: th.textMuted }} />
                   </button>
                 ))}
               </div>
               <div className="rounded-xl p-4 border" style={{ background: isDark ? 'rgba(59,130,246,0.10)' : 'rgba(59,130,246,0.07)', borderColor: isDark ? 'rgba(59,130,246,0.20)' : 'rgba(59,130,246,0.20)' }}>
                 <div className="flex items-start gap-3">
                   <div className="p-1.5 rounded-lg mt-0.5" style={{ background: isDark ? 'rgba(59,130,246,0.20)' : 'rgba(59,130,246,0.12)' }}>
-                    <Activity className="h-4 w-4 text-blue-400" />
+                    <Activity className="h-4 w-4 text-ac-info" />
                   </div>
                   <div>
-                    <p className="text-blue-400 font-medium text-sm mb-1">Export Summary</p>
+                    <p className="text-ac-info font-medium text-sm mb-1">Export Summary</p>
                     <p className="text-xs" style={{ color: th.textSecondary }}>
                       {filteredAndSortedPurchases.length} purchases • {formatCompactCurrency(stats.totalAmount)} total value
                     </p>

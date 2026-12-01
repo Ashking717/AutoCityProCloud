@@ -81,7 +81,7 @@ export default function StockPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:         isDark ? '#050505'                                                : '#f3f4f6',
+    pageBg:         'var(--ac-page)',
     // Header
     headerBgFrom:   isDark ? 'var(--autocity-header-from-dark)'                                                : 'var(--autocity-header-from-light)',
     headerBgVia:    isDark ? 'var(--autocity-header-via-dark)'                                                : 'var(--autocity-header-via-light)',
@@ -94,22 +94,22 @@ export default function StockPage() {
     headerBtnText:  isDark ? '#ffffff'                                                : 'var(--autocity-header-text-light)',
     headerBtnHover: isDark ? 'rgba(255,255,255,0.20)'                                 : 'rgba(0,0,0,0.14)',
     // Mobile header
-    mobileHeaderBg:  isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'       : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHeaderBg:  'var(--ac-panel)',
     mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.08)',
     mobileHeaderTitle: isDark ? '#ffffff'                                             : '#111827',
     mobileHeaderSub: isDark ? 'rgba(255,255,255,0.60)'                                : '#6b7280',
     mobileBtnBg:    isDark ? 'rgba(255,255,255,0.05)'                                 : 'rgba(0,0,0,0.05)',
     mobileBtnText:  isDark ? 'rgba(255,255,255,0.80)'                                 : '#374151',
-    mobileSearchBg: isDark ? 'rgba(255,255,255,0.10)'                                 : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                             : 'rgba(0,0,0,0.12)',
-    mobileSearchText:   isDark ? '#ffffff'                                            : '#111827',
-    mobileSearchPH:     isDark ? 'rgba(255,255,255,0.70)'                             : '#9ca3af',
+    mobileSearchBg: 'var(--ac-raised)',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText:   'var(--ac-text)',
+    mobileSearchPH:     'var(--ac-muted)',
     // Stat cards
-    cardBgFrom:     isDark ? '#0A0A0A'                                                : '#ffffff',
-    cardBgTo:       isDark ? '#050505'                                                : '#f9fafb',
-    cardBorder:     isDark ? 'rgba(255,255,255,0.10)'                                 : 'rgba(0,0,0,0.08)',
-    cardLabel:      isDark ? '#94a3b8'                                                : '#6b7280',
-    cardValue:      isDark ? '#ffffff'                                                : '#111827',
+    cardBgFrom:     'var(--ac-panel)',
+    cardBgTo:       'var(--ac-raised)',
+    cardBorder:     'var(--ac-border)',
+    cardLabel:      'var(--ac-muted)',
+    cardValue:      'var(--ac-text)',
     cardValueRed:   'var(--autocity-accent)',
     cardSubText:    isDark ? '#64748b'                                                : '#9ca3af',
     cardIconBg:     isDark ? 'var(--autocity-accent-10)'                                   : 'var(--autocity-accent-08)',
@@ -119,11 +119,11 @@ export default function StockPage() {
     alertTitle:     isDark ? '#ffffff'                                                : '#111827',
     alertSub:       isDark ? '#cbd5e1'                                                : '#374151',
     // Desktop filter panel
-    filterPanelBg:  isDark ? '#1e293b'                                                : '#ffffff',
-    filterPanelBorder: isDark ? '#334155'                                             : 'rgba(0,0,0,0.10)',
-    filterInputBg:  isDark ? '#0f172a'                                                : '#ffffff',
-    filterInputBorder: isDark ? '#334155'                                             : 'rgba(0,0,0,0.10)',
-    filterInputText: isDark ? '#ffffff'                                               : '#111827',
+    filterPanelBg:  'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterInputBg:  'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
     filterInputPH:  isDark ? '#64748b'                                                : '#9ca3af',
     filterInputIcon: isDark ? '#94a3b8'                                               : '#6b7280',
     filterTagBg:    isDark ? 'var(--autocity-accent-20)'                                   : 'var(--autocity-accent-10)',
@@ -132,19 +132,19 @@ export default function StockPage() {
     clearAllText:   isDark ? '#ffffff'                                                : '#374151',
     clearAllHover:  isDark ? '#1e293b'                                                : 'rgba(0,0,0,0.08)',
     // Stock list table
-    stockContainerBg:     isDark ? '#1e293b'                                          : '#ffffff',
-    stockContainerBorder: isDark ? '#334155'                                          : 'rgba(0,0,0,0.08)',
-    stockTableHeadBg:     isDark ? '#0f172a'                                          : '#f3f4f6',
+    stockContainerBg:     'var(--ac-panel)',
+    stockContainerBorder: 'var(--ac-border)',
+    stockTableHeadBg:     'var(--ac-raised)',
     stockTableHeadText:   isDark ? '#94a3b8'                                          : '#6b7280',
-    stockRowDivider:      isDark ? '#334155'                                          : 'rgba(0,0,0,0.06)',
+    stockRowDivider:      'var(--ac-border)',
     stockRowHover:        isDark ? 'rgba(255,255,255,0.04)'                           : 'rgba(0,0,0,0.02)',
-    stockCellPrimary:     isDark ? '#ffffff'                                          : '#111827',
-    stockCellSecondary:   isDark ? '#cbd5e1'                                          : '#374151',
+    stockCellPrimary:     'var(--ac-text)',
+    stockCellSecondary:   'var(--ac-muted)',
     stockCellMuted:       isDark ? '#64748b'                                          : '#9ca3af',
     // Mobile product cards
-    mobileCardBgFrom: isDark ? '#1e293b'                                              : '#ffffff',
-    mobileCardBgTo:   isDark ? '#0f172a'                                              : '#f9fafb',
-    mobileCardBorder: isDark ? '#334155'                                              : 'rgba(0,0,0,0.08)',
+    mobileCardBgFrom: 'var(--ac-panel)',
+    mobileCardBgTo:   'var(--ac-raised)',
+    mobileCardBorder: 'var(--ac-border)',
     mobileCardLabel:  isDark ? '#64748b'                                              : '#9ca3af',
     mobileCardDivider: isDark ? 'rgba(255,255,255,0.07)'                              : 'rgba(0,0,0,0.06)',
     emptyIcon:        isDark ? '#475569'                                              : '#d1d5db',
@@ -158,8 +158,8 @@ export default function StockPage() {
     islandText:       isDark ? '#ffffff'                                              : '#111827',
     islandDivider:    isDark ? 'rgba(255,255,255,0.20)'                              : 'rgba(0,0,0,0.12)',
     // Mobile menus
-    modalBg:          isDark ? 'linear-gradient(180deg,#050505,#0A0A0A)'              : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:      isDark ? 'rgba(255,255,255,0.10)'                              : 'rgba(0,0,0,0.08)',
+    modalBg:          'var(--ac-panel)',
+    modalBorder:      'var(--ac-border)',
     modalTitle:       isDark ? '#ffffff'                                              : '#111827',
     modalCloseBg:     isDark ? 'rgba(255,255,255,0.05)'                              : 'rgba(0,0,0,0.05)',
     modalCloseText:   isDark ? '#9ca3af'                                             : '#6b7280',
@@ -378,7 +378,7 @@ export default function StockPage() {
               style={{ background: th.islandBg, border: `1px solid ${th.islandBorder}` }}
             >
               <div className="flex items-center gap-3">
-                <Package className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                <Package className="h-3 w-3 text-ac-link" />
                 <span className="text-xs font-semibold" style={{ color: th.islandText }}>{totalStockCode}</span>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }} />
                 <span className="text-xs font-medium" style={{ color: th.islandText }}>{products.length} of {totalProducts}</span>
@@ -420,7 +420,7 @@ export default function StockPage() {
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <Filter className="h-4 w-4" />
                   {activeFilterCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-[color:var(--autocity-accent)] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">{activeFilterCount}</span>
+                    <span className="absolute -top-1 -right-1 bg-ac-action text-ac-on-accent text-xs rounded-full h-4 w-4 flex items-center justify-center">{activeFilterCount}</span>
                   )}
                 </button>
                 <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
@@ -484,7 +484,7 @@ export default function StockPage() {
                     <Filter className="h-4 w-4 group-hover:scale-110 transition-transform" />
                     <span>{showDesktopFilters ? 'Hide Filters' : 'Filters'}</span>
                     {activeFilterCount > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-[color:var(--autocity-accent)] text-white text-xs rounded-full min-w-[20px] h-5 px-1 flex items-center justify-center">
+                      <span className="absolute -top-2 -right-2 bg-ac-action text-ac-on-accent text-xs rounded-full min-w-[20px] h-5 px-1 flex items-center justify-center">
                         {activeFilterCount}
                       </span>
                     )}
@@ -809,7 +809,7 @@ export default function StockPage() {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="p-2 rounded-xl" style={{ background: th.cardIconBg }}>
-                    <Package className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                    <Package className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                   </div>
                 </div>
                 <p className="text-xs mb-1" style={{ color: th.cardLabel }}>{label}</p>
@@ -825,7 +825,7 @@ export default function StockPage() {
               style={{ background: th.alertBg, border: `1px solid ${th.alertBorder}` }}
             >
               <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 md:h-6 md:w-6 text-[color:var(--autocity-accent)] flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 md:h-6 md:w-6 text-ac-link flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-base md:text-lg font-semibold" style={{ color: th.alertTitle }}>{globalStats.lowStockCount} items need reordering</h3>
                   <p className="text-sm mt-1" style={{ color: th.alertSub }}>These products are running low on stock and need to be reordered soon.</p>
@@ -915,7 +915,7 @@ export default function StockPage() {
                 <Package className="h-16 w-16 mx-auto mb-4" style={{ color: th.emptyIcon }} />
                 <p className="text-lg font-medium" style={{ color: th.emptyText }}>No products found</p>
                 {activeFilterCount > 0 && (
-                  <button onClick={clearFilters} className="mt-4 px-4 py-2 bg-[color:var(--autocity-accent)] text-white rounded-lg hover:bg-[color:var(--autocity-accent-strong)] transition-colors">
+                  <button onClick={clearFilters} className="mt-4 px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-colors">
                     Clear Filters
                   </button>
                 )}
@@ -946,7 +946,7 @@ export default function StockPage() {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              {product.isVehicle && <Car className="h-4 w-4 flex-shrink-0 text-[color:var(--autocity-accent)]" />}
+                              {product.isVehicle && <Car className="h-4 w-4 flex-shrink-0 text-ac-link" />}
                               <h3 className="font-bold truncate" style={{ color: th.stockCellPrimary }}>{product.name}</h3>
                             </div>
                             <p className="text-xs font-mono mt-1" style={{ color: th.stockCellMuted }}>SKU {product.sku}</p>
@@ -1003,7 +1003,7 @@ export default function StockPage() {
                   })}
                   {isLoadingMore && (
                     <div className="col-span-full flex items-center justify-center gap-2 py-5">
-                      <Loader2 className="h-5 w-5 animate-spin text-[color:var(--autocity-accent)]" />
+                      <Loader2 className="h-5 w-5 animate-spin text-ac-link" />
                       <span className="text-sm" style={{ color: th.loaderText }}>Loading more products...</span>
                     </div>
                   )}
@@ -1029,7 +1029,7 @@ export default function StockPage() {
                         <div className="flex justify-between items-start mb-3">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              {product.isVehicle && <Car className="h-3 w-3 text-[color:var(--autocity-accent)]" />}
+                              {product.isVehicle && <Car className="h-3 w-3 text-ac-link" />}
                               <p className="text-sm font-semibold truncate" style={{ color: th.stockCellPrimary }}>{product.name}</p>
                             </div>
                             <p className="text-xs mt-1" style={{ color: th.mobileCardLabel }}>{product.sku}</p>
@@ -1088,7 +1088,7 @@ export default function StockPage() {
                           >
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-2">
-                                {product.isVehicle && <Car className="h-4 w-4 text-[color:var(--autocity-accent)]" />}
+                                {product.isVehicle && <Car className="h-4 w-4 text-ac-link" />}
                                 <div>
                                   <p className="font-medium" style={{ color: th.stockCellPrimary }}>{product.name}</p>
                                   <p className="text-xs" style={{ color: th.stockCellMuted }}>{product.sku}</p>
@@ -1115,7 +1115,7 @@ export default function StockPage() {
                             <td className="px-6 py-4 text-sm" style={{ color: th.stockCellSecondary }}>{formatProductQuantity(product.currentStock, product.unit)}</td>
                             <td className="px-6 py-4 text-sm" style={{ color: th.stockCellSecondary }}>{formatProductQuantity(product.minStock, product.unit)}</td>
                             <td className="px-6 py-4 text-sm" style={{ color: th.stockCellSecondary }}>{formatProductQuantity(product.reorderPoint, product.unit)}</td>
-                            <td className="px-6 py-4 text-sm font-semibold text-[color:var(--autocity-accent)]">{pCode}</td>
+                            <td className="px-6 py-4 text-sm font-semibold text-ac-link">{pCode}</td>
                             <td className="px-6 py-4">
                               <span className={`px-3 py-1.5 inline-flex items-center space-x-2 text-xs font-semibold rounded-full ${s.desktopClass}`}>
                                 {s.icon}<span>{s.text}</span>
@@ -1131,7 +1131,7 @@ export default function StockPage() {
                 {isLoadingMore && (
                   <div className="flex justify-center py-6" style={{ borderTop: `1px solid ${th.endBorder}` }}>
                     <div className="flex items-center gap-2">
-                      <Loader2 className="h-5 w-5 animate-spin text-[color:var(--autocity-accent)]" />
+                      <Loader2 className="h-5 w-5 animate-spin text-ac-link" />
                       <span className="text-sm" style={{ color: th.loaderText }}>Loading more products...</span>
                     </div>
                   </div>
@@ -1209,7 +1209,7 @@ export default function StockPage() {
                   Clear All
                 </button>
                 <button onClick={() => setShowFilters(false)}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg text-white font-semibold active:scale-95 transition-all">
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-lg text-ac-on-accent font-semibold active:scale-95 transition-all">
                   Apply Filters
                 </button>
               </div>

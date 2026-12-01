@@ -31,8 +31,7 @@ export default function LoadingScreen({
 
   return (
     <div 
-      className={`fixed inset-0 flex flex-col items-center justify-center overflow-hidden z-[100] ltr transition-colors duration-700 
-        ${isDark ? 'bg-[#050505] text-white' : 'bg-[#f8f9fa] text-[#111827]'}`}
+      className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden z-[100] ltr bg-ac-page text-ac-text"
     >
       {/* Dynamic Background Texture */}
       <div 
@@ -53,7 +52,7 @@ export default function LoadingScreen({
             alt="Auto City"
             fill
             className={`object-contain transition-all duration-700 
-              ${isDark ? 'drop-shadow-[0_0_25px_rgba(255,42,42,0.4)]' : 'drop-shadow-[0_0_15px_rgba(255,42,42,0.2)]'}`}
+              ${isDark ? 'drop-shadow-[0_0_25px_var(--autocity-accent-40)]' : 'drop-shadow-[0_0_15px_var(--autocity-accent-20)]'}`}
             priority
           />
         </div>
@@ -61,14 +60,14 @@ export default function LoadingScreen({
         {/* Digital Cluster Layout */}
         <div className="w-full">
           <div className="flex justify-between items-end mb-3">
-             <span className="text-[10px] font-bold tracking-[0.5em] text-[#ff2a2a] uppercase">
+             <span className="text-[10px] font-bold tracking-[0.5em] text-ac-link uppercase">
                Auto City Setup
              </span>
              <div className="flex items-baseline leading-none">
                <span className="text-6xl font-bold tracking-tighter">
                  {progress}
                </span>
-               <span className={`text-sm font-bold ml-1 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>%</span>
+               <span className="text-sm font-bold ml-1 text-ac-muted">%</span>
              </div>
           </div>
 
@@ -85,15 +84,15 @@ export default function LoadingScreen({
             
             {/* Active Fill (Always Red) */}
             <div 
-              className="h-full bg-[#ff2a2a] transition-all duration-300 ease-out shadow-[0_0_20px_#ff2a2a]"
+              className="h-full bg-ac-action transition-all duration-300 ease-out shadow-[0_0_20px_var(--autocity-accent-40)]"
               style={{ width: `${progress}%` }}
             />
           </div>
 
           {/* Redline Limit Visual */}
           <div className="w-full flex justify-end mt-2">
-             <div className={`h-1 w-8 rounded-full overflow-hidden ${isDark ? 'bg-[#ff2a2a]/20' : 'bg-[#ff2a2a]/10'}`}>
-                <div className={`h-full bg-[#ff2a2a] ${progress > 90 ? 'animate-pulse' : 'opacity-0'}`} />
+             <div className={`h-1 w-8 rounded-full overflow-hidden ${isDark ? 'bg-[var(--autocity-accent-20)]' : 'bg-[var(--autocity-accent-10)]'}`}>
+                <div className={`h-full bg-ac-action ${progress > 90 ? 'animate-pulse' : 'opacity-0'}`} />
              </div>
           </div>
         </div>
@@ -101,9 +100,8 @@ export default function LoadingScreen({
 
       {/* Origin Stamp */}
       <div className="absolute bottom-12 flex flex-col items-center gap-3">
-        <div className="h-[1px] w-8 bg-[#ff2a2a]"></div>
-        <span className={`text-[10px] font-bold tracking-[0.8em] uppercase transition-colors duration-700
-          ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>
+        <div className="h-[1px] w-8 bg-ac-action"></div>
+        <span className="text-[10px] font-bold tracking-[0.8em] uppercase text-ac-muted">
           Qatar
         </span>
       </div>

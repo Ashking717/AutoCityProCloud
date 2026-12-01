@@ -42,10 +42,27 @@ interface Props {
 
 export default function SalesTrendChart({ data, period, isMobile, formatCurrency }: Props) {
   const isDark = useTimeBasedTheme();
+  const [seriesColor, setSeriesColor] = useState({ line: '#ad3032', fill: 'rgba(232,69,69,0.1)' });
+
+  useEffect(() => {
+    // Canvas requires resolved colors and cannot interpret CSS custom properties.
+    const root = document.documentElement;
+    const readColors = () => {
+      const css = getComputedStyle(root);
+      setSeriesColor({
+        line: css.getPropertyValue('--ac-link').trim(),
+        fill: css.getPropertyValue('--autocity-accent-10').trim(),
+      });
+    };
+    readColors();
+    const observer = new MutationObserver(readColors);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-appearance', 'data-visual-theme'] });
+    return () => observer.disconnect();
+  }, []);
 
   const th = {
-    cardBg:        isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)' : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    cardBorder:    isDark ? 'rgba(255,255,255,0.10)'                  : 'rgba(0,0,0,0.08)',
+    cardBg:        'var(--ac-panel)',
+    cardBorder:    'var(--ac-border)',
     title:         isDark ? '#ffffff'                                 : '#111827',
     sub:           isDark ? '#9ca3af'                                 : '#6b7280',
     emptyIcon:     isDark ? '#4b5563'                                 : '#d1d5db',
@@ -77,7 +94,7 @@ export default function SalesTrendChart({ data, period, isMobile, formatCurrency
         backgroundColor: th.tooltipBg,
         titleColor: th.tooltipTitle,
         bodyColor: th.tooltipBody,
-        borderColor: 'var(--autocity-accent)',
+        borderColor: seriesColor.line,
         borderWidth: 1,
         padding: isMobile ? 8 : 12,
         cornerRadius: 8,
@@ -113,12 +130,12 @@ export default function SalesTrendChart({ data, period, isMobile, formatCurrency
       {
         label: 'Sales',
         data: data.data,
-        borderColor: 'var(--autocity-accent)',
-        backgroundColor: isDark ? 'var(--autocity-accent-10)' : 'var(--autocity-accent-07)',
+        borderColor: seriesColor.line,
+        backgroundColor: seriesColor.fill,
         fill: true,
         tension: 0.4,
         borderWidth: 2,
-        pointBackgroundColor: 'var(--autocity-accent)',
+        pointBackgroundColor: seriesColor.line,
         pointBorderColor: th.pointBorder,
         pointBorderWidth: 2,
         pointRadius: isMobile ? 2 : 4,
@@ -149,7 +166,7 @@ export default function SalesTrendChart({ data, period, isMobile, formatCurrency
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-sm md:text-lg font-bold flex items-center" style={{ color: th.title }}>
-            <TrendingUp className="h-4 w-4 md:h-5 md:w-5 mr-2 text-[color:var(--autocity-accent)]" />
+            <TrendingUp className="h-4 w-4 md:h-5 md:w-5 mr-2 text-ac-link" />
             Sales Trend
           </h2>
           <p className="text-[10px] md:text-sm mt-1" style={{ color: th.sub }}>

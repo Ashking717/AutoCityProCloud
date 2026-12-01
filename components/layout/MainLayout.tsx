@@ -1,6 +1,5 @@
 'use client';
 
-import { useTimeBasedTheme } from "@/lib/theme/appearanceMode";
 import { CSSProperties, ReactNode, useEffect, useState } from 'react';
 import Sidebar from './Sidebar';
 import { useActivityTracker } from '@/hooks/useActivityTracker';
@@ -14,7 +13,6 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, user, onLogout }: MainLayoutProps) {
   useActivityTracker(true);
-  const isDark = useTimeBasedTheme();
   const { setAuthenticated } = useAIWorker();
   const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false);
 
@@ -47,10 +45,9 @@ export default function MainLayout({ children, user, onLogout }: MainLayoutProps
 
   return (
     <div
-      className={`flex min-h-[100dvh] ${isDark ? 'bg-black text-white' : 'bg-white text-black'}`}
+      className="flex min-h-[100dvh] bg-ac-page text-ac-text"
       style={{
         '--autocity-desktop-sidebar-width': desktopSidebarCollapsed ? '5rem' : '18rem',
-        '--autocity-desktop-header-height': '10rem',
       } as CSSProperties}
       data-sidebar-collapsed={desktopSidebarCollapsed ? 'true' : 'false'}
     >
@@ -62,25 +59,10 @@ export default function MainLayout({ children, user, onLogout }: MainLayoutProps
       />
       <main
         data-autocity-main
-        className="flex-1 min-w-0 ml-0 pb-20 md:pb-0 transition-[margin] duration-300 md:ml-[var(--autocity-desktop-sidebar-width)]"
+        className="flex-1 min-w-0 ml-0 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0 transition-[margin] duration-300 md:ml-[var(--autocity-desktop-sidebar-width)]"
       >
         {children}
       </main>
-
-      <style>{`
-        html, body {
-          height: 100%;
-          background-color: ${isDark ? '#000000' : '#ffffff'};
-        }
-        body {
-          overscroll-behavior-y: none;
-          overflow-x: hidden;
-        }
-        @media (max-width: 768px) {
-          body { padding-bottom: env(safe-area-inset-bottom); }
-        }
-        * { -webkit-overflow-scrolling: touch; }
-      `}</style>
     </div>
   );
 }

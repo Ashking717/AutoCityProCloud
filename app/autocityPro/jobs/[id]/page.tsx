@@ -56,7 +56,7 @@ export default function JobDetailPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:            isDark ? "#050505"                                               : "#f3f4f6",
+    pageBg: 'var(--ac-page)',
     // Desktop header
     headerBgFrom:      isDark ? "var(--autocity-header-from-dark)"                                               : "var(--autocity-header-from-light)",
     headerBgVia:       isDark ? "var(--autocity-header-via-dark)"                                               : "var(--autocity-header-via-light)",
@@ -70,26 +70,26 @@ export default function JobDetailPage() {
     headerDeleteBg:    isDark ? "rgba(239,68,68,0.20)"                                  : "rgba(239,68,68,0.10)",
     headerDeleteText:  isDark ? "#fca5a5"                                               : "#dc2626",
     // Mobile header
-    mobileHeaderBg:    isDark ? "linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)"      : "linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)",
-    mobileHeaderBorder:isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    mobileHeaderTitle: isDark ? "#ffffff"                                               : "#111827",
-    mobileHeaderSub:   isDark ? "rgba(255,255,255,0.60)"                                : "#6b7280",
-    mobileBtnBg:       isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.05)",
-    mobileBtnText:     isDark ? "rgba(255,255,255,0.80)"                                : "#374151",
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     // Cards / panels
-    cardBg:            isDark ? "#0A0A0A"                                               : "#ffffff",
-    cardBorder:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    cardTitle:         isDark ? "#ffffff"                                               : "#111827",
-    cardSubtext:       isDark ? "#9ca3af"                                               : "#6b7280",
-    cardMuted:         isDark ? "#6b7280"                                               : "#9ca3af",
-    innerBg:           isDark ? "#111111"                                               : "#f3f4f6",
-    innerBorder:       isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    innerText:         isDark ? "#ffffff"                                               : "#111827",
-    innerMuted:        isDark ? "#9ca3af"                                               : "#6b7280",
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
+    cardTitle: 'var(--ac-text)',
+    cardSubtext: 'var(--ac-muted)',
+    cardMuted: 'var(--ac-muted)',
+    innerBg: 'var(--ac-raised)',
+    innerBorder: 'var(--ac-border)',
+    innerText: 'var(--ac-text)',
+    innerMuted: 'var(--ac-muted)',
     // Status change buttons
     statusBtnBg:       isDark ? "#111111"                                               : "#f3f4f6",
-    statusBtnBorder:   isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.08)",
-    statusBtnText:     isDark ? "#ffffff"                                               : "#111827",
+    statusBtnBorder: 'var(--ac-border)',
+    statusBtnText: 'var(--ac-text)',
     // Blue staff card
     staffBg:           isDark ? "rgba(59,130,246,0.10)"                                 : "rgba(59,130,246,0.06)",
     staffBorder:       isDark ? "rgba(59,130,246,0.20)"                                 : "rgba(59,130,246,0.15)",
@@ -100,10 +100,10 @@ export default function JobDetailPage() {
     convertedBorder:   isDark ? "rgba(34,197,94,0.30)"                                  : "rgba(34,197,94,0.20)",
     convertedText:     isDark ? "#86efac"                                               : "#15803d",
     // Item cards
-    itemBg:            isDark ? "#111111"                                               : "#f9fafb",
-    itemBorder:        isDark ? "rgba(255,255,255,0.05)"                                : "rgba(0,0,0,0.06)",
-    itemTitle:         isDark ? "#ffffff"                                               : "#111827",
-    itemMuted:         isDark ? "#9ca3af"                                               : "#6b7280",
+    itemBg: 'var(--ac-raised)',
+    itemBorder: 'var(--ac-border)',
+    itemTitle: 'var(--ac-text)',
+    itemMuted: 'var(--ac-muted)',
   };
 
   useEffect(() => { fetchUser(); if (jobId) fetchJob(); }, [jobId]);
@@ -156,10 +156,10 @@ export default function JobDetailPage() {
     if (isDark) {
       switch (status) {
         case "DRAFT":       return "bg-gray-500/20 text-gray-300 border-gray-500/30";
-        case "PENDING":     return "bg-yellow-500/20 text-yellow-300 border-yellow-500/30";
-        case "IN_PROGRESS": return "bg-blue-500/20 text-blue-300 border-blue-500/30";
-        case "COMPLETED":   return "bg-green-500/20 text-green-300 border-green-500/30";
-        case "CANCELLED":   return "bg-red-500/20 text-red-300 border-red-500/30";
+        case "PENDING":     return "bg-yellow-500/20 text-ac-warning border-yellow-500/30";
+        case "IN_PROGRESS": return "bg-blue-500/20 text-ac-info border-blue-500/30";
+        case "COMPLETED":   return "bg-green-500/20 text-ac-positive border-green-500/30";
+        case "CANCELLED":   return "bg-red-500/20 text-ac-negative border-red-500/30";
         default:            return "bg-gray-500/20 text-gray-300 border-gray-500/30";
       }
     } else {
@@ -178,9 +178,9 @@ export default function JobDetailPage() {
     if (isDark) {
       switch (priority) {
         case "LOW":    return "bg-gray-500/20 text-gray-300";
-        case "MEDIUM": return "bg-blue-500/20 text-blue-300";
-        case "HIGH":   return "bg-orange-500/20 text-orange-300";
-        case "URGENT": return "bg-red-500/20 text-red-300";
+        case "MEDIUM": return "bg-blue-500/20 text-ac-info";
+        case "HIGH":   return "bg-orange-500/20 text-ac-warning";
+        case "URGENT": return "bg-red-500/20 text-ac-negative";
         default:       return "bg-gray-500/20 text-gray-300";
       }
     } else {
@@ -229,7 +229,7 @@ export default function JobDetailPage() {
     <MainLayout user={user} onLogout={handleLogout}>
       <div className="flex items-center justify-center min-h-screen transition-colors duration-500" style={{ background: th.pageBg }}>
         <div className="text-center">
-          <RefreshCw className="h-8 w-8 text-[color:var(--autocity-accent)] animate-spin mx-auto mb-3" />
+          <RefreshCw className="h-8 w-8 text-ac-link animate-spin mx-auto mb-3" />
           <p style={{ color: th.cardSubtext }}>Loading job...</p>
         </div>
       </div>
@@ -240,7 +240,7 @@ export default function JobDetailPage() {
     <MainLayout user={user} onLogout={handleLogout}>
       <div className="flex items-center justify-center min-h-screen" style={{ background: th.pageBg }}>
         <div className="text-center">
-          <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-3" />
+          <AlertCircle className="h-12 w-12 text-ac-negative mx-auto mb-3" />
           <p className="text-lg" style={{ color: th.cardTitle }}>Job not found</p>
         </div>
       </div>
@@ -259,7 +259,7 @@ export default function JobDetailPage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -269,7 +269,7 @@ export default function JobDetailPage() {
                 </div>
               </div>
               {job.status !== "CANCELLED" && !job.convertedToSale && (
-                <button
+                <button aria-label="Edit"
                   onClick={() => router.push(`/autocityPro/jobs/${jobId}/edit`)}
                   className="p-2 rounded-xl active:scale-95 transition-all text-white"
                   style={{ background: "var(--autocity-accent)" }}>
@@ -286,7 +286,7 @@ export default function JobDetailPage() {
           <div className="px-6">
             <div className="flex justify-between items-start">
               <div className="flex items-center gap-4">
-                <button onClick={() => router.back()} className="p-2 rounded-lg transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-lg transition-all"
                   style={{ background: th.headerBtnBg, color: th.headerBtnText }}
                   onMouseEnter={e => (e.currentTarget.style.background = th.headerBtnHover)}
                   onMouseLeave={e => (e.currentTarget.style.background = th.headerBtnBg)}>
@@ -377,7 +377,7 @@ export default function JobDetailPage() {
               {job.description && (
                 <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                   <h2 className="text-lg font-bold mb-3 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                    <FileText className="h-5 w-5 text-[color:var(--autocity-accent)]" />Description
+                    <FileText className="h-5 w-5 text-ac-link" />Description
                   </h2>
                   <p className="whitespace-pre-wrap" style={{ color: th.cardSubtext }}>{job.description}</p>
                 </div>
@@ -386,14 +386,14 @@ export default function JobDetailPage() {
               {/* Items */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                  <Package className="h-5 w-5 text-[color:var(--autocity-accent)]" />Items ({job.items.length})
+                  <Package className="h-5 w-5 text-ac-link" />Items ({job.items.length})
                 </h2>
                 <div className="space-y-3">
                   {job.items.map((item) => (
                     <div key={`${item.sku}-${item.name}`} className="rounded-lg p-3 md:p-4" style={{ background: th.itemBg, border: `1px solid ${th.itemBorder}` }}>
                       <div className="flex-1">
                         <h3 className="font-semibold text-sm md:text-base flex items-center gap-2" style={{ color: th.itemTitle }}>
-                          {item.isLabor && <Wrench className="h-4 w-4 text-[color:var(--autocity-accent)]" />}
+                          {item.isLabor && <Wrench className="h-4 w-4 text-ac-link" />}
                           {item.name}
                         </h3>
                         <p className="text-xs mt-1" style={{ color: th.itemMuted }}>SKU: {item.sku}</p>
@@ -448,7 +448,7 @@ export default function JobDetailPage() {
               {/* Customer */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                  <User className="h-5 w-5 text-[color:var(--autocity-accent)]" />Customer
+                  <User className="h-5 w-5 text-ac-link" />Customer
                 </h2>
                 <div>
                   <p className="text-sm" style={{ color: th.cardMuted }}>Name:</p>
@@ -460,10 +460,10 @@ export default function JobDetailPage() {
               {job.vehicleRegistrationNumber && (
                 <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                   <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                    <Car className="h-5 w-5 text-[color:var(--autocity-accent)]" />Vehicle
+                    <Car className="h-5 w-5 text-ac-link" />Vehicle
                   </h2>
                   <div className="space-y-2 text-sm">
-                    <div><p style={{ color: th.cardMuted }}>Registration:</p><p className="font-mono font-bold text-[color:var(--autocity-accent)]">{job.vehicleRegistrationNumber}</p></div>
+                    <div><p style={{ color: th.cardMuted }}>Registration:</p><p className="font-mono font-bold text-ac-link">{job.vehicleRegistrationNumber}</p></div>
                     {job.vehicleMake && <div><p style={{ color: th.cardMuted }}>Make & Model:</p><p style={{ color: th.cardTitle }}>{job.vehicleMake} {job.vehicleModel}</p></div>}
                     {job.vehicleYear && <div><p style={{ color: th.cardMuted }}>Year:</p><p style={{ color: th.cardTitle }}>{job.vehicleYear}</p></div>}
                     {job.vehicleColor && <div><p style={{ color: th.cardMuted }}>Color:</p><p style={{ color: th.cardTitle }}>{job.vehicleColor}</p></div>}
@@ -477,7 +477,7 @@ export default function JobDetailPage() {
                 <div className="rounded-xl p-4 md:p-6 transition-colors duration-500"
                   style={{ background: th.cardBg, border: `1px solid ${th.staffBorder}` }}>
                   <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                    <UserCog className="h-5 w-5 text-blue-400" />Assigned Staff
+                    <UserCog className="h-5 w-5 text-ac-info" />Assigned Staff
                   </h2>
                   <div className="p-3 rounded-lg" style={{ background: th.staffBg, border: `1px solid ${th.staffBorder}` }}>
                     <p className="font-semibold" style={{ color: th.staffText }}>{job.assignedTo.firstName} {job.assignedTo.lastName}</p>
@@ -489,7 +489,7 @@ export default function JobDetailPage() {
               {/* Dates */}
               <div className="rounded-xl p-4 md:p-6 transition-colors duration-500" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: th.cardTitle }}>
-                  <Calendar className="h-5 w-5 text-[color:var(--autocity-accent)]" />Dates
+                  <Calendar className="h-5 w-5 text-ac-link" />Dates
                 </h2>
                 <div className="space-y-3 text-sm">
                   <div><p style={{ color: th.cardMuted }}>Created:</p><p style={{ color: th.cardTitle }}>{new Date(job.createdAt).toLocaleString()}</p></div>

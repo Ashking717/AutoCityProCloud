@@ -67,36 +67,36 @@ export default function ExpensesPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:           isDark ? '#050505'                                                    : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     // Desktop header
     desktopHeaderBg:  isDark ? 'linear-gradient(135deg,var(--autocity-header-from-dark),var(--autocity-header-via-dark),var(--autocity-header-to-dark))'           : 'linear-gradient(135deg,var(--autocity-header-from-light),var(--autocity-header-via-light),var(--autocity-header-to-light))',
     desktopHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                                 : 'rgba(0,0,0,0.08)',
     desktopHeaderTitle: isDark ? '#ffffff'                                                  : 'var(--autocity-header-text-light)',
     desktopHeaderSub: isDark ? 'rgba(255,255,255,0.80)'                                    : 'var(--autocity-header-sub-light)',
     // Mobile header
-    mobileHeaderBg:   isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'          : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
-    mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                                  : 'rgba(0,0,0,0.08)',
-    mobileHeaderTitle: isDark ? '#ffffff'                                                   : '#111827',
-    mobileHeaderSub:  isDark ? 'rgba(255,255,255,0.60)'                                    : '#6b7280',
-    mobileBtnBg:      isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    mobileBtnText:    isDark ? 'rgba(255,255,255,0.80)'                                    : '#374151',
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     // Mobile search
     mobileSearchBg:   isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.06)',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                                  : 'rgba(0,0,0,0.12)',
-    mobileSearchText: isDark ? '#ffffff'                                                    : '#111827',
-    mobileSearchPH:   isDark ? 'rgba(255,255,255,0.70)'                                    : '#9ca3af',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText: 'var(--ac-text)',
+    mobileSearchPH: 'var(--ac-muted)',
     // Desktop header buttons
     desktopBtnBg:     isDark ? 'rgba(255,255,255,0.10)'                                    : 'var(--autocity-accent-10)',
     desktopBtnBorder: isDark ? 'rgba(255,255,255,0.20)'                                    : 'var(--autocity-accent-25)',
     desktopBtnText:   isDark ? '#ffffff'                                                    : 'var(--autocity-header-text-light)',
     // Cards
     cardBg:           isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    cardBorder:       isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
+    cardBorder: 'var(--ac-border)',
     cardBorderHover:  isDark ? 'var(--autocity-accent-30)'                                      : 'var(--autocity-accent-25)',
     // Stat cards inner
     statIconBg:       isDark ? 'var(--autocity-accent-10)'                                      : 'var(--autocity-accent-08)',
-    statLabel:        isDark ? '#94a3b8'                                                    : '#6b7280',
-    statValueWhite:   isDark ? '#ffffff'                                                    : '#111827',
+    statLabel: 'var(--ac-muted)',
+    statValueWhite: 'var(--ac-text)',
     // Alert banner
     alertBg:          isDark ? 'var(--autocity-accent-10)'                                      : 'rgba(254,202,202,0.50)',
     alertBorder:      isDark ? 'var(--autocity-accent-20)'                                      : 'rgba(220,38,38,0.20)',
@@ -104,48 +104,48 @@ export default function ExpensesPage() {
     alertSub:         isDark ? '#cbd5e1'                                                    : 'var(--autocity-header-sub-light)',
     // Filter panel
     filterBg:         isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    filterBorder:     isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    filterLabel:      isDark ? '#cbd5e1'                                                    : '#374151',
+    filterBorder: 'var(--ac-border)',
+    filterLabel: 'var(--ac-text)',
     // Inputs/selects
-    inputBg:          isDark ? '#050505'                                                    : '#ffffff',
-    inputBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.12)',
-    inputText:        isDark ? '#ffffff'                                                    : '#111827',
+    inputBg: 'var(--ac-raised)',
+    inputBorder: 'var(--ac-border)',
+    inputText: 'var(--ac-text)',
     // List panel
     listPanelBg:      isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    listPanelBorder:  isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    listTitle:        isDark ? '#ffffff'                                                    : '#111827',
-    listSubtitle:     isDark ? '#94a3b8'                                                    : '#6b7280',
+    listPanelBorder: 'var(--ac-border)',
+    listTitle: 'var(--ac-text)',
+    listSubtitle: 'var(--ac-muted)',
     // Table
-    tableHeadBg:      isDark ? '#050505'                                                    : '#f9fafb',
-    tableHeadText:    isDark ? '#cbd5e1'                                                    : '#6b7280',
+    tableHeadBg: 'var(--ac-raised)',
+    tableHeadText: 'var(--ac-muted)',
     tableRowDivider:  isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.06)',
-    tableRowHover:    isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.02)',
-    tableCellText:    isDark ? '#cbd5e1'                                                    : '#374151',
-    tableCellTextPrimary: isDark ? '#ffffff'                                                : '#111827',
+    tableRowHover: 'var(--ac-raised)',
+    tableCellText: 'var(--ac-text)',
+    tableCellTextPrimary: 'var(--ac-text)',
     // Mobile item card
     mobileItemBg:     isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'                   : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    mobileItemBorder: isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    mobileItemLabel:  isDark ? '#6b7280'                                                    : '#9ca3af',
-    mobileItemText:   isDark ? '#ffffff'                                                    : '#111827',
-    mobileItemRowBorder: isDark ? 'rgba(255,255,255,0.10)'                                 : 'rgba(0,0,0,0.06)',
+    mobileItemBorder: 'var(--ac-border)',
+    mobileItemLabel: 'var(--ac-muted)',
+    mobileItemText: 'var(--ac-text)',
+    mobileItemRowBorder: 'var(--ac-border)',
     // Empty state
-    emptyIcon:        isDark ? '#475569'                                                    : '#d1d5db',
-    emptyText:        isDark ? '#94a3b8'                                                    : '#6b7280',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     // Modals
     modalOverlay:     isDark ? 'rgba(0,0,0,0.80)'                                          : 'rgba(0,0,0,0.50)',
     modalBg:          isDark ? 'linear-gradient(180deg,#050505,#0A0A0A)'                   : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:      isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    modalTitle:       isDark ? '#ffffff'                                                    : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:     isDark ? 'rgba(255,255,255,0.05)'                                    : 'rgba(0,0,0,0.05)',
-    modalCloseText:   isDark ? '#9ca3af'                                                    : '#6b7280',
+    modalCloseText: 'var(--ac-muted)',
     modalItemBg:      isDark ? '#0A0A0A'                                                    : '#ffffff',
-    modalItemBorder:  isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
-    modalItemText:    isDark ? '#d1d5db'                                                    : '#374151',
+    modalItemBorder: 'var(--ac-border)',
+    modalItemText: 'var(--ac-text)',
     divider:          isDark ? 'rgba(255,255,255,0.10)'                                    : 'rgba(0,0,0,0.08)',
   };
 
   const inputStyle = { background: th.inputBg, border: `1px solid ${th.inputBorder}`, color: th.inputText };
-  const inputClass = "focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent";
+  const inputClass = "focus:ring-2 focus:ring-ac-link focus:border-transparent";
 
   useEffect(() => {
     fetchUser(); fetchExpenses();
@@ -186,10 +186,10 @@ export default function ExpensesPage() {
   const getStatusColor = (status: string) => {
     if (isDark) {
       switch (status) {
-        case "PAID":          return "bg-green-900/20 text-green-400 border border-green-800/50";
-        case "PARTIALLY_PAID":return "bg-yellow-900/20 text-yellow-400 border border-yellow-800/50";
-        case "PENDING":       return "bg-blue-900/20 text-blue-400 border border-blue-800/50";
-        case "CANCELLED":     return "bg-red-900/20 text-red-400 border border-red-800/50";
+        case "PAID":          return "bg-green-900/20 text-ac-positive border border-green-800/50";
+        case "PARTIALLY_PAID":return "bg-yellow-900/20 text-ac-warning border border-yellow-800/50";
+        case "PENDING":       return "bg-blue-900/20 text-ac-info border border-blue-800/50";
+        case "CANCELLED":     return "bg-red-900/20 text-ac-negative border border-red-800/50";
         default:              return "bg-gray-900/20 text-gray-400 border border-gray-800/50";
       }
     } else {
@@ -255,20 +255,20 @@ export default function ExpensesPage() {
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Receipt className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">{formatCompactCurrency(summary.total)}</span>
+                  <Receipt className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">{formatCompactCurrency(summary.total)}</span>
                 </div>
-                <div className="h-3 w-px bg-white/20" />
-                <span className="text-white text-xs font-medium">{expenses.length} expenses</span>
+                <div className="h-3 w-px bg-ac-border" />
+                <span className="text-ac-text text-xs font-medium">{expenses.length} expenses</span>
                 {summary.pending > 0 && (
                   <>
-                    <div className="h-3 w-px bg-white/20" />
+                    <div className="h-3 w-px bg-ac-border" />
                     <div className="flex items-center gap-1">
-                      <AlertTriangle className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                      <span className="text-[color:var(--autocity-accent)] text-xs font-medium">{summary.pending}</span>
+                      <AlertTriangle className="h-3 w-3 text-ac-link" />
+                      <span className="text-ac-link text-xs font-medium">{summary.pending}</span>
                     </div>
                   </>
                 )}
@@ -283,7 +283,7 @@ export default function ExpensesPage() {
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Go back" onClick={() => router.back()} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -296,11 +296,11 @@ export default function ExpensesPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => setShowFilters(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Show filters" onClick={() => setShowFilters(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <Filter className="h-4 w-4" />
                 </button>
-                <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="More actions" onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -338,7 +338,7 @@ export default function ExpensesPage() {
                   <Download className="h-4 w-4 group-hover:scale-110 transition-transform" /><span>Export CSV</span>
                 </button>
                 <button onClick={() => setShowCreateModal(true)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] border border-[color:var(--autocity-accent-30)] text-white rounded-lg hover:opacity-90 transition-all group">
+                  className="flex items-center space-x-2 px-4 py-2.5 bg-ac-action border border-[color:var(--autocity-accent-30)] text-ac-on-accent rounded-lg hover:opacity-90 transition-all group">
                   <Plus className="h-4 w-4 group-hover:scale-110 transition-transform" /><span>Record Expense</span>
                 </button>
               </div>
@@ -361,7 +361,7 @@ export default function ExpensesPage() {
                 onMouseLeave={e => (e.currentTarget.style.borderColor = th.cardBorder)}>
                 <div className="flex items-center justify-between mb-2">
                   <div className="p-2 rounded-xl" style={{ background: th.statIconBg }}>
-                    <stat.icon className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--autocity-accent)]" />
+                    <stat.icon className="h-4 w-4 md:h-5 md:w-5 text-ac-link" />
                   </div>
                 </div>
                 <p className="text-xs mb-1" style={{ color: th.statLabel }}>{stat.label}</p>
@@ -375,7 +375,7 @@ export default function ExpensesPage() {
             <div className="border-l-4 border-[color:var(--autocity-accent)] p-4 md:p-6 mb-6 rounded-xl active:scale-[0.98] transition-all"
               style={{ background: th.alertBg, borderColor: th.alertBorder }}>
               <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 md:h-6 md:w-6 text-[color:var(--autocity-accent)] flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 md:h-6 md:w-6 text-ac-link flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-base md:text-lg font-semibold" style={{ color: th.alertText }}>
                     {summary.pending} pending expenses
@@ -450,7 +450,7 @@ export default function ExpensesPage() {
                 <Receipt className="h-16 w-16 mx-auto mb-4" style={{ color: th.emptyIcon }} />
                 <p className="text-lg font-medium" style={{ color: th.emptyText }}>No expenses found</p>
                 <button onClick={() => setShowCreateModal(true)}
-                  className="mt-4 px-6 py-2.5 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 transition-opacity inline-flex items-center space-x-2">
+                  className="mt-4 px-6 py-2.5 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 transition-opacity inline-flex items-center space-x-2">
                   <Plus className="w-4 h-4" /><span>Record First Expense</span>
                 </button>
               </div>
@@ -469,7 +469,7 @@ export default function ExpensesPage() {
                         <div className="flex justify-between items-start mb-3">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
-                              <CatIcon className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                              <CatIcon className="h-3 w-3 text-ac-link" />
                               <p className="text-sm font-semibold truncate" style={{ color: th.mobileItemText }}>{expense.expenseNumber}</p>
                             </div>
                             <p className="text-xs" style={{ color: th.mobileItemLabel }}>{new Date(expense.expenseDate).toLocaleDateString()}</p>
@@ -489,18 +489,17 @@ export default function ExpensesPage() {
                           </div>
                           <div>
                             <span className="text-[10px] uppercase block mb-1" style={{ color: th.mobileItemLabel }}>Paid</span>
-                            <p className="text-sm font-semibold text-green-400">QR {expense.amountPaid?.toLocaleString()}</p>
+                            <p className="text-sm font-semibold text-ac-positive">QR {expense.amountPaid?.toLocaleString()}</p>
                           </div>
                           <div>
                             <span className="text-[10px] uppercase block mb-1" style={{ color: th.mobileItemLabel }}>Balance</span>
-                            <p className="text-sm font-semibold text-[color:var(--autocity-accent)]">QR {expense.balanceDue?.toLocaleString()}</p>
+                            <p className="text-sm font-semibold text-ac-link">QR {expense.balanceDue?.toLocaleString()}</p>
                           </div>
                           <div className="flex items-end justify-end">
-                            <Link href={`/autocityPro/expenses/${expense._id}`}>
-                              <button className="p-2 rounded-lg transition-colors"
+                            <Link href={`/autocityPro/expenses/${expense._id}`} aria-label="View expense details"
+                                className="p-2 rounded-lg transition-colors"
                                 style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                                 <Eye className="h-3 w-3" />
-                              </button>
                             </Link>
                           </div>
                         </div>
@@ -538,7 +537,7 @@ export default function ExpensesPage() {
                             <td className="px-6 py-4">
                               <div className="flex items-center space-x-2">
                                 <div className="p-1.5 rounded" style={{ background: th.mobileBtnBg }}>
-                                  <CatIcon className="w-4 h-4 text-[color:var(--autocity-accent)]" />
+                                  <CatIcon className="w-4 h-4 text-ac-link" />
                                 </div>
                                 <span style={{ color: th.tableCellText }}>{cfg.label}</span>
                               </div>
@@ -547,7 +546,7 @@ export default function ExpensesPage() {
                             <td className="px-6 py-4 text-right font-semibold" style={{ color: th.tableCellTextPrimary }}>
                               QR {expense.grandTotal?.toLocaleString()}
                             </td>
-                            <td className="px-6 py-4 text-right text-green-400">
+                            <td className="px-6 py-4 text-right text-ac-positive">
                               QR {expense.amountPaid?.toLocaleString()}
                             </td>
                             <td className="px-6 py-4 text-center">
@@ -589,7 +588,7 @@ export default function ExpensesPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Filters</h2>
-              <button onClick={() => setShowFilters(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+              <button aria-label="Close" onClick={() => setShowFilters(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
             </div>
             <div className="space-y-4">
@@ -617,7 +616,7 @@ export default function ExpensesPage() {
                   className="flex-1 px-4 py-3 rounded-lg transition-colors active:scale-95 border"
                   style={{ background: th.modalItemBg, borderColor: th.modalItemBorder, color: th.modalItemText }}>Clear</button>
                 <button onClick={() => { fetchExpenses(); setShowFilters(false); }}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-lg text-white font-semibold active:scale-95 transition-all">Apply</button>
+                  className="flex-1 px-4 py-3 bg-ac-action rounded-lg text-ac-on-accent font-semibold active:scale-95 transition-all">Apply</button>
               </div>
             </div>
           </div>
@@ -631,7 +630,7 @@ export default function ExpensesPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Actions</h2>
-              <button onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl active:scale-95 transition-all"
+              <button aria-label="Close" onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl active:scale-95 transition-all"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}><X className="h-5 w-5" /></button>
             </div>
             <div className="space-y-3">

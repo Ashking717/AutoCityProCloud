@@ -4,6 +4,8 @@ import {
   useState,
   useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { formatCurrency } from '@/lib/utils/helpers';
+import { reportDateRange } from '../reportDates';
 import MainLayout from '@/components/layout/MainLayout';
 import { 
   Download,
@@ -24,27 +26,16 @@ export default function CustomerLedgerPage() {
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [showDynamicIsland, setShowDynamicIsland] = useState(true);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [customers, setCustomers] = useState<any[]>([]);
   const [selectedCustomer, setSelectedCustomer] = useState<any>(null);
   const [ledgerData, setLedgerData] = useState<any>(null);
-  const [dateRange, setDateRange] = useState({
-    fromDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0],
-    toDate: new Date().toISOString().split('T')[0],
-  });
+  const [dateRange, setDateRange] = useState(() => reportDateRange('month'));
   
   useEffect(() => {
     fetchUser();
     fetchCustomers();
 
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkIfMobile();
-    window.addEventListener('resize', checkIfMobile);
-    return () => window.removeEventListener('resize', checkIfMobile);
   }, []);
   
   const fetchUser = async () => {
@@ -103,45 +94,27 @@ export default function CustomerLedgerPage() {
     window.location.href = '/autocityPro/login';
   };
 
-  const formatCompactCurrency = (amount: number) => {
-    if (amount >= 1000000) return `QR${(amount / 1000000).toFixed(1)}M`;
-    if (amount >= 10000) return `QR${(amount / 1000).toFixed(1)}K`;
-    return `QR${amount.toFixed(0)}`;
-  };
   
   // Customer List View
   if (!selectedCustomer) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="min-h-screen bg-[#050505]">
-          {/* Dynamic Island - Mobile Only */}
-          {isMobile && showDynamicIsland && (
-            <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-              <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
-                <div className="flex items-center gap-3">
-                  <Users className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">{customers.length}</span>
-                  <div className="h-3 w-px bg-white/20"></div>
-                  <span className="text-white/80 text-xs">Customers</span>
-                </div>
-              </div>
-            </div>
-          )}
+        <div className="min-h-screen bg-ac-page text-ac-text">
 
           {/* Mobile Header */}
-          <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+          <div className="md:hidden bg-gradient-to-br from-ac-panel via-ac-page to-ac-panel border-b border-ac-border backdrop-blur-xl">
             <div className="px-4 py-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <button
+                  <button aria-label="Go back"
                     onClick={() => router.back()}
-                    className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                    className="p-2 rounded-xl bg-ac-raised text-ac-text hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <div>
-                    <h1 className="text-xl font-bold text-white">Customer Ledger</h1>
-                    <p className="text-xs text-white/60">{customers.length} customers</p>
+                    <h1 className="text-xl font-bold text-ac-text">Customer Ledger</h1>
+                    <p className="text-xs text-ac-muted">{customers.length} customers</p>
                   </div>
                 </div>
               </div>
@@ -149,7 +122,7 @@ export default function CustomerLedgerPage() {
           </div>
 
           {/* Desktop Header */}
-          <div className="hidden md:block py-4 md:py-5 bg-gradient-to-r from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border border-[color:var(--autocity-accent-30)] shadow-lg overflow-hidden relative">
+          <div className="hidden md:block py-4 md:py-5 bg-gradient-to-r from-ac-panel via-ac-panel to-[color:var(--autocity-accent-10)] bg-ac-panel border border-[color:var(--autocity-accent-30)] shadow-lg overflow-hidden relative">
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSIjRjg0NTQ1IiBmaWxsLW9wYWNpdHk9IjAuMSIgZmlsbC1ydWxlPSJldmVub2RkIj48Y2lyY2xlIGN4PSIzIiBjeT0iMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzIiBjeT0iMTMiIHI9IjMiLz48L2c+PC9zdmc+')] opacity-20"></div>
             
             <div className="px-8 relative z-10">
@@ -157,16 +130,16 @@ export default function CustomerLedgerPage() {
                 <div className="flex items-center space-x-3">
                   <button
                     onClick={() => router.back()}
-                    className="flex items-center space-x-2 text-white/90 hover:text-white transition-colors"
+                    className="flex items-center space-x-2 text-ac-text hover:text-ac-text transition-colors"
                   >
                     <ChevronLeft className="h-5 w-5" />
                     <span>Back</span>
                   </button>
-                  <div className="h-8 w-0.5 bg-white/30"></div>
-                  <Users className="h-8 w-8 text-white" />
+                  <div className="h-8 w-0.5 bg-ac-border"></div>
+                  <Users className="h-8 w-8 text-ac-text" />
                   <div>
-                    <h1 className="text-3xl font-bold text-white">Customer Ledger</h1>
-                    <p className="text-white/90 mt-1">Select a customer to view their account statement</p>
+                    <h1 className="text-3xl font-bold text-ac-text">Customer Ledger</h1>
+                    <p className="text-ac-text mt-1">Select a customer to view their account statement</p>
                   </div>
                 </div>
               </div>
@@ -174,18 +147,18 @@ export default function CustomerLedgerPage() {
           </div>
           
           {/* Customer List */}
-          <div className="px-4 md:px-8 pt-[120px] md:pt-6 pb-6">
+          <div className="px-4 md:px-8 pt-4 md:pt-6 pb-6">
             {/* Mobile Card View */}
             <div className="md:hidden space-y-3">
               {loading ? (
                 <div className="text-center py-12">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--autocity-accent)] mx-auto mb-4"></div>
-                  <p className="text-white/60">Loading customers...</p>
+                  <p className="text-ac-muted">Loading customers...</p>
                 </div>
               ) : customers.length === 0 ? (
                 <div className="text-center py-12">
-                  <Users className="h-12 w-12 mx-auto mb-2 text-white/20" />
-                  <p className="text-white/60">No customers found</p>
+                  <Users className="h-12 w-12 mx-auto mb-2 text-ac-muted" />
+                  <p className="text-ac-muted">No customers found</p>
                 </div>
               ) : (
                 customers.map((customer) => (
@@ -195,28 +168,28 @@ export default function CustomerLedgerPage() {
                     tabIndex={0}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fetchLedger(customer._id); } }}
                     onClick={() => fetchLedger(customer._id)}
-                    className="bg-[#0A0A0A] rounded-xl p-4 border border-white/5 active:scale-[0.98] transition-all"
+                    className="bg-ac-panel rounded-xl p-4 border border-ac-border active:scale-[0.98] transition-all"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-white truncate">{customer.name}</p>
-                        <p className="text-xs text-white/60">{customer.phone}</p>
+                        <p className="text-sm font-semibold text-ac-text break-words">{customer.name}</p>
+                        <p className="text-xs text-ac-muted">{customer.phone}</p>
                       </div>
-                      <ArrowRight className="h-5 w-5 text-[color:var(--autocity-accent)] flex-shrink-0" />
+                      <ArrowRight className="h-5 w-5 text-ac-link flex-shrink-0" />
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div>
-                        <p className="text-white/40 mb-1">Sales</p>
-                        <p className="text-white font-medium truncate">{formatCompactCurrency(customer.totalSales)}</p>
+                        <p className="text-ac-muted mb-1">Sales</p>
+                        <p className="text-ac-text font-medium break-words tabular-nums">{formatCurrency(customer.totalSales)}</p>
                       </div>
                       <div>
-                        <p className="text-white/40 mb-1">Paid</p>
-                        <p className="text-green-400 font-medium truncate">{formatCompactCurrency(customer.totalPaid)}</p>
+                        <p className="text-ac-muted mb-1">Paid</p>
+                        <p className="text-ac-positive font-medium break-words tabular-nums">{formatCurrency(customer.totalPaid)}</p>
                       </div>
                       <div>
-                        <p className="text-white/40 mb-1">Balance</p>
-                        <p className={`font-semibold truncate ${customer.balance > 0 ? 'text-red-400' : 'text-green-400'}`}>
-                          {formatCompactCurrency(customer.balance)}
+                        <p className="text-ac-muted mb-1">Balance</p>
+                        <p className={`font-semibold break-words tabular-nums ${customer.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
+                          {formatCurrency(customer.balance)}
                         </p>
                       </div>
                     </div>
@@ -226,51 +199,51 @@ export default function CustomerLedgerPage() {
             </div>
 
             {/* Desktop Table View */}
-            <div className="hidden md:block bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 overflow-hidden">
-              <table className="min-w-full divide-y divide-white/5">
-                <thead className="bg-[#111111]">
+            <div className="hidden md:block bg-ac-panel rounded-xl shadow-lg border border-ac-border overflow-x-auto">
+              <table className="min-w-full divide-y divide-ac-border">
+                <thead className="bg-ac-raised">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">Customer</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Total Sales</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Total Paid</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Balance</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Action</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Customer</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Total Sales</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Total Paid</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Balance</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-ac-border">
                   {loading ? (
                     <tr>
-                      <td colSpan={5} className="px-6 py-12 text-center text-white/60">
+                      <td colSpan={5} className="px-6 py-12 text-center text-ac-muted">
                         Loading customers...
                       </td>
                     </tr>
                   ) : customers.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-6 py-12 text-center">
-                        <Users className="h-12 w-12 mx-auto mb-2 text-white/20" />
-                        <p className="text-white/60">No customers found</p>
+                        <Users className="h-12 w-12 mx-auto mb-2 text-ac-muted" />
+                        <p className="text-ac-muted">No customers found</p>
                       </td>
                     </tr>
                   ) : (
                     customers.map((customer) => (
-                      <tr key={customer._id} className="hover:bg-white/5 transition-colors">
+                      <tr key={customer._id} className="hover:bg-ac-raised transition-colors">
                         <td className="px-6 py-4">
                           <div>
-                            <p className="text-sm font-medium text-white">{customer.name}</p>
-                            <p className="text-xs text-white/60">{customer.phone}</p>
+                            <p className="text-sm font-medium text-ac-text">{customer.name}</p>
+                            <p className="text-xs text-ac-muted">{customer.phone}</p>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-sm text-right text-white">QAR {customer.totalSales.toFixed(2)}</td>
-                        <td className="px-6 py-4 text-sm text-right text-green-400">QAR {customer.totalPaid.toFixed(2)}</td>
+                        <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {customer.totalSales.toFixed(2)}</td>
+                        <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-positive">QAR {customer.totalPaid.toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right">
-                          <span className={`font-semibold ${customer.balance > 0 ? 'text-red-400' : 'text-green-400'}`}>
+                          <span className={`font-semibold ${customer.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
                             QAR {customer.balance.toFixed(2)}
                           </span>
                         </td>
                         <td className="px-6 py-4 text-right">
                           <button
                             onClick={() => fetchLedger(customer._id)}
-                            className="inline-flex items-center space-x-1 text-[color:var(--autocity-accent)] hover:text-[color:var(--autocity-accent-strong)] transition-colors"
+                            className="inline-flex items-center space-x-1 text-ac-link hover:text-ac-link transition-colors"
                           >
                             <span>View Ledger</span>
                             <ArrowRight className="h-4 w-4" />
@@ -293,66 +266,57 @@ export default function CustomerLedgerPage() {
   // Ledger Detail View
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#050505]">
-        {/* Dynamic Island - Mobile Only */}
-        {isMobile && showDynamicIsland && ledgerData && (
-          <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
-              <div className="flex items-center gap-3">
-                <User className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                <span className="text-white text-xs font-semibold">{ledgerData.summary.salesCount}</span>
-                <div className="h-3 w-px bg-white/20"></div>
-                <span className={`text-xs font-medium ${ledgerData.summary.closingBalance > 0 ? 'text-red-400' : 'text-green-400'}`}>
-                  {formatCompactCurrency(Math.abs(ledgerData.summary.closingBalance))}
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="min-h-screen bg-ac-page text-ac-text">
 
         {/* Mobile Header */}
-        <div className="md:hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-br from-[#0A0A0A] via-[#050505] to-[#0A0A0A] border-b border-white/5 backdrop-blur-xl">
+        <div className="md:hidden bg-gradient-to-br from-ac-panel via-ac-page to-ac-panel border-b border-ac-border backdrop-blur-xl">
           <div className="px-4 py-3">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <button
+                <button aria-label="Go back"
                   onClick={handleBack}
-                  className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                  className="p-2 rounded-xl bg-ac-raised text-ac-text hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-xl font-bold text-white truncate">{selectedCustomer.name}</h1>
-                  <p className="text-xs text-white/60 truncate">{selectedCustomer.phone}</p>
+                  <h1 className="text-xl font-bold text-ac-text break-words">{selectedCustomer.name}</h1>
+                  <p className="text-xs text-ac-muted truncate">{selectedCustomer.phone}</p>
                 </div>
               </div>
-              <button
+              <button aria-label="Report actions"
                 onClick={() => setShowMobileMenu(true)}
-                className="p-2 rounded-xl bg-white/5 text-white/80 hover:text-white hover:bg-white/10 active:scale-95 transition-all flex-shrink-0"
+                className="p-2 rounded-xl bg-ac-raised text-ac-text hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all flex-shrink-0"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
             </div>
             
             <div className="grid grid-cols-2 gap-2 mb-2">
-              <input
+              <label className="min-w-0 text-xs font-medium text-ac-muted">
+                From date
+                <input
                 type="date"
                 value={dateRange.fromDate}
                 onChange={(e) => setDateRange({ ...dateRange, fromDate: e.target.value })}
-                className="px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="mt-1 block w-full min-w-0 px-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-xl text-ac-text text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
               />
-              <input
+              </label>
+              <label className="min-w-0 text-xs font-medium text-ac-muted">
+                To date
+                <input
                 type="date"
                 value={dateRange.toDate}
                 onChange={(e) => setDateRange({ ...dateRange, toDate: e.target.value })}
-                className="px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                className="mt-1 block w-full min-w-0 px-3 py-2 bg-ac-raised backdrop-blur-sm border border-ac-border rounded-xl text-ac-text text-xs focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
               />
+              </label>
             </div>
 
             <button
               onClick={() => fetchLedger(selectedCustomer._id)}
               disabled={loading}
-              className="w-full px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl font-medium disabled:opacity-50 text-sm active:scale-95 transition-all"
+              className="w-full px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl font-medium disabled:opacity-50 text-sm active:scale-95 transition-all"
             >
               Generate
             </button>
@@ -360,25 +324,25 @@ export default function CustomerLedgerPage() {
         </div>
 
         {/* Desktop Header */}
-        <div className="hidden md:block py-4 md:py-12 bg-gradient-to-r from-[var(--autocity-header-from-dark)] via-[var(--autocity-header-via-dark)] to-[var(--autocity-header-to-dark)] border border-[color:var(--autocity-accent-30)] shadow-lg overflow-hidden ">
+        <div className="hidden md:block py-4 md:py-12 bg-gradient-to-r from-ac-panel via-ac-panel to-[color:var(--autocity-accent-10)] bg-ac-panel border border-[color:var(--autocity-accent-30)] shadow-lg overflow-hidden ">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSIjRjg0NTQ1IiBmaWxsLW9wYWNpdHk9IjAuMSIgZmlsbC1ydWxlPSJldmVub2RkIj48Y2lyY2xlIGN4PSIzIiBjeT0iMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzIiBjeT0iMTMiIHI9IjMiLz48L2c+PC9zdmc+')] opacity-20"></div>
           
           <div className="px-8 relative z-10">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <button onClick={handleBack} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-                  <ArrowLeft className="h-6 w-6 text-white" />
+                <button aria-label="Go back" onClick={handleBack} className="p-2 hover:bg-ac-raised rounded-lg transition-colors">
+                  <ArrowLeft className="h-6 w-6 text-ac-text" />
                 </button>
                 <div>
-                  <h1 className="text-3xl font-bold text-white">{selectedCustomer.name}</h1>
-                  <p className="text-white/90 mt-1">{selectedCustomer.phone} | {selectedCustomer.email}</p>
+                  <h1 className="text-3xl font-bold text-ac-text">{selectedCustomer.name}</h1>
+                  <p className="text-ac-text mt-1">{selectedCustomer.phone} | {selectedCustomer.email}</p>
                 </div>
               </div>
-              <button
+              <button aria-label="Print report"
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-colors"
+                className="px-4 py-2 bg-ac-raised border border-ac-border rounded-lg hover:bg-ac-border transition-colors"
               >
-                <Printer className="h-5 w-5 text-white" />
+                <Printer className="h-5 w-5 text-ac-text" />
               </button>
             </div>
           </div>
@@ -386,33 +350,33 @@ export default function CustomerLedgerPage() {
         
         {/* Date Range - Desktop Only */}
         <div className="hidden md:block px-8 py-6">
-          <div className="bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 p-6 mb-6">
+          <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-6 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="cl-from-date" className="block text-sm font-medium text-white mb-1">From Date</label>
+                <label htmlFor="cl-from-date" className="block text-sm font-medium text-ac-text mb-1">From Date</label>
                 <input
                   id="cl-from-date"
                   type="date"
                   value={dateRange.fromDate}
                   onChange={(e) => setDateRange({ ...dateRange, fromDate: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#111111] border border-white/5 rounded-lg text-white focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="min-w-0 w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </div>
               <div>
-                <label htmlFor="cl-to-date" className="block text-sm font-medium text-white mb-1">To Date</label>
+                <label htmlFor="cl-to-date" className="block text-sm font-medium text-ac-text mb-1">To Date</label>
                 <input
                   id="cl-to-date"
                   type="date"
                   value={dateRange.toDate}
                   onChange={(e) => setDateRange({ ...dateRange, toDate: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#111111] border border-white/5 rounded-lg text-white focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
+                  className="min-w-0 w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg text-ac-text focus:ring-2 focus:ring-[color:var(--autocity-accent)] focus:border-transparent"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   onClick={() => fetchLedger(selectedCustomer._id)}
                   disabled={loading}
-                  className="w-full px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-lg hover:opacity-90 disabled:opacity-50 transition-all"
+                  className="w-full px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 disabled:opacity-50 transition-all"
                 >
                   Generate Report
                 </button>
@@ -422,66 +386,66 @@ export default function CustomerLedgerPage() {
         </div>
         
         {/* Summary & Ledger */}
-        <div className="px-4 md:px-8 pt-[240px] md:pt-0 pb-6">
+        <div className="px-4 md:px-8 pt-4 md:pt-0 pb-6">
           {ledgerData && (
             <>
               {/* Summary Cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-                <div className="bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 p-3 md:p-4 active:scale-[0.98] transition-all">
-                  <p className="text-xs md:text-sm text-white/60 mb-1">Total Debit</p>
-                  <p className="text-lg md:text-xl font-bold text-white truncate">
-                    {isMobile ? formatCompactCurrency(ledgerData.summary.totalDebit) : `QAR ${ledgerData.summary.totalDebit.toFixed(2)}`}
+                <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4 active:scale-[0.98] transition-all">
+                  <p className="text-xs md:text-sm text-ac-muted mb-1">Total Debit</p>
+                  <p className="text-lg md:text-xl font-bold text-ac-text break-words">
+                    {formatCurrency(ledgerData.summary.totalDebit)}
                   </p>
                 </div>
-                <div className="bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 p-3 md:p-4 active:scale-[0.98] transition-all">
-                  <p className="text-xs md:text-sm text-white/60 mb-1">Total Credit</p>
-                  <p className="text-lg md:text-xl font-bold text-green-400 truncate">
-                    {isMobile ? formatCompactCurrency(ledgerData.summary.totalCredit) : `QAR ${ledgerData.summary.totalCredit.toFixed(2)}`}
+                <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4 active:scale-[0.98] transition-all">
+                  <p className="text-xs md:text-sm text-ac-muted mb-1">Total Credit</p>
+                  <p className="text-lg md:text-xl font-bold text-ac-positive break-words">
+                    {formatCurrency(ledgerData.summary.totalCredit)}
                   </p>
                 </div>
-                <div className="bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 p-3 md:p-4 active:scale-[0.98] transition-all">
-                  <p className="text-xs md:text-sm text-white/60 mb-1">Closing Balance</p>
-                  <p className={`text-lg md:text-xl font-bold truncate ${ledgerData.summary.closingBalance > 0 ? 'text-red-400' : 'text-green-400'}`}>
-                    {isMobile ? formatCompactCurrency(ledgerData.summary.closingBalance) : `QAR ${ledgerData.summary.closingBalance.toFixed(2)}`}
+                <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4 active:scale-[0.98] transition-all">
+                  <p className="text-xs md:text-sm text-ac-muted mb-1">Closing Balance</p>
+                  <p className={`text-lg md:text-xl font-bold break-words tabular-nums ${ledgerData.summary.closingBalance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
+                    {formatCurrency(ledgerData.summary.closingBalance)}
                   </p>
                 </div>
-                <div className="bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 p-3 md:p-4 active:scale-[0.98] transition-all">
-                  <p className="text-xs md:text-sm text-white/60 mb-1">Transactions</p>
-                  <p className="text-lg md:text-xl font-bold text-[color:var(--autocity-accent)]">{ledgerData.summary.salesCount}</p>
+                <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4 active:scale-[0.98] transition-all">
+                  <p className="text-xs md:text-sm text-ac-muted mb-1">Transactions</p>
+                  <p className="text-lg md:text-xl font-bold text-ac-link">{ledgerData.summary.salesCount}</p>
                 </div>
               </div>
 
               {/* Ledger Entries - Mobile Card View */}
               <div className="md:hidden space-y-3">
                 {ledgerData.ledgerEntries.length === 0 ? (
-                  <div className="text-center py-12 bg-[#0A0A0A] rounded-xl border border-white/5">
-                    <FileText className="h-12 w-12 mx-auto mb-2 text-white/20" />
-                    <p className="text-white/60">No transactions found</p>
+                  <div className="text-center py-12 bg-ac-panel rounded-xl border border-ac-border">
+                    <FileText className="h-12 w-12 mx-auto mb-2 text-ac-muted" />
+                    <p className="text-ac-muted">No transactions found</p>
                   </div>
                 ) : (
                   ledgerData.ledgerEntries.map((entry: any) => (
-                    <div key={`${entry.reference}-${entry.date}`} className="bg-[#0A0A0A] rounded-xl p-3 border border-white/5 active:scale-[0.98] transition-all">
+                    <div key={`${entry.reference}-${entry.date}`} className="bg-ac-panel rounded-xl p-3 border border-ac-border">
                       <div className="flex items-start justify-between mb-2">
                         <div>
-                          <p className="text-xs font-medium text-white">{entry.reference}</p>
-                          <p className="text-[10px] text-white/60">{new Date(entry.date).toLocaleDateString()}</p>
+                          <p className="text-xs font-medium text-ac-text">{entry.reference}</p>
+                          <p className="text-[10px] text-ac-muted">{new Date(entry.date).toLocaleDateString()}</p>
                         </div>
-                        <span className={`text-xs font-semibold ${entry.balance > 0 ? 'text-red-400' : 'text-green-400'}`}>
-                          {formatCompactCurrency(Math.abs(entry.balance))} {entry.balance > 0 ? 'Dr' : 'Cr'}
+                        <span className={`text-xs font-semibold ${entry.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
+                          {formatCurrency(Math.abs(entry.balance))} {entry.balance > 0 ? 'Dr' : 'Cr'}
                         </span>
                       </div>
-                      <p className="text-xs text-white/80 mb-2 line-clamp-2">{entry.description}</p>
+                      <p className="text-xs text-ac-text mb-2 break-words">{entry.description}</p>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <p className="text-white/40 mb-1">Debit</p>
-                          <p className="text-white font-medium">
-                            {entry.debit > 0 ? formatCompactCurrency(entry.debit) : '-'}
+                          <p className="text-ac-muted mb-1">Debit</p>
+                          <p className="text-ac-text font-medium">
+                            {entry.debit > 0 ? formatCurrency(entry.debit) : '-'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-white/40 mb-1">Credit</p>
-                          <p className="text-green-400 font-medium">
-                            {entry.credit > 0 ? formatCompactCurrency(entry.credit) : '-'}
+                          <p className="text-ac-muted mb-1">Credit</p>
+                          <p className="text-ac-positive font-medium">
+                            {entry.credit > 0 ? formatCurrency(entry.credit) : '-'}
                           </p>
                         </div>
                       </div>
@@ -491,44 +455,44 @@ export default function CustomerLedgerPage() {
               </div>
 
               {/* Ledger Entries - Desktop Table View */}
-              <div className="hidden md:block bg-[#0A0A0A] rounded-xl shadow-lg border border-white/5 overflow-hidden">
-                <div className="px-6 py-4 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)]">
-                  <h2 className="text-xl font-bold text-white">Ledger Entries</h2>
+              <div className="hidden md:block bg-ac-panel rounded-xl shadow-lg border border-ac-border overflow-x-auto">
+                <div className="px-6 py-4 bg-ac-raised border-b border-ac-border">
+                  <h2 className="text-xl font-bold text-ac-text">Ledger Entries</h2>
                 </div>
-                <table className="min-w-full divide-y divide-white/5">
-                  <thead className="bg-[#111111]">
+                <table className="min-w-full divide-y divide-ac-border">
+                  <thead className="bg-ac-raised">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">Date</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">Reference</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-white/60 uppercase">Description</th>
-                      <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Debit</th>
-                      <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Credit</th>
-                      <th className="px-6 py-3 text-right text-xs font-medium text-white/60 uppercase">Balance</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Date</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Reference</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Description</th>
+                      <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Debit</th>
+                      <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Credit</th>
+                      <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Balance</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-ac-border">
                     {ledgerData.ledgerEntries.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-6 py-12 text-center text-white/60">
+                        <td colSpan={6} className="px-6 py-12 text-center text-ac-muted">
                           No transactions found for this period
                         </td>
                       </tr>
                     ) : (
                       ledgerData.ledgerEntries.map((entry: any) => (
-                        <tr key={`${entry.reference}-${entry.date}`} className="hover:bg-white/5 transition-colors">
-                          <td className="px-6 py-4 text-sm text-white">
+                        <tr key={`${entry.reference}-${entry.date}`} className="hover:bg-ac-raised transition-colors">
+                          <td className="px-6 py-4 text-sm text-ac-text">
                             {new Date(entry.date).toLocaleDateString()}
                           </td>
-                          <td className="px-6 py-4 text-sm font-medium text-white">{entry.reference}</td>
-                          <td className="px-6 py-4 text-sm text-white/80">{entry.description}</td>
-                          <td className="px-6 py-4 text-sm text-right text-white">
+                          <td className="px-6 py-4 text-sm font-medium text-ac-text">{entry.reference}</td>
+                          <td className="px-6 py-4 text-sm text-ac-text">{entry.description}</td>
+                          <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">
                             {entry.debit > 0 ? `QAR ${entry.debit.toFixed(2)}` : '-'}
                           </td>
-                          <td className="px-6 py-4 text-sm text-right text-green-400">
+                          <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-positive">
                             {entry.credit > 0 ? `QAR ${entry.credit.toFixed(2)}` : '-'}
                           </td>
                           <td className="px-6 py-4 text-sm text-right font-semibold">
-                            <span className={entry.balance > 0 ? 'text-red-400' : 'text-green-400'}>
+                            <span className={entry.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}>
                               QAR {Math.abs(entry.balance).toFixed(2)} {entry.balance > 0 ? 'Dr' : 'Cr'}
                             </span>
                           </td>
@@ -548,12 +512,12 @@ export default function CustomerLedgerPage() {
       {/* Mobile Action Menu */}
       {showMobileMenu && (
         <div className="md:hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[60] animate-in fade-in duration-200">
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A0A0A] to-[#050505] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300 shadow-2xl">
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-ac-panel to-ac-page rounded-t-3xl border-t border-ac-border p-6 animate-in slide-in-from-bottom duration-300 shadow-2xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-white">Actions</h2>
-              <button
+              <h2 className="text-lg font-bold text-ac-text">Actions</h2>
+              <button aria-label="Close"
                 onClick={() => setShowMobileMenu(false)}
-                className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-ac-raised text-ac-muted hover:text-ac-text hover:bg-ac-raised active:scale-95 transition-all"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -564,7 +528,7 @@ export default function CustomerLedgerPage() {
                   window.print();
                   setShowMobileMenu(false);
                 }}
-                className="w-full p-4 bg-[#0A0A0A]/50 border border-white/10 rounded-2xl text-gray-300 font-semibold hover:bg-white/5 transition-all flex items-center justify-between active:scale-[0.98]"
+                className="w-full p-4 bg-ac-panel border border-ac-border rounded-2xl text-ac-text font-semibold hover:bg-ac-raised transition-all flex items-center justify-between active:scale-[0.98]"
               >
                 <span>Print Ledger</span>
                 <Printer className="h-5 w-5" />

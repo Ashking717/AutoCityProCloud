@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 html, body {
-  background-color: #000000;
+  background-color: var(--ac-page);
+  color: var(--ac-text);
   overscroll-behavior: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -53,7 +54,7 @@ html, body {
   --autocity-accent-strong-rgb: 217 154 0;
   --autocity-header-from-dark: #8a5a00;
   --autocity-header-via-dark: #3f2a00;
-  --autocity-header-to-dark: #b77900;
+  --autocity-header-to-dark: #815700;
   --autocity-header-from-light: #fffbeb;
   --autocity-header-via-light: #fef3c7;
   --autocity-header-to-light: #fde68a;
@@ -87,9 +88,9 @@ html, body {
   --autocity-accent-strong: #f97316;
   --autocity-accent-rgb: 251 146 60;
   --autocity-accent-strong-rgb: 249 115 22;
-  --autocity-header-from-dark: #c2410c;
+  --autocity-header-from-dark: #93360e;
   --autocity-header-via-dark: #7c2d12;
-  --autocity-header-to-dark: #ea580c;
+  --autocity-header-to-dark: #a83f12;
   --autocity-header-from-light: #fff7ed;
   --autocity-header-via-light: #ffedd5;
   --autocity-header-to-light: #fed7aa;
@@ -118,7 +119,59 @@ html, body {
   --autocity-accent-70: rgba(251, 146, 60, 0.70);
 }
 
-@media (min-width: 768px) {
+/* Shared screen colors. Printed documents retain their own paper palette. */
+:root {
+  color-scheme: light;
+  --ac-page: #f6f7f9;
+  --ac-panel: #ffffff;
+  --ac-raised: #eef0f3;
+  --ac-text: #171a20;
+  --ac-muted: #525c69;
+  --ac-border: #c9ced5;
+  --ac-action: #ad3032;
+  --ac-on-accent: #ffffff;
+  --ac-link: var(--ac-action);
+  --ac-dark-link: #ff9999;
+  --ac-positive: #14633d;
+  --ac-negative: #aa2433;
+  --ac-warning: #80500a;
+  --ac-info: #245aa0;
+}
+:root[data-visual-theme="yellow"] {
+  --ac-action: #795400;
+  --ac-dark-link: #ffd568;
+}
+:root[data-visual-theme="orange"] {
+  --ac-action: #9d400d;
+  --ac-dark-link: #ffaf79;
+}
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --ac-page: #0a0b0d;
+    --ac-panel: #141619;
+    --ac-raised: #202328;
+    --ac-text: #f3f4f6;
+    --ac-muted: #b0b7c1;
+    --ac-border: #414750;
+    --ac-link: var(--ac-dark-link);
+    --ac-positive: #83d9a9;
+    --ac-negative: #ffa1a6;
+    --ac-warning: #f5cd75;
+    --ac-info: #94c4ff;
+  }
+}
+@layer base {
+  :where(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--ac-link);
+    outline-offset: 2px;
+  }
+}
+@media print {
+  html, body { background: #fff; color: #111; }
+}
+
+@media screen and (min-width: 768px) {
   .autocity-fixed-page-header,
   [data-autocity-main] > div > div[class*="shadow"]:not([class*="rounded"]):not([class~="md:hidden"])[class*="border-b"],
   [data-autocity-main] [class~="hidden"][class~="md:block"][class*="shadow"]:not([class*="rounded"])[class*="border-b"],
@@ -126,21 +179,8 @@ html, body {
     position: sticky;
     top: 0;
     z-index: 35;
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    height: var(--autocity-desktop-header-height);
+    align-content: center;
     min-height: var(--autocity-desktop-header-height);
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-
-  .autocity-fixed-page-header > [class*="py-"],
-  [data-autocity-main] > div > div[class*="shadow"]:not([class*="rounded"]):not([class~="md:hidden"])[class*="border-b"] > [class*="py-"],
-  [data-autocity-main] [class~="hidden"][class~="md:block"][class*="shadow"]:not([class*="rounded"])[class*="border-b"] > [class*="py-"],
-  [data-autocity-main] [class~="hidden"][class~="md:block"][class*="shadow"]:not([class*="rounded"])[class*="bg-gradient-to-"] > [class*="py-"] {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
   }
 }
 

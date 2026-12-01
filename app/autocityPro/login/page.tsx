@@ -53,14 +53,14 @@ const styles = `
 
   :root {
     /* Light Mode Tech Theme */
-    --bg-base: #f8f9fa;
-    --bg-panel: #ffffff;
-    --panel-border: rgba(0,0,0,0.08);
-    --accent-primary: #ff2a2a;
-    --text-primary: #111827;
-    --text-muted: #6b7280;
-    --text-dark: #9ca3af;
-    --input-bg: #f3f4f6;
+    --bg-base: var(--ac-page);
+    --bg-panel: var(--ac-panel);
+    --panel-border: var(--ac-border);
+    --accent-primary: var(--ac-link);
+    --text-primary: var(--ac-text);
+    --text-muted: var(--ac-muted);
+    --text-dark: var(--ac-muted);
+    --input-bg: var(--ac-raised);
     --grid-color: rgba(0,0,0,0.03);
     --shadow-color: rgba(0,0,0,0.05);
     --error-bg: rgba(255,42,42,0.08);
@@ -69,14 +69,6 @@ const styles = `
 
   .theme-dark {
     /* Dark Mode Tech Theme */
-    --bg-base: #050505;
-    --bg-panel: #0d0d10;
-    --panel-border: rgba(255, 255, 255, 0.05);
-    --accent-primary: #ff2a2a;
-    --text-primary: #ffffff;
-    --text-muted: #8a8a93;
-    --text-dark: #4a4a52;
-    --input-bg: #050505;
     --grid-color: rgba(255,255,255,0.02);
     --shadow-color: rgba(0,0,0,0.8);
     --error-bg: rgba(255,42,42,0.1);
@@ -109,8 +101,8 @@ const styles = `
   }
   .input-tech:focus {
     border-color: var(--accent-primary);
-    background: rgba(255,42,42,0.02);
-    box-shadow: 0 0 15px rgba(255,42,42,0.15), inset 0 0 10px rgba(255,42,42,0.05);
+    background: rgb(var(--autocity-accent-rgb) / 0.02);
+    box-shadow: 0 0 15px rgb(var(--autocity-accent-rgb) / 0.15), inset 0 0 10px rgb(var(--autocity-accent-rgb) / 0.05);
   }
   .input-tech::placeholder { color: var(--text-muted); opacity: 0.6; }
 
@@ -122,15 +114,15 @@ const styles = `
     text-transform: uppercase;
   }
   .btn-primary {
-    background: linear-gradient(135deg, rgba(255,42,42,0.1), rgba(255,94,0,0.1));
+    background: linear-gradient(135deg, rgb(var(--autocity-accent-rgb) / 0.1), rgb(var(--autocity-accent-rgb) / 0.1));
     border: 1px solid var(--accent-primary);
     color: var(--accent-primary);
-    box-shadow: 0 0 20px rgba(255,42,42,0.15), inset 0 0 10px rgba(255,42,42,0.1);
+    box-shadow: 0 0 20px rgb(var(--autocity-accent-rgb) / 0.15), inset 0 0 10px rgb(var(--autocity-accent-rgb) / 0.1);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-primary);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(255,42,42,0.4);
+    background: var(--ac-action);
+    color: var(--ac-on-accent);
+    box-shadow: 0 0 30px rgb(var(--autocity-accent-rgb) / 0.4);
     transform: translateY(-1px);
   }
   .btn-primary:active:not(:disabled) {
@@ -147,7 +139,7 @@ const styles = `
   input[type="checkbox"].checkbox-tech:checked {
     background: var(--accent-primary);
     border-color: var(--accent-primary);
-    box-shadow: 0 0 10px rgba(255,42,42,0.4);
+    box-shadow: 0 0 10px rgb(var(--autocity-accent-rgb) / 0.4);
   }
   input[type="checkbox"].checkbox-tech:checked::after {
     content: ''; position: absolute; left: 6px; top: 2px;
@@ -162,9 +154,9 @@ const styles = `
     animation: pulse-glow 2s infinite;
   }
   @keyframes pulse-glow {
-    0% { box-shadow: 0 0 0 0 rgba(255,42,42, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(255,42,42, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,42,42, 0); }
+    0% { box-shadow: 0 0 0 0 rgb(var(--autocity-accent-rgb) / 0.4); }
+    70% { box-shadow: 0 0 0 6px rgb(var(--autocity-accent-rgb) / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(var(--autocity-accent-rgb) / 0); }
   }
 
   @keyframes fadeUp {
@@ -211,7 +203,7 @@ function LoginForm({
             placeholder={t.passwordPlaceholder} required autoComplete="current-password"
             className={`input-tech px-12 w-full py-4 rounded-xl focus:outline-none text-sm font-medium ${isRTL ? 'text-right' : 'text-left'}`}
           />
-          <button type="button" onClick={() => setShowPassword(!showPassword)}
+          <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? (isRTL ? "إخفاء كلمة المرور" : "Hide password") : (isRTL ? "إظهار كلمة المرور" : "Show password")}
             className={`absolute ${isRTL ? 'left-4' : 'right-4'} top-1/2 -translate-y-1/2 text-[var(--text-dark)] hover:text-[var(--accent-primary)] transition-colors active:scale-95`}>
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -236,7 +228,7 @@ function LoginForm({
       {/* Submit Button */}
       <div className="pt-2">
         <button onClick={handleSubmit} disabled={loading}
-          className="w-full py-4 btn-system btn-primary text-white font-bold text-sm tracking-widest disabled:opacity-50 disabled:cursor-not-allowed">
+          className="w-full py-4 btn-system btn-primary font-bold text-sm tracking-widest disabled:opacity-50 disabled:cursor-not-allowed">
           {loading ? (
             <span className="flex items-center justify-center gap-3">
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -300,7 +292,7 @@ export default function LoginPage() {
       />
       {isDark && (
         <div className="fixed inset-0 pointer-events-none z-0"
-             style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(255, 42, 42, 0.03), transparent 60%)' }} />
+             style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgb(var(--autocity-accent-rgb) / 0.03), transparent 60%)' }} />
       )}
 
       {/* Unified Top Navigation Bar */}
@@ -352,9 +344,9 @@ export default function LoginPage() {
             </div>
             
             {error && (
-              <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}>
-                <div className="w-2 h-2 mt-1.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-primary)] shrink-0"></div>
-                <p className="text-[var(--accent-primary)] text-sm font-medium">{error}</p>
+              <div role="alert" className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}>
+                <div className="w-2 h-2 mt-1.5 rounded-full bg-ac-negative shrink-0"></div>
+                <p className="text-ac-negative text-sm font-medium">{error}</p>
               </div>
             )}
             
@@ -394,9 +386,9 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}>
-                <div className="w-2 h-2 mt-1.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-primary)] shrink-0"></div>
-                <p className="text-[var(--accent-primary)] text-sm font-medium">{error}</p>
+              <div role="alert" className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}>
+                <div className="w-2 h-2 mt-1.5 rounded-full bg-ac-negative shrink-0"></div>
+                <p className="text-ac-negative text-sm font-medium">{error}</p>
               </div>
             )}
 
@@ -453,9 +445,9 @@ function ForgotPasswordModal({ onClose, lang, t, isRTL }: any) {
             </div>
             
             {error && (
-              <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'text-left'}`}>
-                <div className="w-2 h-2 mt-1.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-primary)] shrink-0"></div>
-                <p className="text-[var(--accent-primary)] text-sm font-medium">{error}</p>
+              <div role="alert" className={`mb-6 p-4 rounded-xl flex items-start gap-3 bg-[var(--error-bg)] border border-[var(--error-border)] ${isRTL ? 'flex-row-reverse text-right' : 'text-left'}`}>
+                <div className="w-2 h-2 mt-1.5 rounded-full bg-ac-negative shrink-0"></div>
+                <p className="text-ac-negative text-sm font-medium">{error}</p>
               </div>
             )}
             
@@ -479,7 +471,7 @@ function ForgotPasswordModal({ onClose, lang, t, isRTL }: any) {
                   {t.cancel}
                 </button>
                 <button onClick={handleSubmit} disabled={loading}
-                  className="flex-1 py-4 btn-system btn-primary text-white font-bold text-xs tracking-widest disabled:opacity-50">
+                  className="flex-1 py-4 btn-system btn-primary font-bold text-xs tracking-widest disabled:opacity-50">
                   {loading ? (
                     <span className="flex items-center justify-center gap-2">
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

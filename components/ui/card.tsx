@@ -8,7 +8,7 @@ interface CardProps {
 
 export function Card({ children, className }: CardProps) {
   return (
-    <div className={cn('bg-white rounded-lg shadow', className)}>
+    <div className={cn('bg-ac-panel text-ac-text rounded-lg border border-ac-border shadow-sm', className)}>
       {children}
     </div>
   );
@@ -16,7 +16,7 @@ export function Card({ children, className }: CardProps) {
 
 export function CardHeader({ children, className }: CardProps) {
   return (
-    <div className={cn('px-6 py-4 border-b border-gray-200', className)}>
+    <div className={cn('px-6 py-4 border-b border-ac-border', className)}>
       {children}
     </div>
   );
@@ -32,7 +32,7 @@ export function CardBody({ children, className }: CardProps) {
 
 function CardFooter({ children, className }: CardProps) {
   return (
-    <div className={cn('px-6 py-4 border-t border-gray-200', className)}>
+    <div className={cn('px-6 py-4 border-t border-ac-border', className)}>
       {children}
     </div>
   );

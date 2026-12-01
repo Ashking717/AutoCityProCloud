@@ -262,13 +262,13 @@ export default function ClosingDetailPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'locked':
-        return 'bg-gradient-to-br from-red-500/20 to-red-600/10 border-red-500/30 text-red-400';
+        return 'bg-gradient-to-br from-red-500/20 to-red-600/10 border-red-500/30 text-ac-negative';
       case 'closed':
-        return 'bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 border-emerald-500/30 text-emerald-400';
+        return 'bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 border-emerald-500/30 text-ac-positive';
       case 'pending':
-        return 'bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30 text-amber-400';
+        return 'bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30 text-ac-warning';
       default:
-        return 'bg-gradient-to-br from-gray-500/20 to-gray-600/10 border-gray-500/30 text-gray-400';
+        return 'bg-gradient-to-br from-ac-raised to-ac-raised border-ac-border text-ac-muted';
     }
   };
 
@@ -288,10 +288,10 @@ export default function ClosingDetailPage() {
   if (loading) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="flex items-center justify-center min-h-screen bg-[#0a0a0a]">
+        <div className="flex items-center justify-center min-h-screen bg-ac-page">
           <div className="relative">
-            <div className="absolute inset-0 bg-red-500/20 blur-xl rounded-full animate-pulse" />
-            <div className="relative animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+            <div className="absolute inset-0 bg-[color:var(--autocity-accent-20)] blur-xl rounded-full animate-pulse" />
+            <div className="relative animate-spin rounded-full h-12 w-12 border-b-2 border-ac-link"></div>
           </div>
         </div>
       </MainLayout>
@@ -301,15 +301,15 @@ export default function ClosingDetailPage() {
   if (error || !closing) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="flex flex-col items-center justify-center min-h-screen bg-[#0a0a0a]">
-          <div className="p-6 bg-[#141414] border border-red-500/10 rounded-2xl mb-6">
-            <XCircle className="h-16 w-16 text-red-600" />
+        <div className="flex flex-col items-center justify-center min-h-screen bg-ac-page">
+          <div className="p-6 bg-ac-panel border border-ac-border rounded-2xl mb-6">
+            <XCircle className="h-16 w-16 text-ac-negative" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-2">Error Loading Closing</h2>
-          <p className="text-gray-400 mb-4">{error || 'Closing not found'}</p>
+          <h2 className="text-2xl font-bold text-ac-text mb-2">Error Loading Closing</h2>
+          <p className="text-ac-muted mb-4">{error || 'Closing not found'}</p>
           <button
             onClick={() => router.push('/autocityPro/closings')}
-            className="px-6 py-3 bg-gradient-to-br from-red-600 to-red-700 text-white rounded-xl hover:from-red-500 hover:to-red-600 transition-all font-semibold shadow-lg shadow-red-500/25"
+            className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-all font-semibold shadow-md"
           >
             Back to Closings
           </button>
@@ -360,34 +360,34 @@ export default function ClosingDetailPage() {
 
   return (
     <MainLayout user={user} onLogout={handleLogout}>
-      <div className="min-h-screen bg-[#0a0a0a] print:bg-white">
+      <div className="min-h-screen bg-ac-page print:bg-white">
         {/* Header */}
         <div className="autocity-fixed-page-header relative overflow-hidden print:hidden">
           {/* Background Effects */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--autocity-accent-40)] via-[#0a0a0a] to-[#0a0a0a]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--autocity-accent-40)] via-ac-panel to-ac-panel" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[var(--autocity-accent-20)] via-transparent to-transparent" />
           
           <div className="relative px-4 md:px-8 py-8">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                 <div className="flex items-center gap-4">
-                  <button
+                  <button aria-label="Go back"
                     onClick={() => router.push('/autocityPro/closings')}
-                    className="p-3 bg-[#1a1a1a] border border-[color:var(--autocity-accent-20)] rounded-xl hover:bg-[color:var(--autocity-accent-10)] hover:border-[color:var(--autocity-accent-40)] transition-all"
+                    className="p-3 bg-ac-raised border border-[color:var(--autocity-accent-20)] rounded-xl hover:bg-[color:var(--autocity-accent-10)] hover:border-[color:var(--autocity-accent-40)] transition-all"
                   >
-                    <ArrowLeft className="h-5 w-5 text-gray-300" />
+                    <ArrowLeft className="h-5 w-5 text-ac-text" />
                   </button>
                   <div className="relative">
-                    <div className="absolute inset-0 bg-red-500/20 blur-xl rounded-2xl" />
-                    <div className="relative p-3 bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-500/20 rounded-xl backdrop-blur-sm">
-                      <BookOpen className="h-8 w-8 text-red-400" />
+                    <div className="absolute inset-0 bg-[color:var(--autocity-accent-20)] blur-xl rounded-2xl" />
+                    <div className="relative p-3 bg-[color:var(--autocity-accent-10)] border border-[color:var(--autocity-accent-20)] rounded-xl backdrop-blur-sm">
+                      <BookOpen className="h-8 w-8 text-ac-link" />
                     </div>
                   </div>
                   <div>
-                    <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                    <h1 className="text-2xl md:text-3xl font-bold text-ac-text tracking-tight">
                       {closing.closingType === 'day' ? 'Daily' : 'Monthly'} Closing Details
                     </h1>
-                    <p className="text-sm text-gray-400 mt-1">
+                    <p className="text-sm text-ac-muted mt-1">
                       {formatDate(closing.closingDate)}
                     </p>
                   </div>
@@ -396,7 +396,7 @@ export default function ClosingDetailPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handlePrint}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-[#1a1a1a] border border-red-500/20 text-gray-300 rounded-xl hover:bg-red-500/10 hover:text-white hover:border-red-500/40 transition-all"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-ac-raised border border-ac-border text-ac-text rounded-xl hover:border-ac-link transition-all"
                   >
                     <Printer className="h-4 w-4" />
                     <span className="hidden md:inline font-medium">Print</span>
@@ -404,7 +404,7 @@ export default function ClosingDetailPage() {
                   <button
                     onClick={handleDownloadPDF}
                     disabled={downloading}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-br from-red-600 to-red-700 text-white rounded-xl hover:from-red-500 hover:to-red-600 transition-all font-semibold shadow-lg shadow-red-500/25 disabled:opacity-50"
+                    className="flex items-center gap-2 px-6 py-2.5 bg-ac-action text-ac-on-accent rounded-xl hover:opacity-90 transition-all font-semibold shadow-md disabled:opacity-50"
                   >
                     <Download className="h-4 w-4" />
                     <span>{downloading ? 'Generating...' : 'Download PDF'}</span>
@@ -421,12 +421,12 @@ export default function ClosingDetailPage() {
                       <span className="font-bold text-sm uppercase tracking-wide">
                         Status: {closing.status}
                       </span>
-                      <p className="text-xs opacity-80 mt-0.5">
+                      <p className="text-xs text-ac-muted mt-0.5">
                         Closed by {closing.closedBy.firstName} {closing.closedBy.lastName}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs opacity-60">
+                  <span className="text-xs text-ac-muted">
                     {formatDateTime(closing.closedAt)}
                   </span>
                 </div>
@@ -437,15 +437,15 @@ export default function ClosingDetailPage() {
                 <div className="mb-6 p-5 bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 border border-cyan-500/20 rounded-2xl">
                   <div className="flex items-start gap-3">
                     <div className="p-2.5 bg-cyan-500/10 rounded-lg">
-                      <Calendar className="h-6 w-6 text-cyan-400" />
+                      <Calendar className="h-6 w-6 text-ac-info" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-3">
                         <div>
-                          <h3 className="text-base font-bold text-cyan-400">
+                          <h3 className="text-base font-bold text-ac-info">
                             {closing.closingType === 'day' ? 'Average Daily Sales' : 'Average Monthly Sales'}
                           </h3>
-                          <p className="text-xs text-cyan-300/70 mt-1">
+                          <p className="text-xs text-ac-info mt-1">
                             {closing.closingType === 'day' 
                               ? `Based on ${averageSales.periodCount} day${averageSales.periodCount > 1 ? 's' : ''} in ${averageSales.periodLabel}`
                               : `Based on ${averageSales.periodCount} month${averageSales.periodCount > 1 ? 's' : ''} in ${averageSales.periodLabel}`
@@ -459,12 +459,12 @@ export default function ClosingDetailPage() {
                         }`}>
                           <div className="flex items-center gap-1.5">
                             {isAboveAverage ? (
-                              <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
+                              <TrendingUp className="h-3.5 w-3.5 text-ac-positive" />
                             ) : (
-                              <TrendingDown className="h-3.5 w-3.5 text-amber-400" />
+                              <TrendingDown className="h-3.5 w-3.5 text-ac-warning" />
                             )}
                             <span className={`text-xs font-bold ${
-                              isAboveAverage ? 'text-emerald-400' : 'text-amber-400'
+                              isAboveAverage ? 'text-ac-positive' : 'text-ac-warning'
                             }`}>
                               {isAboveAverage ? '+' : ''}{comparisonPercentage.toFixed(1)}%
                             </span>
@@ -473,22 +473,22 @@ export default function ClosingDetailPage() {
                       </div>
                       
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className="p-3 bg-[#1a1a1a]/50 rounded-xl">
-                          <p className="text-xs text-gray-500 font-medium uppercase mb-1">Average Sales</p>
-                          <p className="text-xl font-bold text-cyan-400">
+                        <div className="p-3 bg-ac-raised rounded-xl">
+                          <p className="text-xs text-ac-muted font-medium uppercase mb-1">Average Sales</p>
+                          <p className="text-xl font-bold text-ac-info">
                             {formatCurrency(averageSales.averageSales)} QAR
                           </p>
                         </div>
-                        <div className="p-3 bg-[#1a1a1a]/50 rounded-xl">
-                          <p className="text-xs text-gray-500 font-medium uppercase mb-1">This Period Sales</p>
-                          <p className="text-xl font-bold text-white">
+                        <div className="p-3 bg-ac-raised rounded-xl">
+                          <p className="text-xs text-ac-muted font-medium uppercase mb-1">This Period Sales</p>
+                          <p className="text-xl font-bold text-ac-text">
                             {formatCurrency(closing.totalRevenue)} QAR
                           </p>
                         </div>
-                        <div className="p-3 bg-[#1a1a1a]/50 rounded-xl">
-                          <p className="text-xs text-gray-500 font-medium uppercase mb-1">Difference</p>
+                        <div className="p-3 bg-ac-raised rounded-xl">
+                          <p className="text-xs text-ac-muted font-medium uppercase mb-1">Difference</p>
                           <p className={`text-xl font-bold ${
-                            isAboveAverage ? 'text-emerald-400' : 'text-amber-400'
+                            isAboveAverage ? 'text-ac-positive' : 'text-ac-warning'
                           }`}>
                             {isAboveAverage ? '+' : ''}{formatCurrency(closing.totalRevenue - averageSales.averageSales)} QAR
                           </p>
@@ -503,26 +503,26 @@ export default function ClosingDetailPage() {
               <div className="mb-6 p-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 rounded-2xl">
                 <div className="flex items-start gap-3">
                   <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <Database className="h-5 w-5 text-blue-400" />
+                    <Database className="h-5 w-5 text-ac-info" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-sm font-bold text-blue-400">Ledger-Driven Accounting System</h3>
+                      <h3 className="text-sm font-bold text-ac-info">Ledger-Driven Accounting System</h3>
                       {closing.trialBalanceMatched && (
                         <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
-                          <Shield className="h-3 w-3 text-emerald-400" />
-                          <span className="text-xs font-medium text-emerald-400">Verified</span>
+                          <Shield className="h-3 w-3 text-ac-positive" />
+                          <span className="text-xs font-medium text-ac-positive">Verified</span>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-blue-300/70 mb-2">
+                    <p className="text-xs text-ac-info mb-2">
                       All financial data calculated from double-entry ledger entries.
                     </p>
-                    <p className="text-xs text-blue-400/80 font-medium">
+                    <p className="text-xs text-ac-info font-medium">
                       Formula: Net Profit = Revenue - COGS - Operating Expenses
                     </p>
                     {closing.ledgerEntriesCount !== undefined && (
-                      <p className="text-xs text-blue-400/60 mt-1">
+                      <p className="text-xs text-ac-info mt-1">
                         {closing.ledgerEntriesCount.toLocaleString()} ledger entries processed
                       </p>
                     )}
@@ -544,40 +544,40 @@ export default function ClosingDetailPage() {
               {/* Revenue */}
               <div className="group relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative p-6 bg-[#141414] border border-red-500/10 rounded-2xl hover:border-red-500/30 transition-all duration-300">
+                <div className="relative p-6 bg-ac-panel border border-ac-border rounded-2xl hover:border-red-500/30 transition-all duration-300">
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-2.5 bg-emerald-500/10 rounded-lg">
-                      <DollarSign className="h-5 w-5 text-emerald-400" />
+                      <DollarSign className="h-5 w-5 text-ac-positive" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-emerald-400" />
+                    <ArrowUpRight className="h-4 w-4 text-ac-positive" />
                   </div>
-                  <p className="text-gray-500 text-xs font-medium uppercase tracking-wider mb-1">
+                  <p className="text-ac-muted text-xs font-medium uppercase tracking-wider mb-1">
                     Total Revenue
                   </p>
-                  <p className="text-3xl font-bold text-white tracking-tight">
+                  <p className="text-3xl font-bold text-ac-text tracking-tight">
                     {formatCurrency(closing.totalRevenue)}
                   </p>
-                  <p className="text-xs text-gray-600 mt-1">{closing.salesCount} sales</p>
+                  <p className="text-xs text-ac-muted mt-1">{closing.salesCount} sales</p>
                 </div>
               </div>
 
               {/* COGS */}
               <div className="group relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative p-6 bg-[#141414] border border-red-500/10 rounded-2xl hover:border-red-500/30 transition-all duration-300">
+                <div className="relative p-6 bg-ac-panel border border-ac-border rounded-2xl hover:border-red-500/30 transition-all duration-300">
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-2.5 bg-orange-500/10 rounded-lg">
-                      <Package className="h-5 w-5 text-orange-400" />
+                      <Package className="h-5 w-5 text-ac-warning" />
                     </div>
-                    <ArrowDownRight className="h-4 w-4 text-orange-400" />
+                    <ArrowDownRight className="h-4 w-4 text-ac-warning" />
                   </div>
-                  <p className="text-gray-500 text-xs font-medium uppercase tracking-wider mb-1">
+                  <p className="text-ac-muted text-xs font-medium uppercase tracking-wider mb-1">
                     Cost of Goods Sold
                   </p>
-                  <p className="text-3xl font-bold text-white tracking-tight">
+                  <p className="text-3xl font-bold text-ac-text tracking-tight">
                     {formatCurrency(closing.totalCOGS || 0)}
                   </p>
-                  <p className="text-xs text-gray-600 mt-1">From ledger entries</p>
+                  <p className="text-xs text-ac-muted mt-1">From ledger entries</p>
                 </div>
               </div>
 
@@ -585,27 +585,27 @@ export default function ClosingDetailPage() {
               {closing.totalCOGS > 0 && (
                 <div className={`group relative overflow-hidden ${isGrossProfitable ? 'border-l-4 border-blue-600' : 'border-l-4 border-orange-600'}`}>
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="relative p-6 bg-[#141414] border-t border-r border-b border-red-500/10 rounded-r-2xl hover:border-red-500/30 transition-all duration-300">
+                  <div className="relative p-6 bg-ac-panel border-t border-r border-b border-ac-border rounded-r-2xl hover:border-ac-link transition-all duration-300">
                     <div className="flex items-start justify-between mb-4">
                       <div className={`p-2.5 rounded-lg ${isGrossProfitable ? 'bg-blue-500/10' : 'bg-orange-500/10'}`}>
                         {isGrossProfitable ? (
-                          <TrendingUp className="h-5 w-5 text-blue-400" />
+                          <TrendingUp className="h-5 w-5 text-ac-info" />
                         ) : (
-                          <TrendingDown className="h-5 w-5 text-orange-400" />
+                          <TrendingDown className="h-5 w-5 text-ac-warning" />
                         )}
                       </div>
                       <div className="flex items-center gap-1 px-2 py-0.5 bg-blue-500/10 rounded-full">
-                        <Percent className="h-3 w-3 text-blue-400" />
-                        <span className="text-xs font-bold text-blue-400">{grossMargin.toFixed(1)}%</span>
+                        <Percent className="h-3 w-3 text-ac-info" />
+                        <span className="text-xs font-bold text-ac-info">{grossMargin.toFixed(1)}%</span>
                       </div>
                     </div>
-                    <p className="text-gray-500 text-xs font-medium uppercase tracking-wider mb-1">
+                    <p className="text-ac-muted text-xs font-medium uppercase tracking-wider mb-1">
                       Gross Profit
                     </p>
-                    <p className={`text-3xl font-bold tracking-tight ${isGrossProfitable ? 'text-blue-400' : 'text-orange-400'}`}>
+                    <p className={`text-3xl font-bold tracking-tight ${isGrossProfitable ? 'text-ac-info' : 'text-ac-warning'}`}>
                       {formatCurrency(closing.grossProfit || 0)}
                     </p>
-                    <p className="text-xs text-gray-600 mt-1">Revenue - COGS</p>
+                    <p className="text-xs text-ac-muted mt-1">Revenue - COGS</p>
                   </div>
                 </div>
               )}
@@ -613,27 +613,27 @@ export default function ClosingDetailPage() {
               {/* Net Profit */}
               <div className={`group relative overflow-hidden ${isProfitable ? 'border-l-4 border-emerald-600' : 'border-l-4 border-red-600'}`}>
                 <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative p-6 bg-[#141414] border-t border-r border-b border-red-500/10 rounded-r-2xl hover:border-red-500/30 transition-all duration-300">
+                <div className="relative p-6 bg-ac-panel border-t border-r border-b border-ac-border rounded-r-2xl hover:border-ac-link transition-all duration-300">
                   <div className="flex items-start justify-between mb-4">
                     <div className={`p-2.5 rounded-lg ${isProfitable ? 'bg-emerald-500/10' : 'bg-red-500/10'}`}>
                       {isProfitable ? (
-                        <TrendingUp className="h-5 w-5 text-emerald-400" />
+                        <TrendingUp className="h-5 w-5 text-ac-positive" />
                       ) : (
-                        <TrendingDown className="h-5 w-5 text-red-400" />
+                        <TrendingDown className="h-5 w-5 text-ac-negative" />
                       )}
                     </div>
                     <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/10 rounded-full">
-                      <Percent className="h-3 w-3 text-emerald-400" />
-                      <span className="text-xs font-bold text-emerald-400">{netMargin.toFixed(1)}%</span>
+                      <Percent className="h-3 w-3 text-ac-positive" />
+                      <span className="text-xs font-bold text-ac-positive">{netMargin.toFixed(1)}%</span>
                     </div>
                   </div>
-                  <p className="text-gray-500 text-xs font-medium uppercase tracking-wider mb-1">
+                  <p className="text-ac-muted text-xs font-medium uppercase tracking-wider mb-1">
                     Net Profit/Loss
                   </p>
-                  <p className={`text-3xl font-bold tracking-tight ${isProfitable ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className={`text-3xl font-bold tracking-tight ${isProfitable ? 'text-ac-positive' : 'text-ac-negative'}`}>
                     {formatCurrency(closing.netProfit)}
                   </p>
-                  <p className="text-xs text-gray-600 mt-1">After all costs</p>
+                  <p className="text-xs text-ac-muted mt-1">After all costs</p>
                 </div>
               </div>
             </div>
@@ -641,147 +641,147 @@ export default function ClosingDetailPage() {
             {/* Cash & Bank Flow - Ledger Driven */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
               {/* Cash Flow */}
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6">
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <Wallet className="h-5 w-5 text-blue-400" />
-                    <h2 className="text-lg font-bold text-white">Cash Flow Analysis</h2>
+                    <Wallet className="h-5 w-5 text-ac-info" />
+                    <h2 className="text-lg font-bold text-ac-text">Cash Flow Analysis</h2>
                   </div>
                   <div className="flex items-center gap-1 px-2 py-1 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                    <Database className="h-3 w-3 text-blue-400" />
-                    <span className="text-xs font-medium text-blue-400">Ledger</span>
+                    <Database className="h-3 w-3 text-ac-info" />
+                    <span className="text-xs font-medium text-ac-info">Ledger</span>
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-500">Opening Balance</span>
-                      <Info className="h-3 w-3 text-gray-600" />
+                      <span className="text-sm text-ac-muted">Opening Balance</span>
+                      <Info className="h-3 w-3 text-ac-muted" />
                     </div>
-                    <span className="text-sm font-bold text-white">{formatCurrency(closing.openingCash)} QAR</span>
+                    <span className="text-sm font-bold text-ac-text">{formatCurrency(closing.openingCash)} QAR</span>
                   </div>
                   
                   <div className="flex items-center justify-between p-3 bg-blue-500/5 border border-blue-500/10 rounded-xl">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-blue-300">Cash Sales</span>
-                      <span className="text-xs text-blue-400/60">(Info)</span>
+                      <span className="text-sm text-ac-info">Cash Sales</span>
+                      <span className="text-xs text-ac-info">(Info)</span>
                     </div>
-                    <span className="text-sm font-bold text-blue-300">{formatCurrency(closing.cashSales)} QAR</span>
+                    <span className="text-sm font-bold text-ac-info">{formatCurrency(closing.cashSales)} QAR</span>
                   </div>
                   
                   {closing.cashReceipts !== undefined && closing.cashReceipts > 0 && (
                     <div className="flex items-center justify-between p-3 bg-emerald-500/5 rounded-xl">
-                      <span className="text-sm text-emerald-400">+ Total Receipts (Ledger)</span>
-                      <span className="text-sm font-bold text-emerald-400">{formatCurrency(closing.cashReceipts)} QAR</span>
+                      <span className="text-sm text-ac-positive">+ Total Receipts (Ledger)</span>
+                      <span className="text-sm font-bold text-ac-positive">{formatCurrency(closing.cashReceipts)} QAR</span>
                     </div>
                   )}
                   
                   {closing.cashPayments !== undefined && closing.cashPayments > 0 && (
                     <div className="flex items-center justify-between p-3 bg-red-500/5 rounded-xl">
-                      <span className="text-sm text-red-400">- Total Payments (Ledger)</span>
-                      <span className="text-sm font-bold text-red-400">{formatCurrency(closing.cashPayments)} QAR</span>
+                      <span className="text-sm text-ac-negative">- Total Payments (Ledger)</span>
+                      <span className="text-sm font-bold text-ac-negative">{formatCurrency(closing.cashPayments)} QAR</span>
                     </div>
                   )}
                   
                   <div className={`flex items-center justify-between p-3 rounded-xl ${
                     cashMovement >= 0 ? 'bg-emerald-500/5 border border-emerald-500/20' : 'bg-red-500/5 border border-red-500/20'
                   }`}>
-                    <span className="text-sm font-medium text-gray-400">Net Movement</span>
-                    <span className={`text-sm font-bold ${cashMovement >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    <span className="text-sm font-medium text-ac-muted">Net Movement</span>
+                    <span className={`text-sm font-bold ${cashMovement >= 0 ? 'text-ac-positive' : 'text-ac-negative'}`}>
                       {cashMovement >= 0 ? '+' : ''}{formatCurrency(cashMovement)} QAR
                     </span>
                   </div>
                   
                   <div className="flex items-center justify-between p-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 rounded-xl">
-                    <span className="text-sm font-bold text-blue-400 uppercase">Closing Balance</span>
-                    <span className="text-xl font-bold text-blue-400">{formatCurrency(closing.closingCash)} QAR</span>
+                    <span className="text-sm font-bold text-ac-info uppercase">Closing Balance</span>
+                    <span className="text-xl font-bold text-ac-info">{formatCurrency(closing.closingCash)} QAR</span>
                   </div>
                 </div>
               </div>
 
               {/* Bank Flow */}
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6">
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <CreditCard className="h-5 w-5 text-emerald-400" />
-                    <h2 className="text-lg font-bold text-white">Bank Flow Analysis</h2>
+                    <CreditCard className="h-5 w-5 text-ac-positive" />
+                    <h2 className="text-lg font-bold text-ac-text">Bank Flow Analysis</h2>
                   </div>
                   <div className="flex items-center gap-1 px-2 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
-                    <Database className="h-3 w-3 text-emerald-400" />
-                    <span className="text-xs font-medium text-emerald-400">Ledger</span>
+                    <Database className="h-3 w-3 text-ac-positive" />
+                    <span className="text-xs font-medium text-ac-positive">Ledger</span>
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-500">Opening Balance</span>
-                      <Info className="h-3 w-3 text-gray-600" />
+                      <span className="text-sm text-ac-muted">Opening Balance</span>
+                      <Info className="h-3 w-3 text-ac-muted" />
                     </div>
-                    <span className="text-sm font-bold text-white">{formatCurrency(closing.openingBank)} QAR</span>
+                    <span className="text-sm font-bold text-ac-text">{formatCurrency(closing.openingBank)} QAR</span>
                   </div>
                   
                   <div className="flex items-center justify-between p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-emerald-300">Bank Sales</span>
-                      <span className="text-xs text-emerald-400/60">(Info)</span>
+                      <span className="text-sm text-ac-positive">Bank Sales</span>
+                      <span className="text-xs text-ac-positive">(Info)</span>
                     </div>
-                    <span className="text-sm font-bold text-emerald-300">{formatCurrency(closing.bankSales || 0)} QAR</span>
+                    <span className="text-sm font-bold text-ac-positive">{formatCurrency(closing.bankSales || 0)} QAR</span>
                   </div>
                   
                   {closing.bankReceipts !== undefined && closing.bankReceipts > 0 && (
                     <div className="flex items-center justify-between p-3 bg-emerald-500/5 rounded-xl">
-                      <span className="text-sm text-emerald-400">+ Total Receipts (Ledger)</span>
-                      <span className="text-sm font-bold text-emerald-400">{formatCurrency(closing.bankReceipts)} QAR</span>
+                      <span className="text-sm text-ac-positive">+ Total Receipts (Ledger)</span>
+                      <span className="text-sm font-bold text-ac-positive">{formatCurrency(closing.bankReceipts)} QAR</span>
                     </div>
                   )}
                   
                   {closing.bankPayments !== undefined && closing.bankPayments > 0 && (
                     <div className="flex items-center justify-between p-3 bg-red-500/5 rounded-xl">
-                      <span className="text-sm text-red-400">- Total Payments (Ledger)</span>
-                      <span className="text-sm font-bold text-red-400">{formatCurrency(closing.bankPayments)} QAR</span>
+                      <span className="text-sm text-ac-negative">- Total Payments (Ledger)</span>
+                      <span className="text-sm font-bold text-ac-negative">{formatCurrency(closing.bankPayments)} QAR</span>
                     </div>
                   )}
                   
                   <div className={`flex items-center justify-between p-3 rounded-xl ${
                     bankMovement >= 0 ? 'bg-emerald-500/5 border border-emerald-500/20' : 'bg-red-500/5 border border-red-500/20'
                   }`}>
-                    <span className="text-sm font-medium text-gray-400">Net Movement</span>
-                    <span className={`text-sm font-bold ${bankMovement >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    <span className="text-sm font-medium text-ac-muted">Net Movement</span>
+                    <span className={`text-sm font-bold ${bankMovement >= 0 ? 'text-ac-positive' : 'text-ac-negative'}`}>
                       {bankMovement >= 0 ? '+' : ''}{formatCurrency(bankMovement)} QAR
                     </span>
                   </div>
                   
                   <div className="flex items-center justify-between p-4 bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 border border-emerald-500/20 rounded-xl">
-                    <span className="text-sm font-bold text-emerald-400 uppercase">Closing Balance</span>
-                    <span className="text-xl font-bold text-emerald-400">{formatCurrency(closing.closingBank)} QAR</span>
+                    <span className="text-sm font-bold text-ac-positive uppercase">Closing Balance</span>
+                    <span className="text-xl font-bold text-ac-positive">{formatCurrency(closing.closingBank)} QAR</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Total Balances Summary */}
-            <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6 mb-6">
+            <div className="bg-ac-panel border border-ac-border rounded-2xl p-6 mb-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Wallet className="h-5 w-5 text-purple-400" />
-                  <h2 className="text-lg font-bold text-white">Total Balance Summary</h2>
+                  <Wallet className="h-5 w-5 text-ac-info" />
+                  <h2 className="text-lg font-bold text-ac-text">Total Balance Summary</h2>
                 </div>
-                <span className="text-xs text-gray-500">Cash + Bank Combined</span>
+                <span className="text-xs text-ac-muted">Cash + Bank Combined</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 bg-[#1a1a1a] rounded-xl text-center">
-                  <p className="text-xs text-gray-500 font-medium uppercase mb-2">Total Opening</p>
-                  <p className="text-2xl font-bold text-white">{formatCurrency(closing.totalOpeningBalance)} QAR</p>
+                <div className="p-4 bg-ac-raised rounded-xl text-center">
+                  <p className="text-xs text-ac-muted font-medium uppercase mb-2">Total Opening</p>
+                  <p className="text-2xl font-bold text-ac-text">{formatCurrency(closing.totalOpeningBalance)} QAR</p>
                 </div>
-                <div className="p-4 bg-[#1a1a1a] rounded-xl text-center">
-                  <p className="text-xs text-gray-500 font-medium uppercase mb-2">Total Closing</p>
-                  <p className="text-2xl font-bold text-white">{formatCurrency(closing.totalClosingBalance)} QAR</p>
+                <div className="p-4 bg-ac-raised rounded-xl text-center">
+                  <p className="text-xs text-ac-muted font-medium uppercase mb-2">Total Closing</p>
+                  <p className="text-2xl font-bold text-ac-text">{formatCurrency(closing.totalClosingBalance)} QAR</p>
                 </div>
                 <div className={`p-4 rounded-xl text-center ${
                   netChange >= 0 ? 'bg-emerald-500/10 border border-emerald-500/20' : 'bg-red-500/10 border border-red-500/20'
                 }`}>
-                  <p className="text-xs text-gray-500 font-medium uppercase mb-2">Net Change</p>
-                  <p className={`text-2xl font-bold ${netChange >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className="text-xs text-ac-muted font-medium uppercase mb-2">Net Change</p>
+                  <p className={`text-2xl font-bold ${netChange >= 0 ? 'text-ac-positive' : 'text-ac-negative'}`}>
                     {netChange >= 0 ? '+' : ''}{formatCurrency(netChange)} QAR
                   </p>
                 </div>
@@ -791,44 +791,44 @@ export default function ClosingDetailPage() {
             {/* Additional Details Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
               {/* Sales Details */}
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6">
-                <h2 className="text-lg font-bold text-white mb-4">Sales Details</h2>
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6">
+                <h2 className="text-lg font-bold text-ac-text mb-4">Sales Details</h2>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
-                    <span className="text-sm text-gray-500">Total Discount</span>
-                    <span className="text-sm font-bold text-white">{formatCurrency(closing.totalDiscount)} QAR</span>
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
+                    <span className="text-sm text-ac-muted">Total Discount</span>
+                    <span className="text-sm font-bold text-ac-text">{formatCurrency(closing.totalDiscount)} QAR</span>
                   </div>
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
-                    <span className="text-sm text-gray-500">Total Tax (VAT)</span>
-                    <span className="text-sm font-bold text-white">{formatCurrency(closing.totalTax)} QAR</span>
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
+                    <span className="text-sm text-ac-muted">Total Tax (VAT)</span>
+                    <span className="text-sm font-bold text-ac-text">{formatCurrency(closing.totalTax)} QAR</span>
                   </div>
                 </div>
               </div>
 
               {/* Inventory */}
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6">
-                <h2 className="text-lg font-bold text-white mb-4">Inventory Summary</h2>
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6">
+                <h2 className="text-lg font-bold text-ac-text mb-4">Inventory Summary</h2>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
-                    <span className="text-sm text-gray-500">Opening Stock</span>
-                    <span className="text-sm font-bold text-white">{closing.openingStock} units</span>
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
+                    <span className="text-sm text-ac-muted">Opening Stock</span>
+                    <span className="text-sm font-bold text-ac-text">{closing.openingStock} units</span>
                   </div>
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
-                    <span className="text-sm text-gray-500">Closing Stock</span>
-                    <span className="text-sm font-bold text-white">{closing.closingStock} units</span>
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
+                    <span className="text-sm text-ac-muted">Closing Stock</span>
+                    <span className="text-sm font-bold text-ac-text">{closing.closingStock} units</span>
                   </div>
-                  <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-xl">
-                    <span className="text-sm text-gray-500">Stock Change</span>
+                  <div className="flex items-center justify-between p-3 bg-ac-raised rounded-xl">
+                    <span className="text-sm text-ac-muted">Stock Change</span>
                     <span className={`text-sm font-bold ${
-                      closing.closingStock - closing.openingStock >= 0 ? 'text-emerald-400' : 'text-red-400'
+                      closing.closingStock - closing.openingStock >= 0 ? 'text-ac-positive' : 'text-ac-negative'
                     }`}>
                       {closing.closingStock - closing.openingStock >= 0 ? '+' : ''}
                       {closing.closingStock - closing.openingStock} units
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-purple-500/5 border border-purple-500/20 rounded-xl">
-                    <span className="text-sm font-bold text-purple-400">Inventory Value</span>
-                    <span className="text-sm font-bold text-purple-400">{formatCurrency(closing.stockValue)} QAR</span>
+                    <span className="text-sm font-bold text-ac-info">Inventory Value</span>
+                    <span className="text-sm font-bold text-ac-info">{formatCurrency(closing.stockValue)} QAR</span>
                   </div>
                 </div>
               </div>
@@ -836,26 +836,26 @@ export default function ClosingDetailPage() {
 
             {/* Ledger Statistics */}
             {closing.ledgerEntriesCount !== undefined && (
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6 mb-6">
-                <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                  <Database className="h-5 w-5 text-blue-400" />
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6 mb-6">
+                <h2 className="text-lg font-bold text-ac-text mb-4 flex items-center gap-2">
+                  <Database className="h-5 w-5 text-ac-info" />
                   Ledger Statistics
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 bg-[#1a1a1a] rounded-xl text-center">
-                    <p className="text-xs text-gray-500 font-medium uppercase mb-2">Ledger Entries</p>
-                    <p className="text-2xl font-bold text-white">{closing.ledgerEntriesCount.toLocaleString()}</p>
+                  <div className="p-4 bg-ac-raised rounded-xl text-center">
+                    <p className="text-xs text-ac-muted font-medium uppercase mb-2">Ledger Entries</p>
+                    <p className="text-2xl font-bold text-ac-text">{closing.ledgerEntriesCount.toLocaleString()}</p>
                   </div>
                   {closing.totalDebits !== undefined && (
-                    <div className="p-4 bg-[#1a1a1a] rounded-xl text-center">
-                      <p className="text-xs text-gray-500 font-medium uppercase mb-2">Total Debits</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(closing.totalDebits)}</p>
+                    <div className="p-4 bg-ac-raised rounded-xl text-center">
+                      <p className="text-xs text-ac-muted font-medium uppercase mb-2">Total Debits</p>
+                      <p className="text-2xl font-bold text-ac-text">{formatCurrency(closing.totalDebits)}</p>
                     </div>
                   )}
                   {closing.totalCredits !== undefined && (
-                    <div className="p-4 bg-[#1a1a1a] rounded-xl text-center">
-                      <p className="text-xs text-gray-500 font-medium uppercase mb-2">Total Credits</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(closing.totalCredits)}</p>
+                    <div className="p-4 bg-ac-raised rounded-xl text-center">
+                      <p className="text-xs text-ac-muted font-medium uppercase mb-2">Total Credits</p>
+                      <p className="text-2xl font-bold text-ac-text">{formatCurrency(closing.totalCredits)}</p>
                     </div>
                   )}
                   {closing.trialBalanceMatched !== undefined && (
@@ -864,9 +864,9 @@ export default function ClosingDetailPage() {
                         ? 'bg-emerald-500/10 border border-emerald-500/20' 
                         : 'bg-red-500/10 border border-red-500/20'
                     }`}>
-                      <p className="text-xs text-gray-500 font-medium uppercase mb-2">Trial Balance</p>
+                      <p className="text-xs text-ac-muted font-medium uppercase mb-2">Trial Balance</p>
                       <p className={`text-lg font-bold ${
-                        closing.trialBalanceMatched ? 'text-emerald-400' : 'text-red-400'
+                        closing.trialBalanceMatched ? 'text-ac-positive' : 'text-ac-negative'
                       }`}>
                         {closing.trialBalanceMatched ? '✓ Matched' : '✗ Not Matched'}
                       </p>
@@ -878,15 +878,15 @@ export default function ClosingDetailPage() {
 
             {/* Accounts Payable */}
             {closing.accountsPayable !== undefined && closing.accountsPayable > 0 && (
-              <div className="bg-[#141414] border border-amber-500/20 rounded-2xl p-6 mb-6">
+              <div className="bg-ac-panel border border-amber-500/20 rounded-2xl p-6 mb-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <AlertCircle className="h-5 w-5 text-amber-400" />
-                  <h2 className="text-lg font-bold text-white">Liabilities</h2>
+                  <AlertCircle className="h-5 w-5 text-ac-warning" />
+                  <h2 className="text-lg font-bold text-ac-text">Liabilities</h2>
                 </div>
                 <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-amber-400">Accounts Payable</span>
-                    <span className="text-xl font-bold text-amber-400">{formatCurrency(closing.accountsPayable)} QAR</span>
+                    <span className="text-sm font-medium text-ac-warning">Accounts Payable</span>
+                    <span className="text-xl font-bold text-ac-warning">{formatCurrency(closing.accountsPayable)} QAR</span>
                   </div>
                 </div>
               </div>
@@ -894,12 +894,12 @@ export default function ClosingDetailPage() {
 
             {/* Notes */}
             {closing.notes && (
-              <div className="bg-[#141414] border border-red-500/10 rounded-2xl p-6">
+              <div className="bg-ac-panel border border-ac-border rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <FileText className="h-5 w-5 text-amber-400" />
-                  <h2 className="text-lg font-bold text-white">Notes</h2>
+                  <FileText className="h-5 w-5 text-ac-warning" />
+                  <h2 className="text-lg font-bold text-ac-text">Notes</h2>
                 </div>
-                <p className="text-sm text-gray-400 whitespace-pre-wrap leading-relaxed">{closing.notes}</p>
+                <p className="text-sm text-ac-muted whitespace-pre-wrap leading-relaxed">{closing.notes}</p>
               </div>
             )}
           </div>

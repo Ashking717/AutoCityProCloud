@@ -70,7 +70,7 @@ export default function VouchersPage() {
 
   // ── Theme tokens ───────────────────────────────────────────────────────────
   const th = {
-    pageBg:             isDark ? '#050505'                                              : '#f3f4f6',
+    pageBg: 'var(--ac-page)',
     headerBgFrom:       isDark ? 'var(--autocity-header-from-dark)'                                              : 'var(--autocity-header-from-light)',
     headerBgVia:        isDark ? 'var(--autocity-header-via-dark)'                                              : 'var(--autocity-header-via-light)',
     headerBgTo:         isDark ? 'var(--autocity-header-to-dark)'                                              : 'var(--autocity-header-to-light)',
@@ -80,51 +80,51 @@ export default function VouchersPage() {
     headerBtnBg:        isDark ? 'rgba(255,255,255,0.10)'                               : 'var(--autocity-accent-10)',
     headerBtnBorder:    isDark ? 'rgba(255,255,255,0.20)'                               : 'var(--autocity-accent-20)',
     headerBtnText:      isDark ? '#ffffff'                                              : 'var(--autocity-header-text-light)',
-    mobileHeaderBg:     isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'     : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
-    mobileHeaderBorder: isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
-    mobileHeaderTitle:  isDark ? '#ffffff'                                              : '#111827',
-    mobileHeaderSub:    isDark ? 'rgba(255,255,255,0.60)'                               : '#6b7280',
-    mobileBtnBg:        isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.05)',
-    mobileBtnText:      isDark ? 'rgba(255,255,255,0.80)'                               : '#374151',
+    mobileHeaderBg: 'var(--ac-panel)',
+    mobileHeaderBorder: 'var(--ac-border)',
+    mobileHeaderTitle: 'var(--ac-text)',
+    mobileHeaderSub: 'var(--ac-muted)',
+    mobileBtnBg: 'var(--ac-raised)',
+    mobileBtnText: 'var(--ac-text)',
     mobileSearchBg:     isDark ? 'rgba(255,255,255,0.10)'                               : '#ffffff',
-    mobileSearchBorder: isDark ? 'rgba(255,255,255,0.20)'                               : 'rgba(0,0,0,0.12)',
-    mobileSearchText:   isDark ? '#ffffff'                                              : '#111827',
-    filterPanelBg:      isDark ? '#0A0A0A'                                              : '#ffffff',
-    filterPanelBorder:  isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
-    filterInputBg:      isDark ? '#111111'                                              : '#ffffff',
-    filterInputBorder:  isDark ? 'rgba(255,255,255,0.08)'                               : 'rgba(0,0,0,0.10)',
-    filterInputText:    isDark ? '#ffffff'                                              : '#111827',
-    filterIcon:         isDark ? '#6b7280'                                              : '#9ca3af',
-    cardBg:             isDark ? '#0A0A0A'                                              : '#ffffff',
-    cardBorder:         isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
+    mobileSearchBorder: 'var(--ac-border)',
+    mobileSearchText: 'var(--ac-text)',
+    filterPanelBg: 'var(--ac-panel)',
+    filterPanelBorder: 'var(--ac-border)',
+    filterInputBg: 'var(--ac-raised)',
+    filterInputBorder: 'var(--ac-border)',
+    filterInputText: 'var(--ac-text)',
+    filterIcon: 'var(--ac-muted)',
+    cardBg: 'var(--ac-panel)',
+    cardBorder: 'var(--ac-border)',
     cardHoverBorder:    isDark ? 'var(--autocity-accent-30)'                                 : 'var(--autocity-accent-40)',
-    cardTitle:          isDark ? '#ffffff'                                              : '#111827',
-    cardSubtext:        isDark ? '#9ca3af'                                              : '#6b7280',
-    cardMuted:          isDark ? '#6b7280'                                              : '#9ca3af',
+    cardTitle: 'var(--ac-text)',
+    cardSubtext: 'var(--ac-muted)',
+    cardMuted: 'var(--ac-muted)',
     tableHeaderBg:      isDark ? '#111111'                                              : '#f9fafb',
     tableHeaderText:    isDark ? '#9ca3af'                                              : '#6b7280',
-    tableRowHover:      isDark ? 'rgba(255,255,255,0.02)'                               : 'rgba(0,0,0,0.02)',
-    tableBorder:        isDark ? 'rgba(255,255,255,0.04)'                               : 'rgba(0,0,0,0.06)',
+    tableRowHover: 'var(--ac-raised)',
+    tableBorder: 'var(--ac-border)',
     actionBtnBg:        isDark ? '#111111'                                              : '#f3f4f6',
-    actionBtnBorder:    isDark ? 'rgba(255,255,255,0.08)'                               : 'rgba(0,0,0,0.08)',
-    actionBtnText:      isDark ? '#9ca3af'                                              : '#6b7280',
+    actionBtnBorder: 'var(--ac-border)',
+    actionBtnText: 'var(--ac-muted)',
     quickCardBg:        isDark ? '#0A0A0A'                                              : '#ffffff',
-    quickCardBorder:    isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.08)',
-    emptyIcon:          isDark ? '#374151'                                              : '#d1d5db',
-    emptyText:          isDark ? '#9ca3af'                                              : '#6b7280',
+    quickCardBorder: 'var(--ac-border)',
+    emptyIcon: 'var(--ac-muted)',
+    emptyText: 'var(--ac-muted)',
     modalBg:            isDark ? 'linear-gradient(180deg,#0A0A0A,#050505)'             : 'linear-gradient(180deg,#ffffff,#f9fafb)',
-    modalBorder:        isDark ? 'rgba(255,255,255,0.10)'                               : 'rgba(0,0,0,0.08)',
-    modalTitle:         isDark ? '#ffffff'                                              : '#111827',
+    modalBorder: 'var(--ac-border)',
+    modalTitle: 'var(--ac-text)',
     modalCloseBg:       isDark ? 'rgba(255,255,255,0.05)'                               : 'rgba(0,0,0,0.05)',
-    modalCloseText:     isDark ? '#9ca3af'                                              : '#6b7280',
+    modalCloseText: 'var(--ac-muted)',
     modalSelectBg:      isDark ? '#111111'                                              : '#ffffff',
-    modalSelectBorder:  isDark ? 'rgba(255,255,255,0.10)'                               : 'rgba(0,0,0,0.10)',
-    modalSelectText:    isDark ? '#ffffff'                                              : '#111827',
-    modalLabel:         isDark ? '#d1d5db'                                              : '#374151',
-    statusDraft:        isDark ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30' : 'bg-yellow-50 text-yellow-700 border-yellow-200',
-    statusPosted:       isDark ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'      : 'bg-blue-50 text-blue-700 border-blue-200',
-    statusApproved:     isDark ? 'bg-green-500/20 text-green-300 border-green-500/30'   : 'bg-green-50 text-green-700 border-green-200',
-    statusVoid:         isDark ? 'bg-red-500/20 text-red-300 border-red-500/30'         : 'bg-red-50 text-red-600 border-red-200',
+    modalSelectBorder: 'var(--ac-border)',
+    modalSelectText: 'var(--ac-text)',
+    modalLabel: 'var(--ac-text)',
+    statusDraft:        isDark ? 'bg-yellow-500/20 text-ac-warning border-yellow-500/30' : 'bg-yellow-50 text-yellow-700 border-yellow-200',
+    statusPosted:       isDark ? 'bg-blue-500/20 text-ac-info border-blue-500/30'      : 'bg-blue-50 text-blue-700 border-blue-200',
+    statusApproved:     isDark ? 'bg-green-500/20 text-ac-positive border-green-500/30'   : 'bg-green-50 text-green-700 border-green-200',
+    statusVoid:         isDark ? 'bg-red-500/20 text-ac-negative border-red-500/30'         : 'bg-red-50 text-red-600 border-red-200',
   };
 
   const selectStyle = {
@@ -225,10 +225,10 @@ export default function VouchersPage() {
   
   const getVoucherTypeIcon = (type: string) => {
     switch (type) {
-      case 'payment':       return <DollarSign className="h-4 w-4 text-red-400" />;
-      case 'ledger-entries':return <LucideBadgeAlert className="h-4 w-4 text-green-400" />;
-      case 'journal':       return <BookOpen className="h-4 w-4 text-blue-400" />;
-      case 'contra':        return <ArrowLeftRight className="h-4 w-4 text-purple-400" />;
+      case 'payment':       return <DollarSign className="h-4 w-4 text-ac-negative" />;
+      case 'ledger-entries':return <LucideBadgeAlert className="h-4 w-4 text-ac-positive" />;
+      case 'journal':       return <BookOpen className="h-4 w-4 text-ac-info" />;
+      case 'contra':        return <ArrowLeftRight className="h-4 w-4 text-ac-info" />;
       default:              return <FileText className="h-4 w-4 text-gray-400" />;
     }
   };
@@ -320,8 +320,8 @@ export default function VouchersPage() {
   const getSortIcon = (key: string) => {
     if (sortConfig.key !== key) return null;
     return sortConfig.direction === 'asc'
-      ? <SortAsc className="h-3 w-3 ml-1 text-[color:var(--autocity-accent)]" />
-      : <SortDesc className="h-3 w-3 ml-1 text-[color:var(--autocity-accent)]" />;
+      ? <SortAsc className="h-3 w-3 ml-1 text-ac-link" />
+      : <SortDesc className="h-3 w-3 ml-1 text-ac-link" />;
   };
   
   return (
@@ -331,16 +331,16 @@ export default function VouchersPage() {
         {/* Dynamic Island - Mobile Only */}
         {isMobile && showDynamicIsland && (
           <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-4 pointer-events-none">
-            <div className="bg-black rounded-[28px] px-6 py-3 shadow-2xl border border-white/10 backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
+            <div className="bg-ac-panel rounded-[28px] px-6 py-3 shadow-2xl border border-ac-border backdrop-blur-xl pointer-events-auto animate-in slide-in-from-top duration-500">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <FileText className="h-3 w-3 text-[color:var(--autocity-accent)]" />
-                  <span className="text-white text-xs font-semibold">{vouchers.length} loaded</span>
+                  <FileText className="h-3 w-3 text-ac-link" />
+                  <span className="text-ac-text text-xs font-semibold">{vouchers.length} loaded</span>
                 </div>
                 {hasMore && !loading && (
                   <>
-                    <div className="h-3 w-px bg-white/20"></div>
-                    <span className="text-white/60 text-xs">Scroll for more</span>
+                    <div className="h-3 w-px bg-ac-border"></div>
+                    <span className="text-ac-muted text-xs">Scroll for more</span>
                   </>
                 )}
               </div>
@@ -360,15 +360,15 @@ export default function VouchersPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={handleRefresh} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Refresh" onClick={handleRefresh} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <RefreshCw className="h-4 w-4" />
                 </button>
-                <button onClick={() => setShowFilters(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="Show filters" onClick={() => setShowFilters(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <Filter className="h-4 w-4" />
                 </button>
-                <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
+                <button aria-label="More actions" onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                   style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -508,7 +508,7 @@ export default function VouchersPage() {
                 {(filterType !== 'all' || filterStatus !== 'all' || searchTerm) && (
                   <button onClick={clearFilters}
                     className="mt-4 px-4 py-2 text-white text-sm font-semibold rounded-lg"
-                    style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+                    style={{ background: 'var(--ac-action)' }}>
                     Clear Filters
                   </button>
                 )}
@@ -562,7 +562,7 @@ export default function VouchersPage() {
                 {loadingMore && (
                   <div className="flex justify-center py-6">
                     <div className="flex items-center gap-2" style={{ color: th.cardMuted }}>
-                      <Loader2 className="h-5 w-5 animate-spin text-[color:var(--autocity-accent)]" />
+                      <Loader2 className="h-5 w-5 animate-spin text-ac-link" />
                       <span className="text-sm">Loading more...</span>
                     </div>
                   </div>
@@ -619,7 +619,7 @@ export default function VouchersPage() {
                       {(filterType !== 'all' || filterStatus !== 'all' || searchTerm) && (
                         <button onClick={clearFilters}
                           className="mt-4 px-4 py-2 text-white text-sm font-semibold rounded-lg"
-                          style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+                          style={{ background: 'var(--ac-action)' }}>
                           Clear filters
                         </button>
                       )}
@@ -632,7 +632,7 @@ export default function VouchersPage() {
                       onMouseEnter={el => (el.currentTarget.style.background = th.tableRowHover)}
                       onMouseLeave={el => (el.currentTarget.style.background = 'transparent')}>
                       <td className="px-6 py-4">
-                        <p className="text-sm font-medium text-[color:var(--autocity-accent)]">{voucher.voucherNumber}</p>
+                        <p className="text-sm font-medium text-ac-link">{voucher.voucherNumber}</p>
                         {voucher.referenceNumber && (
                           <p className="text-xs mt-0.5" style={{ color: th.cardMuted }}>Ref: {voucher.referenceNumber}</p>
                         )}
@@ -662,19 +662,19 @@ export default function VouchersPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex justify-end gap-2">
-                          <button onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}`)}
+                          <button aria-label="View details" onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}`)}
                             className="p-2 rounded-lg transition-all"
                             style={{ background: th.actionBtnBg, border: `1px solid ${th.actionBtnBorder}`, color: th.actionBtnText }}>
                             <Eye className="h-4 w-4" />
                           </button>
                           {voucher.status === 'draft' && (
                             <>
-                              <button onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}/edit`)}
+                              <button aria-label="Edit" onClick={() => router.push(`/autocityPro/vouchers/${voucher._id}/edit`)}
                                 className="p-2 rounded-lg transition-all"
                                 style={{ background: th.actionBtnBg, border: `1px solid ${th.actionBtnBorder}`, color: th.actionBtnText }}>
                                 <Edit className="h-4 w-4" />
                               </button>
-                              <button onClick={e => { e.stopPropagation(); handleDeleteVoucher(voucher._id, voucher.voucherNumber); }}
+                              <button aria-label="Delete voucher" onClick={e => { e.stopPropagation(); handleDeleteVoucher(voucher._id, voucher.voucherNumber); }}
                                 className="p-2 rounded-lg transition-all"
                                 style={{ background: th.actionBtnBg, border: `1px solid ${th.actionBtnBorder}`, color: 'var(--autocity-accent)' }}>
                                 <Trash2 className="h-4 w-4" />
@@ -692,7 +692,7 @@ export default function VouchersPage() {
             {loadingMore && (
               <div className="flex justify-center py-6" style={{ borderTop: `1px solid ${th.tableBorder}` }}>
                 <div className="flex items-center gap-2" style={{ color: th.cardMuted }}>
-                  <Loader2 className="h-5 w-5 animate-spin text-[color:var(--autocity-accent)]" />
+                  <Loader2 className="h-5 w-5 animate-spin text-ac-link" />
                   <span className="text-sm">Loading more vouchers...</span>
                 </div>
               </div>
@@ -718,7 +718,7 @@ export default function VouchersPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Filters & Sort</h2>
-              <button onClick={() => setShowFilters(false)} className="p-2 rounded-xl"
+              <button aria-label="Close" onClick={() => setShowFilters(false)} className="p-2 rounded-xl"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                 <X className="h-5 w-5" />
               </button>
@@ -744,7 +744,7 @@ export default function VouchersPage() {
                 </button>
                 <button onClick={() => setShowFilters(false)}
                   className="flex-1 px-4 py-3 rounded-xl text-white font-semibold"
-                  style={{ background: 'linear-gradient(to right,var(--autocity-accent),var(--autocity-accent-strong))' }}>
+                  style={{ background: 'var(--ac-action)' }}>
                   Apply
                 </button>
               </div>
@@ -760,7 +760,7 @@ export default function VouchersPage() {
             style={{ background: th.modalBg, borderColor: th.modalBorder }}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold" style={{ color: th.modalTitle }}>Actions</h2>
-              <button onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl"
+              <button aria-label="Close" onClick={() => setShowMobileMenu(false)} className="p-2 rounded-xl"
                 style={{ background: th.modalCloseBg, color: th.modalCloseText }}>
                 <X className="h-5 w-5" />
               </button>

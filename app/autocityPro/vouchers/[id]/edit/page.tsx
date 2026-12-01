@@ -193,8 +193,8 @@ export default function VoucherEditPage() {
   if (loading) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="flex items-center justify-center min-h-screen bg-slate-800">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-purple-600"></div>
+        <div className="flex items-center justify-center min-h-screen bg-ac-page">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-ac-link"></div>
         </div>
       </MainLayout>
     );
@@ -203,12 +203,12 @@ export default function VoucherEditPage() {
   if (!voucher) {
     return (
       <MainLayout user={user} onLogout={handleLogout}>
-        <div className="p-8 bg-slate-800 min-h-screen">
-          <div className="bg-slate-900 rounded-lg border border-slate-700 p-8 text-center">
-            <h2 className="text-xl font-bold text-slate-100 mb-4">Voucher Not Found</h2>
+        <div className="p-4 sm:p-6 lg:p-8 bg-ac-page min-h-screen">
+          <div className="bg-ac-panel rounded-lg border border-ac-border p-4 sm:p-6 lg:p-8 text-center">
+            <h2 className="text-xl font-bold text-ac-text mb-4">Voucher Not Found</h2>
             <button
               onClick={() => router.push('/autocityPro/vouchers')}
-              className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:opacity-90"
+              className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90"
             >
               Back to Vouchers
             </button>
@@ -223,19 +223,19 @@ export default function VoucherEditPage() {
   return (
     <MainLayout user={user} onLogout={handleLogout}>
       {/* Header Section */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 border border-purple-500/30 shadow-lg overflow-hidden">
-        <div className="p-8">
-          <div className="flex justify-between items-center">
+      <div className="bg-gradient-to-br from-[var(--autocity-header-from-light)] via-[var(--autocity-header-via-light)] to-[var(--autocity-header-to-light)] dark:from-[var(--autocity-header-from-dark)] dark:via-[var(--autocity-header-via-dark)] dark:to-[var(--autocity-header-to-dark)] border-b border-ac-border shadow-lg overflow-hidden">
+        <div className="p-4 sm:p-6 lg:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-4">
-              <button
+              <button aria-label="Go back"
                 onClick={() => router.push(`/autocityPro/vouchers/${params.id}`)}
-                className="text-white hover:text-slate-200"
+                className="text-ac-text hover:text-ac-text"
               >
                 <ArrowLeft className="h-6 w-6" />
               </button>
               <div>
-                <h1 className="text-2xl font-bold text-white">Edit Voucher</h1>
-                <p className="text-purple-100">{voucher.voucherNumber}</p>
+                <h1 className="text-2xl font-bold text-ac-text">Edit Voucher</h1>
+                <p className="text-ac-text">{voucher.voucherNumber}</p>
               </div>
             </div>
           </div>
@@ -243,46 +243,46 @@ export default function VoucherEditPage() {
       </div>
       
       {/* Main Content */}
-      <div className="p-8 bg-slate-800 min-h-screen">
+      <div className="p-4 sm:p-6 lg:p-8 bg-ac-page min-h-screen">
         <div className="max-w-6xl mx-auto">
           <form onSubmit={handleSubmit}>
             {/* Basic Information */}
-            <div className="bg-slate-900 rounded-lg border border-slate-700 p-6 mb-6">
-              <h2 className="text-lg font-semibold text-slate-100 mb-4">Basic Information</h2>
+            <div className="bg-ac-panel rounded-lg border border-ac-border p-6 mb-6">
+              <h2 className="text-lg font-semibold text-ac-text mb-4">Basic Information</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label htmlFor="edit-voucher-date" className="block text-sm font-medium text-slate-300 mb-1">
-                    Date <span className="text-red-400">*</span>
+                  <label htmlFor="edit-voucher-date" className="block text-sm font-medium text-ac-text mb-1">
+                    Date <span className="text-ac-negative">*</span>
                   </label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-3 h-5 w-5 text-slate-400" />
+                    <Calendar className="absolute left-3 top-3 h-5 w-5 text-ac-muted" />
                     <input
                       id="edit-voucher-date"
                       type="date"
                       value={formData.date}
                       onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                       required
-                      className="w-full pl-10 px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                      className="w-full pl-10 px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                     />
                   </div>
                 </div>
                 
                 <div className="md:col-span-2">
-                  <label htmlFor="edit-voucher-ref" className="block text-sm font-medium text-slate-300 mb-1">Reference Number</label>
+                  <label htmlFor="edit-voucher-ref" className="block text-sm font-medium text-ac-text mb-1">Reference Number</label>
                   <input
                     id="edit-voucher-ref"
                     type="text"
                     value={formData.referenceNumber}
                     onChange={(e) => setFormData({ ...formData, referenceNumber: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                    className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                     placeholder="Optional reference number"
                   />
                 </div>
               </div>
               
               <div className="mt-4">
-                <label htmlFor="edit-voucher-narration" className="block text-sm font-medium text-slate-300 mb-1">
-                  Narration <span className="text-red-400">*</span>
+                <label htmlFor="edit-voucher-narration" className="block text-sm font-medium text-ac-text mb-1">
+                  Narration <span className="text-ac-negative">*</span>
                 </label>
                 <textarea
                   id="edit-voucher-narration"
@@ -290,20 +290,20 @@ export default function VoucherEditPage() {
                   onChange={(e) => setFormData({ ...formData, narration: e.target.value })}
                   required
                   rows={3}
-                  className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                  className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                   placeholder="Enter voucher narration"
                 />
               </div>
             </div>
             
             {/* Entries */}
-            <div className="bg-slate-900 rounded-lg border border-slate-700 p-6 mb-6">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold text-slate-100">Entries</h2>
+            <div className="bg-ac-panel rounded-lg border border-ac-border p-6 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 className="text-lg font-semibold text-ac-text">Entries</h2>
                 <button
                   type="button"
                   onClick={handleAddEntry}
-                  className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:opacity-90"
+                  className="flex items-center space-x-2 px-4 py-2 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90"
                 >
                   <Plus className="h-5 w-5" />
                   <span>Add Entry</span>
@@ -312,29 +312,29 @@ export default function VoucherEditPage() {
               
               {/* Entries Table */}
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-700">
-                  <thead className="bg-slate-800">
+                <table className="w-full min-w-[40rem] divide-y divide-ac-border">
+                  <thead className="bg-ac-raised">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-slate-300 uppercase tracking-wider">Account</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-slate-300 uppercase tracking-wider">Narration</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-slate-300 uppercase tracking-wider">Debit (QAR)</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-slate-300 uppercase tracking-wider">Credit (QAR)</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-slate-300 uppercase tracking-wider">Actions</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-ac-text uppercase tracking-wider">Account</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-ac-text uppercase tracking-wider">Narration</th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-ac-text uppercase tracking-wider">Debit (QAR)</th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-ac-text uppercase tracking-wider">Credit (QAR)</th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-ac-text uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-slate-900 divide-y divide-slate-800">
+                  <tbody className="bg-ac-panel divide-y divide-ac-border">
                     {formData.entries.map((entry, index) => (
-                      <tr key={entry.id} className="hover:bg-slate-800/50 transition-colors">
+                      <tr key={entry.id} className="hover:bg-ac-raised transition-colors">
                         <td className="px-4 py-4">
                           <select
                             value={entry.accountId}
                             onChange={(e) => handleEntryChange(index, 'accountId', e.target.value)}
                             required
-                            className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                            className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                           >
-                            <option value="" className="text-slate-800">Select Account</option>
+                            <option value="" className="bg-ac-panel text-ac-text">Select Account</option>
                             {accounts.map((account) => (
-                              <option key={account._id} value={account._id} className="text-slate-800">
+                              <option key={account._id} value={account._id} className="bg-ac-panel text-ac-text">
                                 {account.accountName}
                               </option>
                             ))}
@@ -345,7 +345,7 @@ export default function VoucherEditPage() {
                             type="text"
                             value={entry.narration}
                             onChange={(e) => handleEntryChange(index, 'narration', e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100"
+                            className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text"
                             placeholder="Entry narration"
                           />
                         </td>
@@ -356,7 +356,7 @@ export default function VoucherEditPage() {
                             step="0.01"
                             value={entry.debit || ''}
                             onChange={(e) => handleEntryChange(index, 'debit', e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100 text-right"
+                            className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                             placeholder="0.00"
                           />
                         </td>
@@ -367,15 +367,15 @@ export default function VoucherEditPage() {
                             step="0.01"
                             value={entry.credit || ''}
                             onChange={(e) => handleEntryChange(index, 'credit', e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-100 text-right"
+                            className="w-full px-3 py-2 bg-ac-raised border border-ac-border rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent text-ac-text text-right"
                             placeholder="0.00"
                           />
                         </td>
                         <td className="px-4 py-4 text-right">
-                          <button
+                          <button aria-label="Remove entry"
                             type="button"
                             onClick={() => handleRemoveEntry(index)}
-                            className="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition-colors"
+                            className="text-ac-negative hover:text-ac-negative hover:bg-red-500/10 p-2 rounded-lg transition-colors"
                             disabled={formData.entries.length <= 1}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -384,32 +384,32 @@ export default function VoucherEditPage() {
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-slate-800">
+                  <tfoot className="bg-ac-raised">
                     <tr>
-                      <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                      <td colSpan={2} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                         Totals:
                       </td>
                       <td className="px-4 py-4 text-right">
-                        <p className="text-sm font-bold text-slate-100">
+                        <p className="text-sm font-bold text-ac-text">
                           QAR {totalDebit.toFixed(2)}
                         </p>
                       </td>
                       <td className="px-4 py-4 text-right">
-                        <p className="text-sm font-bold text-slate-100">
+                        <p className="text-sm font-bold text-ac-text">
                           QAR {totalCredit.toFixed(2)}
                         </p>
                       </td>
                       <td></td>
                     </tr>
                     <tr>
-                      <td colSpan={3} className="px-4 py-4 text-right text-sm font-semibold text-slate-300">
+                      <td colSpan={3} className="px-4 py-4 text-right text-sm font-semibold text-ac-text">
                         Difference:
                       </td>
                       <td colSpan={2} className="px-4 py-4 text-right">
                         <p className={`text-sm font-bold ${
                           Math.abs(totalDebit - totalCredit) > 0.01
-                            ? 'text-red-400'
-                            : 'text-green-400'
+                            ? 'text-ac-negative'
+                            : 'text-ac-positive'
                         }`}>
                           QAR {(totalDebit - totalCredit).toFixed(2)}
                           {Math.abs(totalDebit - totalCredit) > 0.01 && ' (Must be zero)'}
@@ -422,18 +422,18 @@ export default function VoucherEditPage() {
             </div>
             
             {/* Action Buttons */}
-            <div className="flex justify-end space-x-4">
+            <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"
                 onClick={() => router.push(`/autocityPro/vouchers/${params.id}`)}
-                className="px-6 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-700 transition-colors"
+                className="px-6 py-3 border border-ac-border text-ac-text rounded-lg hover:bg-ac-raised transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || Math.abs(totalDebit - totalCredit) > 0.01}
-                className="px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center space-x-2"
+                className="px-6 py-3 bg-ac-action text-ac-on-accent rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center space-x-2"
               >
                 <Save className="h-5 w-5" />
                 <span>{saving ? 'Saving...' : 'Save Changes'}</span>

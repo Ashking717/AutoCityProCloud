@@ -258,12 +258,12 @@ export default function VoiceNoteRecorder({
     <div className="space-y-3">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-white flex items-center gap-2">
-          <Volume2 className="h-4 w-4 text-[color:var(--autocity-accent)]" />
+        <label className="text-sm font-medium text-ac-text flex items-center gap-2">
+          <Volume2 className="h-4 w-4 text-ac-link" />
           {label}
         </label>
         {voiceNotes.length > 0 && (
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-ac-muted">
             {voiceNotes.length} / {maxNotes}
           </span>
         )}
@@ -271,7 +271,7 @@ export default function VoiceNoteRecorder({
 
       {/* Mic error */}
       {micError && (
-        <div className="flex items-start gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-xs text-red-400">
+        <div className="flex items-start gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-xs text-ac-negative">
           <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
           {micError}
         </div>
@@ -286,10 +286,10 @@ export default function VoiceNoteRecorder({
             disabled={isUploading || voiceNotes.length >= maxNotes}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all select-none ${
               isRecording
-                ? "bg-red-500/20 text-red-400 border border-red-500/40"
+                ? "bg-red-500/20 text-ac-negative border border-red-500/40"
                 : voiceNotes.length >= maxNotes
-                ? "bg-white/5 text-gray-600 border border-white/5 cursor-not-allowed"
-                : "bg-[#111111] border border-white/5 text-white hover:border-[color:var(--autocity-accent-40)] hover:text-[color:var(--autocity-accent)] active:scale-95"
+                ? "bg-ac-raised text-ac-muted border border-ac-border cursor-not-allowed"
+                : "bg-ac-raised border border-ac-border text-ac-text hover:border-[color:var(--autocity-accent-40)] hover:text-ac-link active:scale-95"
             } disabled:opacity-50`}
           >
             {isUploading ? (
@@ -328,7 +328,7 @@ export default function VoiceNoteRecorder({
               />
             ))}
           </div>
-          <span className="ml-3 text-xs text-red-400 font-mono">
+          <span className="ml-3 text-xs text-ac-negative font-mono">
             {formatTime(recordingTime)}
           </span>
         </div>
@@ -340,13 +340,13 @@ export default function VoiceNoteRecorder({
           {voiceNotes.map((entry, index) => (
             <div
               key={entry.url}
-              className="flex items-center gap-3 p-3 bg-[#111111] border border-white/5 rounded-lg group hover:border-white/10 transition-all"
+              className="flex items-center gap-3 p-3 bg-ac-raised border border-ac-border rounded-lg group hover:border-ac-link transition-all"
             >
               {/* Play / Pause */}
               <button
                 type="button"
                 onClick={() => togglePlay(index, entry.url)}
-                className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-[color:var(--autocity-accent-20)] text-[color:var(--autocity-accent)] hover:bg-[color:var(--autocity-accent-30)] active:scale-95 transition-all"
+                className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-[color:var(--autocity-accent-20)] text-ac-link hover:bg-[color:var(--autocity-accent-30)] active:scale-95 transition-all"
               >
                 {playingIndex === index ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -359,18 +359,18 @@ export default function VoiceNoteRecorder({
               <div className="flex-1 min-w-0 space-y-1.5">
                 {/* Note label + duration */}
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-white font-medium">
+                  <span className="text-xs text-ac-text font-medium">
                     Note {index + 1}
                   </span>
                   {audioDurations[index] !== undefined && (
-                    <span className="text-xs text-gray-500 font-mono">
+                    <span className="text-xs text-ac-muted font-mono">
                       {formatTime(audioDurations[index])}
                     </span>
                   )}
                 </div>
 
                 {/* Progress bar */}
-                <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+                <div className="h-1 bg-ac-border rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] rounded-full transition-all duration-100"
                     style={{ width: `${audioProgress[index] ?? 0}%` }}
@@ -379,12 +379,12 @@ export default function VoiceNoteRecorder({
 
                 {/* Recorder info */}
                 <div className="flex items-center gap-1.5">
-                  <User className="h-3 w-3 text-gray-500 flex-shrink-0" />
-                  <span className="text-[11px] text-gray-300 font-medium truncate">
+                  <User className="h-3 w-3 text-ac-muted flex-shrink-0" />
+                  <span className="text-[11px] text-ac-text font-medium truncate">
                     {entry.recordedByName}
                   </span>
-                  <span className="text-[11px] text-gray-600">·</span>
-                  <span className="text-[11px] text-gray-500 whitespace-nowrap">
+                  <span className="text-[11px] text-ac-muted">·</span>
+                  <span className="text-[11px] text-ac-muted whitespace-nowrap">
                     {formatDate(entry.recordedAt)}
                   </span>
                 </div>
@@ -395,7 +395,7 @@ export default function VoiceNoteRecorder({
                 <button
                   type="button"
                   onClick={() => deleteVoiceNote(index)}
-                  className="flex-shrink-0 p-1.5 text-gray-600 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                  className="flex-shrink-0 p-1.5 text-ac-muted hover:text-ac-negative hover:bg-red-500/10 rounded-lg transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -406,7 +406,7 @@ export default function VoiceNoteRecorder({
       )}
 
       {voiceNotes.length === 0 && !isRecording && (
-        <p className="text-xs text-gray-600 italic">
+        <p className="text-xs text-ac-muted italic">
           {readOnly
             ? "No voice notes recorded."
             : 'No voice notes yet. Tap "Record Note" to add one.'}

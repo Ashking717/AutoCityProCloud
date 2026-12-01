@@ -57,23 +57,23 @@ export default function SuppliersPage() {
 
   // ── Theme tokens ──────────────────────────────────────────────────────────
   const th = {
-    pageBg:              isDark ? '#050505'                                            : '#f3f4f6',
+    pageBg:              'var(--ac-page)',
     // Dynamic island
     islandBg:            isDark ? '#000000'                                            : '#ffffff',
     islandBorder:        isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
     islandText:          isDark ? '#ffffff'                                            : '#111827',
     islandDivider:       isDark ? 'rgba(255,255,255,0.20)'                             : 'rgba(0,0,0,0.12)',
     // Mobile header
-    mobileHdrBg:         isDark ? 'linear-gradient(135deg,#0A0A0A,#050505,#0A0A0A)'   : 'linear-gradient(135deg,#ffffff,#f9fafb,#ffffff)',
+    mobileHdrBg:         'var(--ac-panel)',
     mobileHdrBorder:     isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.08)',
     mobileHdrTitle:      isDark ? '#ffffff'                                            : '#111827',
     mobileHdrSub:        isDark ? 'rgba(255,255,255,0.60)'                             : '#6b7280',
     mobileBtnBg:         isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.05)',
     mobileBtnText:       isDark ? 'rgba(255,255,255,0.80)'                             : '#374151',
-    mobileSearchBg:      isDark ? 'rgba(255,255,255,0.05)'                             : 'rgba(0,0,0,0.04)',
-    mobileSearchBorder:  isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
-    mobileSearchText:    isDark ? '#ffffff'                                            : '#111827',
-    mobileSearchPH:      isDark ? 'rgba(255,255,255,0.40)'                             : '#9ca3af',
+    mobileSearchBg:      'var(--ac-raised)',
+    mobileSearchBorder:  'var(--ac-border)',
+    mobileSearchText:    'var(--ac-text)',
+    mobileSearchPH:      'var(--ac-muted)',
     // Desktop header
     desktopHdrBgFrom:    isDark ? 'var(--autocity-header-from-dark)'                                            : 'var(--autocity-header-from-light)',
     desktopHdrBgVia:     isDark ? 'var(--autocity-header-via-dark)'                                            : 'var(--autocity-header-via-light)',
@@ -94,11 +94,11 @@ export default function SuppliersPage() {
     badgeBorder:         isDark ? 'rgba(255,255,255,0.15)'                             : 'var(--autocity-accent-20)',
     badgeText:           isDark ? 'rgba(255,255,255,0.70)'                             : 'var(--autocity-header-text-light)',
     // Supplier cards
-    cardBgFrom:          isDark ? '#0A0A0A'                                            : '#ffffff',
-    cardBgTo:            isDark ? '#050505'                                            : '#f9fafb',
-    cardBorder:          isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.08)',
+    cardBgFrom:          'var(--ac-panel)',
+    cardBgTo:            'var(--ac-raised)',
+    cardBorder:          'var(--ac-border)',
     cardHover:           isDark ? 'var(--autocity-accent-30)'                               : 'var(--autocity-accent-25)',
-    cardTitle:           isDark ? '#ffffff'                                            : '#111827',
+    cardTitle:           'var(--ac-text)',
     cardCode:            isDark ? '#64748b'                                            : '#9ca3af',
     cardBody:            isDark ? '#d1d5db'                                            : '#374151',
     cardDivider:         isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.06)',
@@ -107,15 +107,15 @@ export default function SuppliersPage() {
     emptyText:           isDark ? '#94a3b8'                                            : '#6b7280',
     loadingText:         isDark ? '#d1d5db'                                            : '#374151',
     // Modal
-    modalBg:             isDark ? 'linear-gradient(135deg,#0A0A0A,#050505)'            : 'linear-gradient(135deg,#ffffff,#f9fafb)',
-    modalBorder:         isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
+    modalBg:             'var(--ac-panel)',
+    modalBorder:         'var(--ac-border)',
     modalHdrBg:          isDark ? '#0A0A0A'                                            : '#f9fafb',
     modalHdrBorder:      isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.08)',
     modalTitle:          isDark ? '#ffffff'                                            : '#111827',
     modalLabel:          isDark ? '#d1d5db'                                            : '#374151',
-    modalInputBg:        isDark ? 'rgba(255,255,255,0.05)'                             : '#ffffff',
+    modalInputBg:        'var(--ac-raised)',
     modalInputBorder:    isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
-    modalInputText:      isDark ? '#ffffff'                                            : '#111827',
+    modalInputText:      'var(--ac-text)',
     modalInputPH:        isDark ? 'rgba(255,255,255,0.40)'                             : '#9ca3af',
     modalCancelBorder:   isDark ? 'rgba(255,255,255,0.10)'                             : 'rgba(0,0,0,0.10)',
     modalCancelText:     isDark ? '#d1d5db'                                            : '#374151',
@@ -263,7 +263,7 @@ export default function SuppliersPage() {
               style={{ background: th.islandBg, border: `1px solid ${th.islandBorder}` }}>
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Truck className="h-3 w-3 text-[color:var(--autocity-accent)]" />
+                  <Truck className="h-3 w-3 text-ac-link" />
                   <span className="text-xs font-semibold" style={{ color: th.islandText }}>{filteredSuppliers.length}</span>
                 </div>
                 <div className="h-3 w-px" style={{ background: th.islandDivider }} />
@@ -290,7 +290,7 @@ export default function SuppliersPage() {
                 </div>
               </div>
               <button onClick={resetForm}
-                className="p-2 rounded-xl bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] active:scale-95 transition-all">
+                className="p-2 rounded-xl bg-ac-action text-ac-on-accent hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] active:scale-95 transition-all">
                 <Plus className="h-4 w-4" />
               </button>
             </div>
@@ -349,7 +349,7 @@ export default function SuppliersPage() {
               <Truck className="h-16 w-16 mx-auto mb-4" style={{ color: th.emptyIcon }} />
               <p className="text-lg mb-4" style={{ color: th.emptyText }}>No suppliers found</p>
               <button onClick={resetForm}
-                className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all">
+                className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all">
                 Add Your First Supplier
               </button>
             </div>
@@ -371,12 +371,12 @@ export default function SuppliersPage() {
                   <div className="space-y-2 mb-4">
                     {supplier.contactPerson && (
                       <div className="flex items-center text-xs md:text-sm" style={{ color: th.cardBody }}>
-                        <Building className="h-3 w-3 md:h-4 md:w-4 mr-2 text-[color:var(--autocity-accent)] flex-shrink-0" />
+                        <Building className="h-3 w-3 md:h-4 md:w-4 mr-2 text-ac-link flex-shrink-0" />
                         <span className="truncate">{supplier.contactPerson}</span>
                       </div>
                     )}
                     <div className="flex items-center text-xs md:text-sm" style={{ color: th.cardBody }}>
-                      <Phone className="h-3 w-3 md:h-4 md:w-4 mr-2 text-[color:var(--autocity-accent)] flex-shrink-0" />
+                      <Phone className="h-3 w-3 md:h-4 md:w-4 mr-2 text-ac-link flex-shrink-0" />
                       <span className="truncate">{supplier.phone}</span>
                     </div>
                     {supplier.email && (
@@ -507,7 +507,7 @@ export default function SuppliersPage() {
                   Cancel
                 </button>
                 <button type="submit"
-                  className="px-4 py-2 bg-gradient-to-r from-[var(--autocity-accent)] to-[var(--autocity-accent-strong)] text-white rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all">
+                  className="px-4 py-2 bg-ac-action text-ac-on-accent rounded-xl hover:shadow-lg hover:shadow-[color:var(--autocity-accent-20)] transition-all">
                   {editingSupplier ? 'Update' : 'Create'} Supplier
                 </button>
               </div>

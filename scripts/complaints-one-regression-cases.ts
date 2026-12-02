@@ -151,6 +151,16 @@ export async function runComplaintsOneTests({ test, call, get, purchase, correct
     assert.equal((await Supplier.findById(p.supplier._id)).currentBalance, -70);
     assert.equal(p.sale.supplierSettlementMode, 'PAYABLE_OFFSET');
     const r = await get(`/api/reports/supplier-ledger?supplierId=${p.supplier._id}&fromDate=2020-01-01&toDate=2099-12-31`); assertOk(r); assert.equal(r.body.summary.closingBalance, -70);
+    assert.equal(r.body.sales[0].settlement, 'Payable offset');
+    assert.equal(r.body.sales[0].netTotal, 100);
+    assert.equal(r.body.sales[0].amountPaid, 30);
+    assert.equal(r.body.sales[0].currentBalance, 70);
+    assert.equal(r.body.activity.reduce((sum, item) => sum + item.net, r.body.summary.openingBalance), r.body.summary.closingBalance);
+    const list = await get('/api/reports/supplier-ledger'); assertOk(list);
+    const row = list.body.suppliers.find(item => item._id === String(p.supplier._id));
+    assert.equal(row.totalSales, 100);
+    assert.equal(row.otherPayableActivity, -70);
+    assert.equal(row.openingBalance + row.totalPurchases + row.totalExpenses - row.totalPaid + row.otherPayableActivity, row.balance);
     assert.equal((await Customer.findById(p.sale.customerId)).currentBalance, 0);
   });
   await test('supplier sale cancellation restores supplier payable without touching customer balance', async () => {
@@ -173,6 +183,12 @@ export async function runComplaintsOneTests({ test, call, get, purchase, correct
     const s = await freshSupplier(); const p = await makeProduct({ taxRate: 0 });
     const r = await postSale(p, { payments: [], amountPaid: 0 }); created(r);
     await Sale.collection.updateOne({ _id: new mongoose.Types.ObjectId(r.body.sale._id) }, { $set: { supplierId: s._id } });
+    const report = await get(`/api/reports/supplier-ledger?supplierId=${s._id}&fromDate=2020-01-01&toDate=2099-12-31`); assertOk(report);
+    assert.equal(report.body.sales[0].settlement, 'Receivable');
+    assert.equal(report.body.sales[0].currentBalance, 100);
+    assert.equal(report.body.summary.closingBalance, 0);
+    const outsidePeriod = await get(`/api/reports/supplier-ledger?supplierId=${s._id}&fromDate=2000-01-01&toDate=2000-12-31`); assertOk(outsidePeriod);
+    assert.equal(outsidePeriod.body.sales.length, 0);
     const before = (await Customer.findById(r.body.sale.customerId)).currentBalance;
     assertOk(await call(`/api/sales/${r.body.sale._id}/cancel`, {}));
     assert.equal((await Customer.findById(r.body.sale.customerId)).currentBalance, before - 100); assert.equal(await ledger(s._id), 0);

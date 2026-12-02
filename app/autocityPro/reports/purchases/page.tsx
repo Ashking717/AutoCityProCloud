@@ -235,19 +235,32 @@ export default function PurchasesReportPage() {
             <div className="p-4 md:p-6">
               {viewMode === 'summary' && (
                 <div className="space-y-4">
+                  <p className="text-sm text-ac-muted">Bills are selected by purchase date. Payments, returns, discounts and balances reflect their current recorded amounts.</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="border-l-4 border-[color:var(--autocity-accent)] pl-4 bg-ac-raised p-4 rounded-lg">
-                      <p className="text-xs md:text-sm text-ac-muted">Total Purchase Value</p>
+                      <p className="text-xs md:text-sm text-ac-muted">Gross purchase value</p>
                       <p className="text-lg md:text-xl font-bold text-ac-text">{isMobile ? formatCompactCurrency(summary.totalPurchaseAmount) : `QAR ${summary.totalPurchaseAmount.toLocaleString()}`}</p>
                     </div>
                     <div className="border-l-4 border-green-500 pl-4 bg-ac-raised p-4 rounded-lg">
-                      <p className="text-xs md:text-sm text-ac-muted">Total Paid</p>
+                      <p className="text-xs md:text-sm text-ac-muted">Paid against selected purchase bills</p>
                       <p className="text-lg md:text-xl font-bold text-ac-positive">{isMobile ? formatCompactCurrency(summary.totalPaymentAmount) : `QAR ${summary.totalPaymentAmount.toLocaleString()}`}</p>
                     </div>
                   </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {[
+                      ['Purchase returns', summary.totalReturns],
+                      ['Settlement discounts', summary.totalSettlementDiscounts],
+                      ['Net purchase value', summary.netPurchaseAmount],
+                    ].map(([label, amount]) => (
+                      <div key={label} className="bg-ac-raised p-4 rounded-lg">
+                        <p className="text-sm text-ac-muted">{label}</p>
+                        <p className="text-lg font-bold text-ac-text">QAR {Number(amount || 0).toFixed(2)}</p>
+                      </div>
+                    ))}
+                  </div>
                   <div className="border-l-4 border-red-500 pl-4 bg-ac-raised p-4 rounded-lg">
-                    <p className="text-xs md:text-sm text-ac-muted">Outstanding Payables</p>
-                    <p className="text-lg md:text-xl font-bold text-ac-negative">{isMobile ? formatCompactCurrency(summary.totalPurchaseAmount - summary.totalPaymentAmount) : `QAR ${(summary.totalPurchaseAmount - summary.totalPaymentAmount).toFixed(2)}`}</p>
+                    <p className="text-xs md:text-sm text-ac-muted">Outstanding on selected purchase bills</p>
+                    <p className="text-lg md:text-xl font-bold text-ac-negative">{isMobile ? formatCompactCurrency(summary.outstandingPayables) : `QAR ${(summary.outstandingPayables).toFixed(2)}`}</p>
                   </div>
                 </div>
               )}

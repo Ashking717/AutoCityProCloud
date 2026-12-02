@@ -140,6 +140,7 @@ export default function SupplierLedgerPage() {
           </div>
 
           <div className="px-4 md:px-8 pt-4 md:pt-6 pb-6">
+            <p className="mb-4 text-sm text-ac-muted">All-time totals. Payable equals opening plus net purchases and expenses, less paid on bills, plus other payable activity. This difference can include sales offsets, journals, reversals, unallocated payments and legacy record discrepancies. Use the statement reconciliation to inspect posted activity. Sales are shown separately because settlement can use receivables or payable offsets.</p>
             <div className="md:hidden space-y-3">
               {loading ? (
                 <div className="text-center py-12">
@@ -171,7 +172,7 @@ export default function SupplierLedgerPage() {
                         <p className="text-ac-text font-medium break-words tabular-nums">{formatCurrency(Number(supplier.openingBalance ?? 0))}</p>
                       </div>
                       <div>
-                        <p className="text-ac-muted mb-1">Purchases</p>
+                        <p className="text-ac-muted mb-1">Net purchases</p>
                         <p className="text-ac-text font-medium break-words tabular-nums">{formatCurrency(supplier.totalPurchases)}</p>
                       </div>
                       <div>
@@ -181,6 +182,14 @@ export default function SupplierLedgerPage() {
                       <div>
                         <p className="text-ac-muted mb-1">Paid on bills</p>
                         <p className="text-ac-positive font-medium break-words tabular-nums">{formatCurrency(supplier.totalPaid)}</p>
+                      </div>
+                      <div>
+                        <p className="text-ac-muted mb-1">Sales to supplier</p>
+                        <p className="text-ac-text font-medium tabular-nums">{formatCurrency(supplier.totalSales || 0)}</p>
+                      </div>
+                      <div>
+                        <p className="text-ac-muted mb-1">Other activity / difference</p>
+                        <p className="text-ac-text font-medium tabular-nums">{formatCurrency(supplier.otherPayableActivity || 0)}</p>
                       </div>
                       <div>
                         <p className="text-ac-muted mb-1">Payable</p>
@@ -200,9 +209,11 @@ export default function SupplierLedgerPage() {
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Supplier</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Opening</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Purchases</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Net purchases</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Expenses</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Paid on bills</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Sales to supplier</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Other activity / difference</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Payable</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Action</th>
                   </tr>
@@ -210,11 +221,11 @@ export default function SupplierLedgerPage() {
                 <tbody className="divide-y divide-ac-border">
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-12 text-center text-ac-muted">Loading suppliers...</td>
+                      <td colSpan={9} className="px-6 py-12 text-center text-ac-muted">Loading suppliers...</td>
                     </tr>
                   ) : suppliers.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-12 text-center text-ac-muted">No suppliers found</td>
+                      <td colSpan={9} className="px-6 py-12 text-center text-ac-muted">No suppliers found</td>
                     </tr>
                   ) : (
                     suppliers.map((supplier) => (
@@ -227,6 +238,8 @@ export default function SupplierLedgerPage() {
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {supplier.totalPurchases.toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {Number(supplier.totalExpenses || 0).toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-positive">QAR {supplier.totalPaid.toFixed(2)}</td>
+                        <td className="px-6 py-4 text-sm text-right tabular-nums">{formatCurrency(supplier.totalSales || 0)}</td>
+                        <td className="px-6 py-4 text-sm text-right tabular-nums">{formatCurrency(supplier.otherPayableActivity || 0)}</td>
                         <td className="px-6 py-4 text-sm text-right">
                           <span className={`font-semibold ${supplier.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
                             QAR {supplier.balance.toFixed(2)}
@@ -329,13 +342,52 @@ export default function SupplierLedgerPage() {
         <div className="px-4 md:px-8 pt-4 md:pt-0 pb-6">
           {ledgerData && (
             <>
+              <section className="bg-ac-panel text-ac-text border border-ac-border rounded-xl p-4 mb-6 overflow-x-auto">
+                <h2 className="font-semibold mb-2">Payable reconciliation</h2>
+                <p className="text-sm text-ac-muted mb-3">{ledgerData.period?.fromDate} to {ledgerData.period?.toDate}. Positive amounts increase the payable. Negative amounts reduce it.</p>
+                <table className="w-full text-sm text-left">
+                  <thead><tr><th className="p-2">Activity</th><th className="p-2 text-right">Debit</th><th className="p-2 text-right">Credit</th><th className="p-2 text-right">Payable change</th></tr></thead>
+                  <tbody>
+                    <tr><td className="p-2" colSpan={3}>Opening payable</td><td className="p-2 text-right">{formatCurrency(ledgerData.summary.openingBalance)}</td></tr>
+                    {(ledgerData.activity || []).map((activity: any) => (
+                      <tr key={activity.type} className="border-t border-ac-border">
+                        <td className="p-2">{activity.type.replaceAll('_', ' ').toLowerCase()}</td>
+                        <td className="p-2 text-right">{formatCurrency(activity.debit)}</td>
+                        <td className="p-2 text-right">{formatCurrency(activity.credit)}</td>
+                        <td className="p-2 text-right">{formatCurrency(activity.net)}</td>
+                      </tr>
+                    ))}
+                    <tr className="border-t border-ac-border font-semibold"><td className="p-2" colSpan={3}>Closing payable</td><td className="p-2 text-right">{formatCurrency(ledgerData.summary.closingBalance)}</td></tr>
+                  </tbody>
+                </table>
+              </section>
+              <section className="bg-ac-panel text-ac-text border border-ac-border rounded-xl p-4 mb-6 overflow-x-auto">
+                <h2 className="font-semibold mb-2">Sales to this supplier</h2>
+                <p className="text-sm text-ac-muted mb-3">Invoices dated {ledgerData.period?.fromDate} to {ledgerData.period?.toDate}. Net sales include recorded returns. Paid amounts and invoice balances show the current position. Credit sales use the settlement account shown below.</p>
+                <table className="w-full text-sm text-left">
+                  <thead><tr><th className="p-2">Invoice</th><th className="p-2">Date</th><th className="p-2">Settlement</th><th className="p-2 text-right">Net sale</th><th className="p-2 text-right">Paid</th><th className="p-2 text-right">Current invoice balance</th></tr></thead>
+                  <tbody>
+                    {(ledgerData.sales || []).map((sale: any) => (
+                      <tr key={sale.invoiceNumber} className="border-t border-ac-border">
+                        <td className="p-2">{sale.invoiceNumber}</td>
+                        <td className="p-2">{new Date(sale.date).toLocaleDateString()}</td>
+                        <td className="p-2">{sale.settlement}</td>
+                        <td className="p-2 text-right">{formatCurrency(sale.netTotal)}</td>
+                        <td className="p-2 text-right">{formatCurrency(sale.amountPaid)}</td>
+                        <td className="p-2 text-right">{formatCurrency(sale.currentBalance)}</td>
+                      </tr>
+                    ))}
+                    {!ledgerData.sales?.length && <tr><td colSpan={6} className="p-2 text-ac-muted">No supplier-linked sales in this period</td></tr>}
+                  </tbody>
+                </table>
+              </section>
               <section className="bg-ac-panel text-ac-text rounded-xl p-4 mb-6 overflow-x-auto">
-                <h2 className="font-semibold mb-2">Bill balances as of {dateRange.toDate}</h2>
+                <h2 className="font-semibold mb-2">Bill balances as of {ledgerData.period?.toDate}</h2>
                 <table className="w-full text-sm text-left"><thead><tr><th className="p-2">Bill</th><th className="p-2">Supplier bill</th><th className="p-2 text-right">Payable / credit</th></tr></thead>
                   <tbody>{(ledgerData.bills || []).map((bill: any) => <tr key={bill.purchaseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/purchases/${bill.purchaseId}`}>{bill.purchaseNumber}</a></td><td className="p-2">{bill.supplierBillNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}
                     {(ledgerData.expenseBills || []).map((bill: any) => <tr key={bill.expenseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/expenses/${bill.expenseId}`}>{bill.expenseNumber}</a></td><td className="p-2">{bill.referenceNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}</tbody>
                 </table>
-                <p className="mt-3 text-sm text-ac-muted">Opening balances, journals and payments not allocated to a bill: QAR {Number(ledgerData.unallocatedBalance || 0).toFixed(2)}</p>
+                <p className="mt-3 text-sm text-ac-muted">Opening balances, sales offsets, journals and unallocated payments QAR {Number(ledgerData.unallocatedBalance || 0).toFixed(2)}</p>
               </section>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
                 <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4">

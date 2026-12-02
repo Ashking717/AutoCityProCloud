@@ -7,6 +7,8 @@ import LedgerEntry from '@/lib/models/LedgerEntry';
 import Expense from '@/lib/models/Expense';
 import Purchase from '@/lib/models/Purchase';
 import Supplier from '@/lib/models/Supplier';
+import Sale from '@/lib/models/Sale';
+import { purchaseRegisterStatuses } from '@/lib/services/purchaseRegister';
 import Voucher from '@/lib/models/Voucher';
 import { verifyToken } from '@/lib/auth/jwt';
 import { connectDB } from '@/lib/db/mongodb';
@@ -35,12 +37,15 @@ export async function GET(request: NextRequest) {
     if (supplierId && !mongoose.Types.ObjectId.isValid(supplierId)) {
       return NextResponse.json({ error: 'Invalid supplier ID' }, { status: 400 });
     }
-    const [apAccount, suppliers, purchases, expenses] = await Promise.all([
+    const [apAccount, suppliers, purchases, expenses, sales] = await Promise.all([
       Account.findOne({ outletId, subType: AccountSubType.ACCOUNTS_PAYABLE }).lean(),
       Supplier.find({ outletId, ...(supplierId ? { _id: supplierId } : {}) }).sort({ name: 1 }).lean(),
       Purchase.find({ outletId, ...(supplierId ? { supplierId } : {}) }).select('_id supplierId grandTotal amountPaid returnedTotal settlementDiscountTotal status purchaseNumber supplierBillNumber purchaseDate payments').lean(),
       Expense.find({ outletId, supplierId: supplierId || { $exists: true } })
         .select('supplierId grandTotal amountPaid status expenseNumber referenceNumber expenseDate cancelledAt payments').lean(),
+      Sale.find({ outletId, supplierId: supplierId || { $exists: true, $ne: null }, status: { $in: ['COMPLETED', 'REFUNDED'] } })
+        .select('supplierId invoiceNumber saleDate grandTotal amountPaid balanceDue supplierSettlementMode returns.totalAmount')
+        .sort({ saleDate: -1 }).lean(),
     ]);
     if (!apAccount) throw new Error('Accounts Payable system account is missing');
     const entries: any[] = await LedgerEntry.find({ outletId, accountId: (apAccount as any)._id, ...(supplierId ? { referenceId: { $in: [new mongoose.Types.ObjectId(supplierId), ...purchases.map(p => p._id), ...expenses.map(e => e._id)] } } : {}) })
@@ -75,15 +80,23 @@ export async function GET(request: NextRequest) {
       }
       return NextResponse.json({
         suppliers: (suppliers as any[]).map((supplier) => {
-          const docs = (purchases as any[]).filter((purchase) => String(purchase.supplierId) === String(supplier._id) && purchase.status !== 'CANCELLED');
+          const docs = (purchases as any[]).filter((purchase) => String(purchase.supplierId) === String(supplier._id) && purchaseRegisterStatuses.includes(purchase.status));
           const expenseTotal = expenseTotals.get(String(supplier._id));
+          const openingBalance = openings.get(String(supplier._id))?.amount ?? Number(supplier.openingBalance ?? 0);
+          const totalPurchases = round(docs.reduce((sum, purchase) => sum + Number(purchase.grandTotal || 0) - Number(purchase.returnedTotal || 0) - Number(purchase.settlementDiscountTotal || 0), 0));
+          const totalExpenses = round(expenseTotal?.billed || 0);
+          const totalPaid = round(docs.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), expenseTotal?.paid || 0));
+          const balance = round(balanceMap.get(String(supplier._id)) || 0);
+          const supplierSales = sales.filter(sale => String(sale.supplierId) === String(supplier._id));
           return {
             ...supplier,
-            openingBalance: openings.get(String(supplier._id))?.amount ?? Number(supplier.openingBalance ?? 0),
-            totalPurchases: round(docs.reduce((sum, purchase) => sum + Number(purchase.grandTotal || 0) - Number(purchase.returnedTotal || 0) - Number(purchase.settlementDiscountTotal || 0), 0)),
-            totalExpenses: round(expenseTotal?.billed || 0),
-            totalPaid: round(docs.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), expenseTotal?.paid || 0)),
-            balance: round(balanceMap.get(String(supplier._id)) || 0),
+            totalSales: round(supplierSales.reduce((sum, sale) => sum + Math.max(0, Number(sale.grandTotal || 0) - (sale.returns || []).reduce((value: number, item: any) => value + Number(item.totalAmount || 0), 0)), 0)),
+            otherPayableActivity: round(balance - openingBalance - totalPurchases - totalExpenses + totalPaid),
+            openingBalance,
+            totalPurchases,
+            totalExpenses,
+            totalPaid,
+            balance,
             purchasesCount: docs.length,
           };
         }),
@@ -117,7 +130,7 @@ export async function GET(request: NextRequest) {
           balance: round(runningBalance),
         };
       });
-    const supplierPurchases = (purchases as any[]).filter((purchase) => String(purchase.supplierId) === supplierId && purchase.status !== 'CANCELLED');
+    const supplierPurchases = (purchases as any[]).filter((purchase) => String(purchase.supplierId) === supplierId && purchaseRegisterStatuses.includes(purchase.status));
     const directPayments: any[] = await Voucher.find({ outletId, referenceId: supplier._id, referenceType: { $in: ['SUPPLIER_PAYMENT', 'PAYMENT'] }, status: { $in: ['posted', 'approved'] }, date: { $lte: toDate } }).select('_id').lean();
     const directPaymentIds = new Set(directPayments.map(voucher => String(voucher._id)));
     const bills = supplierPurchases.filter(purchase => new Date(purchase.purchaseDate) <= toDate).map(purchase => {
@@ -145,6 +158,23 @@ export async function GET(request: NextRequest) {
       - expenseBills.reduce((sum, bill) => sum + bill.balance, 0));
     return NextResponse.json({
       supplier,
+      period: { fromDate: fromDate.toISOString().slice(0, 10), toDate: toDate.toISOString().slice(0, 10) },
+      sales: sales.filter(sale => new Date(sale.saleDate) >= fromDate && new Date(sale.saleDate) <= toDate).map(sale => ({
+        invoiceNumber: sale.invoiceNumber,
+        date: sale.saleDate,
+        netTotal: round(Math.max(0, Number(sale.grandTotal || 0) - (sale.returns || []).reduce((sum: number, item: any) => sum + Number(item.totalAmount || 0), 0))),
+        amountPaid: Number(sale.amountPaid || 0),
+        currentBalance: Number(sale.balanceDue || 0),
+        settlement: sale.supplierSettlementMode === 'PAYABLE_OFFSET' ? 'Payable offset' : 'Receivable',
+      })),
+      activity: Object.entries(ledgerEntries.reduce((groups: Record<string, { debit: number; credit: number }>, entry) => {
+        const type = entry.type || 'OTHER';
+        const group = groups[type] || { debit: 0, credit: 0 };
+        group.debit += entry.debit;
+        group.credit += entry.credit;
+        groups[type] = group;
+        return groups;
+      }, {})).map(([type, amounts]) => ({ type, debit: round(amounts.debit), credit: round(amounts.credit), net: round(amounts.credit - amounts.debit) })),
       ledgerEntries,
       bills,
       expenseBills,

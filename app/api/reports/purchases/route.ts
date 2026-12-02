@@ -51,6 +51,8 @@ export async function GET(request: NextRequest) {
       }
     }
     const totalPurchaseAmount = purchaseRegisterTotal(purchases);
+    const totalReturns = round(purchases.reduce((sum, purchase) => sum + Number(purchase.returnedTotal || 0), 0));
+    const totalSettlementDiscounts = round(purchases.reduce((sum, purchase) => sum + Number(purchase.settlementDiscountTotal || 0), 0));
     const totalPaymentAmount = round(purchases.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), 0));
     const paymentCount = purchases.reduce((sum, purchase) => {
       const laterPayments = Array.isArray(purchase.payments) ? purchase.payments.length : 0;
@@ -72,6 +74,9 @@ export async function GET(request: NextRequest) {
       summary: {
         totalPurchases: purchases.length,
         totalPurchaseAmount,
+        totalReturns,
+        totalSettlementDiscounts,
+        netPurchaseAmount: round(totalPurchaseAmount - totalReturns - totalSettlementDiscounts),
         totalPaymentAmount,
         totalPayments: paymentCount,
         averagePurchaseValue: purchases.length ? round(totalPurchaseAmount / purchases.length) : 0,

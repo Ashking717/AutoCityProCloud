@@ -156,9 +156,10 @@ export function getProductBarcodeRenderData(rawValue: unknown): BarcodeRenderDat
 }
 
 export function getThermalBarcodeWidthMm(data: BarcodeRenderData, availableWidthMm: number): number {
-  // ZD220 has 8 dots/mm. Use whole dots and at least two dots per module.
+  // ZD220 has 8 dots/mm. Preserve whole printer dots, including for long
+  // Code 128 values that require one dot per module on 38 mm labels.
   const dotsPerModule = Math.min(3, Math.floor(availableWidthMm * 8 / data.width));
-  if (dotsPerModule < 2) {
+  if (dotsPerModule < 1) {
     throw new Error('This barcode needs a wider label. Choose a larger label size.');
   }
   return data.width * dotsPerModule / 8;

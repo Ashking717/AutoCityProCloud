@@ -78,7 +78,7 @@ export default function ProductBarcodeLabelPage() {
   const [outletName, setOutletName] = useState("");
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
-  const [labelSize, setLabelSize] = useState<LabelSizeKey>("50x30");
+  const [labelSize, setLabelSize] = useState<LabelSizeKey>("38x25");
   const [labelCount, setLabelCount] = useState(1);
   const sellCode = product?.sellingPrice !== undefined ? `QAR ${Number(product.sellingPrice).toFixed(2)}` : '';
 

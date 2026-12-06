@@ -95,7 +95,10 @@ export function getCode128BRenderData(
     .map((code) => CODE128_PATTERNS[code])
     .join("");
 
-  const quietZone = options.quietZone ?? 10;
+  return renderBarcodeModules(bitPattern, value, options.height ?? 72, options.quietZone ?? 10);
+}
+
+function renderBarcodeModules(bitPattern: string, value: string, height: number, quietZone: number): BarcodeRenderData {
   const bars: BarcodeBar[] = [];
   let moduleIndex = quietZone;
 
@@ -121,7 +124,42 @@ export function getCode128BRenderData(
   return {
     bars,
     width: bitPattern.length + quietZone * 2,
-    height: options.height ?? 72,
+    height,
     value,
   };
+}
+
+
+// EAN-13 keeps generated 13-digit product identifiers compact on thermal labels.
+export function getProductBarcodeRenderData(rawValue: unknown): BarcodeRenderData {
+  const value = sanitizeBarcodeValue(rawValue);
+  if (!/^\d{13}$/.test(value) || getEan13CheckDigit(value.slice(0, 12)) !== Number(value[12])) {
+    return getCode128BRenderData(value);
+  }
+
+  const left = [
+    '0001101', '0011001', '0010011', '0111101', '0100011',
+    '0110001', '0101111', '0111011', '0110111', '0001011',
+  ];
+  const parity = [
+    'LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG',
+    'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL',
+  ][Number(value[0])];
+  const invert = (bits: string) => bits.split('').map(bit => bit === '1' ? '0' : '1').join('');
+  const leftHalf = value.slice(1, 7).split('').map((digit, index) => {
+    const bits = left[Number(digit)];
+    return parity[index] === 'L' ? bits : invert(bits).split('').reverse().join('');
+  }).join('');
+  const rightHalf = value.slice(7).split('').map(digit => invert(left[Number(digit)])).join('');
+  // Eleven modules on each side satisfy both EAN-13 quiet zones.
+  return renderBarcodeModules('101' + leftHalf + '01010' + rightHalf + '101', value, 72, 11);
+}
+
+export function getThermalBarcodeWidthMm(data: BarcodeRenderData, availableWidthMm: number): number {
+  // ZD220 has 8 dots/mm. Use whole dots and at least two dots per module.
+  const dotsPerModule = Math.min(3, Math.floor(availableWidthMm * 8 / data.width));
+  if (dotsPerModule < 2) {
+    throw new Error('This barcode needs a wider label. Choose a larger label size.');
+  }
+  return data.width * dotsPerModule / 8;
 }

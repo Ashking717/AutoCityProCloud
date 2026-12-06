@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import ActivityLog from '@/lib/models/ActivityLog';
 import Category from '@/lib/models/Category';
 import Product from '@/lib/models/ProductEnhanced';
+import Outlet from '@/lib/models/Outlet';
 import { verifyToken } from '@/lib/auth/jwt';
 import { connectDB } from '@/lib/db/mongodb';
 import { attachLocationDataToProducts } from '@/lib/services/locationStockService';
@@ -49,7 +50,8 @@ export async function GET(
       [product],
       auth.user!.outletId
     );
-    return NextResponse.json({ product: productWithLocations });
+    const outlet = await Outlet.findById(auth.user!.outletId).select('name').lean();
+    return NextResponse.json({ product: productWithLocations, outletName: outlet?.name || '' });
   } catch (error: any) {
     console.error('Error fetching product:', error);
     return NextResponse.json({ error: 'Failed to fetch product' }, { status: 500 });

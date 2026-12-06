@@ -14,7 +14,8 @@ import {
 import toast from "react-hot-toast";
 import { convertToStockCode } from "@/lib/utils/stockCode";
 import {
-  getCode128BRenderData,
+  getProductBarcodeRenderData,
+  getThermalBarcodeWidthMm,
   sanitizeBarcodeValue,
   type BarcodeRenderData,
 } from "@/lib/utils/barcode";
@@ -43,11 +44,12 @@ interface Product {
   category?: { name?: string };
 }
 
-function BarcodeSvg({ data }: { data: BarcodeRenderData }) {
+function BarcodeSvg({ data, widthMm }: { data: BarcodeRenderData; widthMm: number }) {
   return (
     <svg
       aria-label={`Barcode ${data.value}`}
-      className="h-full w-full"
+      style={{ width: `${widthMm}mm`, height: "100%", flexShrink: 0 }}
+      shapeRendering="crispEdges"
       preserveAspectRatio="none"
       role="img"
       viewBox={`0 0 ${data.width} ${data.height}`}
@@ -73,6 +75,7 @@ export default function ProductBarcodeLabelPage() {
   const productId = params.id as string;
 
   const [product, setProduct] = useState<Product | null>(null);
+  const [outletName, setOutletName] = useState("");
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [labelSize, setLabelSize] = useState<LabelSizeKey>("50x30");
@@ -90,11 +93,22 @@ export default function ProductBarcodeLabelPage() {
     if (!barcodeValue) return null;
 
     try {
-      return getCode128BRenderData(barcodeValue, { height: 64, quietZone: 10 });
+      return getProductBarcodeRenderData(barcodeValue);
     } catch {
       return null;
     }
   }, [barcodeValue]);
+
+  let printError = '';
+  let barcodeWidthMm = 0;
+  if (barcodeValue && !barcodeData) printError = 'This barcode contains unsupported characters.';
+  if (barcodeData) {
+    try {
+      barcodeWidthMm = getThermalBarcodeWidthMm(barcodeData, selectedSize.widthMm - 4);
+    } catch (error) {
+      printError = (error as Error).message;
+    }
+  }
 
   const fetchProduct = async () => {
     try {
@@ -113,6 +127,7 @@ export default function ProductBarcodeLabelPage() {
 
       const data = await res.json();
       setProduct(data.product);
+      setOutletName(data.outletName || "");
     } catch {
       toast.error("Failed to load product");
     } finally {
@@ -157,6 +172,12 @@ export default function ProductBarcodeLabelPage() {
     const ensuredBarcode = await ensureBarcode();
     if (!ensuredBarcode && !barcodeValue) return;
 
+    try {
+      getThermalBarcodeWidthMm(getProductBarcodeRenderData(ensuredBarcode || barcodeValue), selectedSize.widthMm - 4);
+    } catch (error) {
+      toast.error((error as Error).message);
+      return;
+    }
     setTimeout(() => window.print(), 80);
   };
 
@@ -254,15 +275,15 @@ export default function ProductBarcodeLabelPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={ensureBarcode}
-              disabled={generating || Boolean(product.barcode)}
+              disabled={generating || hasDistinctBarcode}
               className="inline-flex items-center gap-2 rounded-xl border border-ac-border bg-ac-raised px-4 py-2 text-sm font-semibold text-ac-text transition hover:bg-ac-page disabled:cursor-not-allowed disabled:opacity-50"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              {product.barcode ? "Barcode Ready" : "Generate Barcode"}
+              {hasDistinctBarcode ? "Barcode Ready" : "Generate Barcode"}
             </button>
             <button
               onClick={handlePrint}
-              disabled={generating}
+              disabled={generating || Boolean(printError)}
               className="inline-flex items-center gap-2 rounded-xl bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Printer className="h-4 w-4" />
@@ -287,13 +308,13 @@ export default function ProductBarcodeLabelPage() {
           </div>
 
           <div className="flex min-h-[360px] items-center justify-center rounded-3xl bg-ac-raised p-3 sm:p-8">
-            {barcodeData ? (
+            {barcodeData && !printError ? (
               <div className="origin-center sm:scale-[1.6] xl:scale-[2]">
-                <PrintableLabel barcodeData={barcodeData} product={product} sellCode={sellCode} />
+                <PrintableLabel outletName={outletName} barcodeWidthMm={barcodeWidthMm} barcodeData={barcodeData} product={product} sellCode={sellCode} />
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-ac-border p-6 text-center text-sm text-ac-muted">
-                Generate a barcode to preview the label.
+                {printError || "Generate a barcode to preview the label."}
               </div>
             )}
           </div>
@@ -313,7 +334,7 @@ export default function ProductBarcodeLabelPage() {
               </p>
               <p className="flex gap-2">
                 <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-ac-positive" />
-                Set paper size to match the label selected below.
+                Set paper size to match the label selected below. Print at 100% scale with margins, headers and footers turned off.
               </p>
             </div>
           </div>
@@ -350,10 +371,12 @@ export default function ProductBarcodeLabelPage() {
       </main>
 
       <div className="print-area hidden">
-        {barcodeData && labelCopies.map((_, index) => (
+        {barcodeData && !printError && labelCopies.map((_, index) => (
           <PrintableLabel
             key={index}
+            outletName={outletName}
             barcodeData={barcodeData}
+            barcodeWidthMm={barcodeWidthMm}
             product={product}
             sellCode={sellCode}
           />
@@ -364,36 +387,41 @@ export default function ProductBarcodeLabelPage() {
 }
 
 function PrintableLabel({
+  outletName,
+  barcodeWidthMm,
   barcodeData,
   product,
   sellCode,
 }: {
+  outletName: string;
   barcodeData: BarcodeRenderData;
+  barcodeWidthMm: number;
   product: Product;
   sellCode: string;
 }) {
   const costCode = product.costPrice != null ? convertToStockCode(Number(product.costPrice)) : '';
   return (
-    <div className="barcode-label flex flex-col justify-between bg-white p-[2mm] text-black shadow-2xl">
+    <div className="barcode-label grid grid-rows-[auto_minmax(8mm,1fr)_auto] gap-y-[0.5mm] bg-white px-[2mm] py-[1mm] text-black shadow-2xl">
       <div className="min-h-0">
-        <p className="truncate text-center text-[8px] font-bold leading-tight">
+        {outletName && <p className="truncate text-center text-[9px] font-bold leading-none" title={outletName}>{outletName}</p>}
+        <p className="truncate text-center text-[8px] font-bold leading-none">
           {product.name}
         </p>
-        <p className="truncate text-center text-[6px] leading-tight">
+        <p className="truncate text-center text-[6px] leading-none">
           SKU: {product.sku}{product.color ? ` · ${product.color}` : ''}
         </p>
-        <p className="truncate text-center text-[6px] leading-tight">{[product.carMake, product.carModel, product.variant].filter(Boolean).join(' ')} {product.yearFrom ? `${product.yearFrom}–${product.yearTo || 'onwards'}` : ''}</p>
+        <p className="truncate text-center text-[6px] leading-none">{[product.carMake, product.carModel, product.variant].filter(Boolean).join(' ')} {product.yearFrom ? `${product.yearFrom}–${product.yearTo || 'onwards'}` : ''}</p>
       </div>
-      <div className="min-h-[8mm] flex-1 w-full py-[0.5mm]">
-        <BarcodeSvg data={barcodeData} />
+      <div className="min-h-0 w-full flex justify-center">
+        <BarcodeSvg data={barcodeData} widthMm={barcodeWidthMm} />
       </div>
       <div>
-        <p className="text-center font-mono text-[8px] font-bold leading-tight">
+        <p className="text-center font-mono text-[8px] font-bold leading-none">
           {barcodeData.value}
         </p>
         {(costCode || sellCode) && (
-          <p className="flex justify-center gap-2 text-[7px] font-semibold leading-tight">
-            {costCode && <span className="font-mono">{costCode}</span>}
+          <p className="flex items-center justify-center gap-2 text-[7px] font-semibold leading-none">
+            {costCode && <span className="font-mono text-[11px] font-bold leading-none">{costCode}</span>}
             {sellCode && <span>{sellCode} · <span lang="ar" dir="rtl">{new Intl.NumberFormat('ar-QA', { minimumFractionDigits: 2, maximumFractionDigits: 2, numberingSystem: 'arab' }).format(Number(product.sellingPrice))} ر.ق</span></span>}
           </p>
         )}

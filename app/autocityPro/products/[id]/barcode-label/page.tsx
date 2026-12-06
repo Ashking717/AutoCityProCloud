@@ -110,6 +110,9 @@ export default function ProductBarcodeLabelPage() {
     }
   }
 
+  const needsCompactBarcode = labelSize === "38x25" && hasDistinctBarcode && Boolean(printError);
+  const canGenerateBarcode = !hasDistinctBarcode || needsCompactBarcode;
+
   const fetchProduct = async () => {
     try {
       setLoading(true);
@@ -141,13 +144,16 @@ export default function ProductBarcodeLabelPage() {
 
   const ensureBarcode = async () => {
     if (!product) return null;
-    if (hasDistinctBarcode) return product.barcode;
+    const compact = needsCompactBarcode;
+    if (hasDistinctBarcode && !compact) return product.barcode;
 
     try {
       setGenerating(true);
       const res = await fetch(`/api/products/${productId}/barcode`, {
         method: "POST",
         credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ compact }),
       });
 
       const data = await res.json();
@@ -158,7 +164,7 @@ export default function ProductBarcodeLabelPage() {
       }
 
       setProduct((prev) => prev ? { ...prev, barcode: data.barcode } : prev);
-      toast.success("Barcode generated");
+      toast.success(compact ? "Compact barcode generated for this label" : "Barcode generated");
       return data.barcode as string;
     } catch {
       toast.error("Failed to generate barcode");
@@ -275,15 +281,15 @@ export default function ProductBarcodeLabelPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={ensureBarcode}
-              disabled={generating || hasDistinctBarcode}
+              disabled={generating || !canGenerateBarcode}
               className="inline-flex items-center gap-2 rounded-xl border border-ac-border bg-ac-raised px-4 py-2 text-sm font-semibold text-ac-text transition hover:bg-ac-page disabled:cursor-not-allowed disabled:opacity-50"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              {hasDistinctBarcode ? "Barcode Ready" : "Generate Barcode"}
+              {needsCompactBarcode ? "Generate Compact Barcode" : hasDistinctBarcode ? "Barcode Ready" : "Generate Barcode"}
             </button>
             <button
               onClick={handlePrint}
-              disabled={generating || Boolean(printError)}
+              disabled={generating || (Boolean(printError) && !needsCompactBarcode)}
               className="inline-flex items-center gap-2 rounded-xl bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Printer className="h-4 w-4" />
@@ -314,7 +320,7 @@ export default function ProductBarcodeLabelPage() {
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-ac-border p-6 text-center text-sm text-ac-muted">
-                {printError || "Generate a barcode to preview the label."}
+                {needsCompactBarcode ? "Click Print Label to create a shorter barcode for this label size. The old barcode will remain searchable." : printError || "Generate a barcode to preview the label."}
               </div>
             )}
           </div>

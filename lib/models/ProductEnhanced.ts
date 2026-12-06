@@ -69,6 +69,8 @@ const ProductSchema = new Schema(
       trim: true
     },
 
+    barcodeAliases: { type: [String], default: [] },
+
     // ✅ PART NUMBER (UNIQUE PER OUTLET)
     partNumber: {
       type: String,

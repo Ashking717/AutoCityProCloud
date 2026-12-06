@@ -1,4 +1,4 @@
-export const productSearchFields = ['name', 'sku', 'barcode', 'partNumber', 'carMake', 'carModel', 'variant', 'color', 'location'] as const;
+export const productSearchFields = ['name', 'sku', 'barcode', 'barcodeAliases', 'partNumber', 'carMake', 'carModel', 'variant', 'color', 'location'] as const;
 
 export function productSearchTokens(query: string) {
   return query.trim().toLowerCase().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) - (digit <= '٩' ? 0x660 : 0x6f0))).split(/\s+/).filter(Boolean);

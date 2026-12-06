@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -80,6 +80,7 @@ export default function ProductBarcodeLabelPage() {
   const [generating, setGenerating] = useState(false);
   const [labelSize, setLabelSize] = useState<LabelSizeKey>("38x25");
   const [labelCount, setLabelCount] = useState(1);
+  const automaticBarcodeRequest = useRef("");
   const sellCode = product?.sellingPrice !== undefined ? `QAR ${Number(product.sellingPrice).toFixed(2)}` : '';
 
   const selectedSize = LABEL_SIZES[labelSize];
@@ -173,6 +174,14 @@ export default function ProductBarcodeLabelPage() {
       setGenerating(false);
     }
   };
+
+  useEffect(() => {
+    if (!product || labelSize !== "38x25" || !canGenerateBarcode) return;
+    const requestKey = `${productId}:${barcodeValue}`;
+    if (automaticBarcodeRequest.current === requestKey) return;
+    automaticBarcodeRequest.current = requestKey;
+    void ensureBarcode();
+  }, [product, productId, barcodeValue, labelSize, canGenerateBarcode]);
 
   const handlePrint = async () => {
     const ensuredBarcode = await ensureBarcode();

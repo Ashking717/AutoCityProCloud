@@ -115,6 +115,13 @@ export default function EditProductModal({
   const [newLocationName, setNewLocationName] = useState("");
   const [addingLocation, setAddingLocation] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showStockCorrection, setShowStockCorrection] = useState(false);
+  const [correctedQuantity, setCorrectedQuantity] = useState(0);
+  const [correctedCost, setCorrectedCost] = useState(0);
+  const [correctionLocationId, setCorrectionLocationId] = useState("");
+  const [correctionReason, setCorrectionReason] = useState("");
+  const [correctionKey, setCorrectionKey] = useState(() => crypto.randomUUID());
+  const [correctingStock, setCorrectingStock] = useState(false);
   const [locationSplits, setLocationSplits] = useState<LocationStockSplit[]>([]);
   const [locationAllocationKey, setLocationAllocationKey] = useState(() => crypto.randomUUID());
   const [customVariant, setCustomVariant] = useState("");
@@ -176,6 +183,12 @@ export default function EditProductModal({
             }]
           : [];
 
+      setCorrectedQuantity(Number(product.currentStock) || 0);
+      setCorrectedCost(Number(product.costPrice) || 0);
+      setCorrectionLocationId(primaryLocation?.locationId || "");
+      setCorrectionReason("");
+      setCorrectionKey(crypto.randomUUID());
+      setShowStockCorrection(false);
       setFormData({
         _id: product._id,
         name: product.name || "",
@@ -538,6 +551,38 @@ export default function EditProductModal({
       await onUpdate(productData);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleStockCorrection = async () => {
+    if (!correctionReason.trim() || !correctionLocationId) {
+      toast.error("Select a location and enter a correction reason");
+      return;
+    }
+    setCorrectingStock(true);
+    try {
+      const response = await fetch(`/api/products/${product._id}/opening-correction`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "idempotency-key": correctionKey },
+        body: JSON.stringify({
+          quantity: correctedQuantity,
+          costPrice: correctedCost,
+          expectedQuantity: Number(product.currentStock || 0),
+          expectedCostPrice: Number(product.costPrice || 0),
+          locationId: correctionLocationId,
+          reason: correctionReason.trim(),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Stock correction failed");
+      toast.success(`Stock correction recorded as ${result.referenceNumber}`);
+      onClose();
+      window.location.reload();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Stock correction failed");
+    } finally {
+      setCorrectingStock(false);
     }
   };
 
@@ -1073,6 +1118,44 @@ export default function EditProductModal({
               </div>
             </div>
           )}
+
+          <section className="rounded-xl border border-ac-border bg-ac-panel p-4">
+            <button type="button" onClick={() => setShowStockCorrection(!showStockCorrection)}
+              className="text-sm font-semibold text-ac-link underline">
+              Correct opening stock or cost
+            </button>
+            {showStockCorrection && (
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <label className="text-sm text-ac-text">Correct quantity
+                  <input type="number" min="0" step="any" value={correctedQuantity}
+                    onChange={(event) => setCorrectedQuantity(Number(event.target.value))}
+                    className="mt-1 w-full rounded-lg border border-ac-border bg-ac-raised px-3 py-2" />
+                </label>
+                <label className="text-sm text-ac-text">Correct unit cost (QAR)
+                  <input type="number" min="0" step="0.01" value={correctedCost}
+                    onChange={(event) => setCorrectedCost(Number(event.target.value))}
+                    className="mt-1 w-full rounded-lg border border-ac-border bg-ac-raised px-3 py-2" />
+                </label>
+                <label className="text-sm text-ac-text">Location for quantity change
+                  <select value={correctionLocationId} onChange={(event) => setCorrectionLocationId(event.target.value)}
+                    className="mt-1 w-full rounded-lg border border-ac-border bg-ac-raised px-3 py-2">
+                    <option value="">Select location</option>
+                    {stockLocations.map((location) => <option key={location._id} value={location._id}>{location.name}</option>)}
+                  </select>
+                </label>
+                <label className="text-sm text-ac-text">Reason
+                  <input value={correctionReason} onChange={(event) => setCorrectionReason(event.target.value)}
+                    className="mt-1 w-full rounded-lg border border-ac-border bg-ac-raised px-3 py-2"
+                    placeholder="Explain the original entry error" />
+                </label>
+                <p className="text-xs text-ac-muted md:col-span-2">The difference is recorded in stock movements and accounting at the current date.</p>
+                <button type="button" onClick={handleStockCorrection} disabled={correctingStock}
+                  className="rounded-lg bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent disabled:opacity-50">
+                  {correctingStock ? "Recording..." : "Record correction"}
+                </button>
+              </div>
+            )}
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>

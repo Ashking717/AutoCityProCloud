@@ -436,7 +436,7 @@ function PrintableLabel({
         </p>
         {(costCode || sellCode) && (
           <p className="flex items-center justify-center gap-2 text-[7px] font-semibold leading-none">
-            {costCode && <span className="font-mono text-[11px] font-bold leading-none">{costCode}</span>}
+            {costCode && <span className="font-mono text-[13px] font-bold leading-none">{costCode}</span>}
             {sellCode && <span>{sellCode} · <span lang="ar" dir="rtl">{new Intl.NumberFormat('ar-QA', { minimumFractionDigits: 2, maximumFractionDigits: 2, numberingSystem: 'arab' }).format(Number(product.sellingPrice))} ر.ق</span></span>}
           </p>
         )}

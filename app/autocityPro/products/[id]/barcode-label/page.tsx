@@ -21,6 +21,7 @@ import {
 } from "@/lib/utils/barcode";
 
 const LABEL_SIZES = {
+  "70x40": { label: "70 x 40 mm", widthMm: 70, heightMm: 40 },
   "50x30": { label: "50 x 30 mm", widthMm: 50, heightMm: 30 },
   "60x40": { label: "60 x 40 mm", widthMm: 60, heightMm: 40 },
   "38x25": { label: "38 x 25 mm", widthMm: 38, heightMm: 25 },
@@ -84,11 +85,7 @@ export default function ProductBarcodeLabelPage() {
   const sellCode = product?.sellingPrice !== undefined ? `QAR ${Number(product.sellingPrice).toFixed(2)}` : '';
 
   const selectedSize = LABEL_SIZES[labelSize];
-  const hasDistinctBarcode = Boolean(
-    product?.barcode &&
-    sanitizeBarcodeValue(product.barcode) !== sanitizeBarcodeValue(product.sku)
-  );
-  const barcodeValue = hasDistinctBarcode ? sanitizeBarcodeValue(product?.barcode) : "";
+  const barcodeValue = sanitizeBarcodeValue(product?.barcode);
 
   const barcodeData = useMemo(() => {
     if (!barcodeValue) return null;
@@ -111,8 +108,6 @@ export default function ProductBarcodeLabelPage() {
     }
   }
 
-  const needsCompactBarcode = labelSize === "38x25" && hasDistinctBarcode && Boolean(printError);
-  const canGenerateBarcode = !hasDistinctBarcode || needsCompactBarcode;
 
   const fetchProduct = async () => {
     try {
@@ -145,16 +140,13 @@ export default function ProductBarcodeLabelPage() {
 
   const ensureBarcode = async () => {
     if (!product) return null;
-    const compact = needsCompactBarcode;
-    if (hasDistinctBarcode && !compact) return product.barcode;
+    if (barcodeValue) return barcodeValue;
 
     try {
       setGenerating(true);
       const res = await fetch(`/api/products/${productId}/barcode`, {
         method: "POST",
         credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ compact }),
       });
 
       const data = await res.json();
@@ -165,7 +157,7 @@ export default function ProductBarcodeLabelPage() {
       }
 
       setProduct((prev) => prev ? { ...prev, barcode: data.barcode } : prev);
-      toast.success(compact ? "Compact barcode generated for this label" : "Barcode generated");
+      toast.success("Barcode generated");
       return data.barcode as string;
     } catch {
       toast.error("Failed to generate barcode");
@@ -176,12 +168,12 @@ export default function ProductBarcodeLabelPage() {
   };
 
   useEffect(() => {
-    if (!product || labelSize !== "38x25" || !canGenerateBarcode) return;
+    if (!product || labelSize !== "38x25" || barcodeValue) return;
     const requestKey = `${productId}:${barcodeValue}`;
     if (automaticBarcodeRequest.current === requestKey) return;
     automaticBarcodeRequest.current = requestKey;
     void ensureBarcode();
-  }, [product, productId, barcodeValue, labelSize, canGenerateBarcode]);
+  }, [product, productId, barcodeValue, labelSize]);
 
   const handlePrint = async () => {
     const ensuredBarcode = await ensureBarcode();
@@ -290,15 +282,15 @@ export default function ProductBarcodeLabelPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={ensureBarcode}
-              disabled={generating || !canGenerateBarcode}
+              disabled={generating || Boolean(barcodeValue)}
               className="inline-flex items-center gap-2 rounded-xl border border-ac-border bg-ac-raised px-4 py-2 text-sm font-semibold text-ac-text transition hover:bg-ac-page disabled:cursor-not-allowed disabled:opacity-50"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              {needsCompactBarcode ? "Generate Compact Barcode" : hasDistinctBarcode ? "Barcode Ready" : "Generate Barcode"}
+              {barcodeValue ? "Barcode Ready" : "Generate Barcode"}
             </button>
             <button
               onClick={handlePrint}
-              disabled={generating || (Boolean(printError) && !needsCompactBarcode)}
+              disabled={generating || Boolean(printError)}
               className="inline-flex items-center gap-2 rounded-xl bg-ac-action px-4 py-2 text-sm font-semibold text-ac-on-accent transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Printer className="h-4 w-4" />
@@ -329,7 +321,11 @@ export default function ProductBarcodeLabelPage() {
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-ac-border p-6 text-center text-sm text-ac-muted">
-                {needsCompactBarcode ? "Click Print Label to create a shorter barcode for this label size. The old barcode will remain searchable." : printError || "Generate a barcode to preview the label."}
+                {printError
+                  ? printError.includes("wider label")
+                    ? "This stored barcode needs a wider label. Select 70 x 40 mm below to print the same number clearly."
+                    : printError
+                  : "Generate a barcode to preview the label."}
               </div>
             )}
           </div>

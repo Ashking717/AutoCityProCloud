@@ -84,11 +84,10 @@ export async function POST(
 
     const body = await request.json().catch(() => ({}));
     const force = Boolean(body?.force);
-    const compact = Boolean(body?.compact);
     const existingBarcode = sanitizeBarcodeValue(product.barcode);
     const existingBarcodeMatchesSku = existingBarcode === sanitizeBarcodeValue(product.sku);
 
-    if (existingBarcode && !existingBarcodeMatchesSku && !force && !(compact && !/^\d{13}$/.test(existingBarcode))) {
+    if (existingBarcode && !force) {
       return NextResponse.json({
         barcode: existingBarcode,
         product,

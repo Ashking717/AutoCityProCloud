@@ -129,11 +129,24 @@ function renderBarcodeModules(bitPattern: string, value: string, height: number,
   };
 }
 
+function getCode128CRenderData(value: string): BarcodeRenderData {
+  const codes = [105];
+  for (let index = 0; index < value.length; index += 2) {
+    codes.push(Number(value.slice(index, index + 2)));
+  }
+  const checksum = codes.slice(1).reduce((sum, code, index) => sum + code * (index + 1), 105) % 103;
+  const bitPattern = [...codes, checksum, 106]
+    .map((code) => CODE128_PATTERNS[code])
+    .join("");
+  return renderBarcodeModules(bitPattern, value, 72, 10);
+}
 
 // EAN-13 keeps generated 13-digit product identifiers compact on thermal labels.
 export function getProductBarcodeRenderData(rawValue: unknown): BarcodeRenderData {
   const value = sanitizeBarcodeValue(rawValue);
   if (!/^\d{13}$/.test(value) || getEan13CheckDigit(value.slice(0, 12)) !== Number(value[12])) {
+    // Numeric pairs keep existing barcodes compact without changing their value.
+    if (/^(?:\d{2})+$/.test(value)) return getCode128CRenderData(value);
     return getCode128BRenderData(value);
   }
 

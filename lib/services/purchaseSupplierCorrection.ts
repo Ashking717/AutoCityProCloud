@@ -26,7 +26,7 @@ export async function changePurchaseSupplier(purchase: IPurchase, outletId: mong
   const payable = await Account.findOne({ outletId, subType: AccountSubType.ACCOUNTS_PAYABLE, isActive: true }).session(session);
   if (!payable) throw new Error('Accounts Payable system account is missing');
   for (const payment of purchase.payments || []) {
-    if (payment.supplierReassignedAt) continue;
+    if (payment.reversedAt || payment.supplierReassignedAt) continue;
     const voucher = await Voucher.findOne({ _id: payment.voucherId, outletId }).session(session);
     if (!voucher) throw new Error('Payment voucher missing; reconcile the purchase before changing supplier');
     if (String(voucher.referenceId) === String(purchase._id)) continue;

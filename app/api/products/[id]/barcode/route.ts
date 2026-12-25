@@ -75,7 +75,7 @@ export async function POST(
     const product = await Product.findOne({
       _id: params.id,
       outletId: user.outletId,
-      isActive: true,
+      isActive: { $ne: false },
     });
 
     if (!product) {

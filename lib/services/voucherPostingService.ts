@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
-import Account from '@/lib/models/Account';
+import Account, { AccountSubType } from '@/lib/models/Account';
+import { supplierJournalError } from '@/lib/accounting/supplierJournal';
 import LedgerEntry from '@/lib/models/LedgerEntry';
 import Voucher, {
   IVoucher,
@@ -111,6 +112,9 @@ async function createPostedVoucherInSession(
     throw new Error('Every voucher account must be active and belong to the current outlet');
   }
 
+  if (input.postingKey.startsWith('manual:') && accounts.some(a => a.subType === AccountSubType.CUSTOMER_ADVANCE)) {
+    throw new Error('Use Customers or Sales to post to the customer advance account');
+  }
   const accountMap = new Map(accounts.map((account) => [String(account._id), account]));
   const entries = input.entries.map((entry) => {
     const account = accountMap.get(String(entry.accountId))!;
@@ -222,6 +226,13 @@ async function postDraftVoucherInSession(
     throw new Error('Every voucher account must be active and belong to the current outlet');
   }
   const accountMap = new Map(accounts.map((account) => [String(account._id), account]));
+  if (accounts.some(a => a.subType === AccountSubType.CUSTOMER_ADVANCE)) {
+    throw new Error('Use Customers or Sales to post to the customer advance account');
+  }
+  if (voucher.metadata?.supplierId) {
+    const error = supplierJournalError(voucher.voucherType, voucher.entries, accounts, voucher.metadata.source === 'SUPPLIER_INCOME');
+    if (error) throw new Error(error);
+  }
   voucher.entries.forEach((entry) => {
     const account = accountMap.get(String(entry.accountId))!;
     entry.accountNumber = account.code;

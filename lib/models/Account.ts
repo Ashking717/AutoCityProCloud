@@ -15,6 +15,7 @@ export enum AccountSubType {
   BANK = 'bank',
   INVENTORY = 'inventory',
   ACCOUNTS_RECEIVABLE = 'accounts_receivable',
+  CUSTOMER_ADVANCE = 'customer_advance',
   ACCOUNTS_PAYABLE = 'accounts_payable',
   OWNER_EQUITY = 'owner_equity',
   RETAINED_EARNINGS = 'retained_earnings',

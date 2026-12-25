@@ -440,7 +440,7 @@ export default function JournalVouchersPage() {
                       </div>
 
                       <div className="mb-3">
-                        <p className="text-sm text-ac-text line-clamp-2">{voucher.narration}</p><details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
+                        <p className="text-sm text-ac-text line-clamp-2">{voucher.narration}</p>{voucher.metadata?.supplierName && <p className="text-xs text-ac-muted">{voucher.metadata.supplierName} · {voucher.metadata.source === 'SUPPLIER_INCOME' ? 'Income received' : 'Payable'}</p>}<details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
                         {voucher.referenceNumber && (
                           <p className="text-xs text-ac-muted mt-1">Ref: {voucher.referenceNumber}</p>
                         )}
@@ -509,7 +509,7 @@ export default function JournalVouchersPage() {
                             {new Date(voucher.date).toLocaleDateString()}
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-sm text-ac-text line-clamp-2 max-w-xs">{voucher.narration}</p><details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
+                            <p className="text-sm text-ac-text line-clamp-2 max-w-xs">{voucher.narration}</p>{voucher.metadata?.supplierName && <p className="text-xs text-ac-muted">{voucher.metadata.supplierName} · {voucher.metadata.source === 'SUPPLIER_INCOME' ? 'Income received' : 'Payable'}</p>}<details className="mt-2 text-xs text-ac-text"><summary className="cursor-pointer">Debit / credit entries</summary>{(voucher.entries || []).map((entry: any, index: number) => <p key={index}>{entry.accountName}: Dr {Number(entry.debit || 0).toFixed(2)} · Cr {Number(entry.credit || 0).toFixed(2)}</p>)}</details>
                           </td>
                           <td className="px-6 py-4 text-sm text-ac-text">
                             {voucher.referenceNumber || '-'}

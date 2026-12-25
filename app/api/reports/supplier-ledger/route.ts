@@ -176,6 +176,9 @@ export async function GET(request: NextRequest) {
         return groups;
       }, {})).map(([type, amounts]) => ({ type, debit: round(amounts.debit), credit: round(amounts.credit), net: round(amounts.credit - amounts.debit) })),
       ledgerEntries,
+      supplierIncome: await Voucher.find({ outletId, referenceId: supplier._id, referenceType: 'MANUAL',
+        'metadata.source': 'SUPPLIER_INCOME', status: { $in: ['posted', 'approved'] }, date: { $gte: fromDate, $lte: toDate },
+      }).select('voucherNumber date narration totalDebit').sort({ date: -1 }).lean(),
       bills,
       expenseBills,
       unallocatedBalance,

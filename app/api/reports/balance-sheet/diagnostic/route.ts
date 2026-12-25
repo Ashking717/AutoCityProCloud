@@ -23,7 +23,7 @@ const REQUIRED_SYSTEM_ACCOUNTS = [
   AccountSubType.PETTY_CASH,
   AccountSubType.BANK,
   AccountSubType.ACCOUNTS_RECEIVABLE,
-  AccountSubType.ACCOUNTS_PAYABLE,
+  AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.CUSTOMER_ADVANCE,
   AccountSubType.INVENTORY,
   AccountSubType.VAT_RECEIVABLE,
   AccountSubType.VAT_PAYABLE,

@@ -361,13 +361,9 @@ export async function POST(req: NextRequest) {
     );
 
     // Sales by payment method (for informational purposes)
-    const cashSales = sales
-      .filter(s => ['CASH', 'PETTY_CASH'].includes(s.paymentMethod))
-      .reduce((s, x) => s + (x.amountPaid || 0), 0);
-
-    const bankSales = sales
-      .filter(s => !['CASH', 'PETTY_CASH'].includes(s.paymentMethod))
-      .reduce((s, x) => s + (x.amountPaid || 0), 0);
+    const tenders = sales.flatMap(s => s.payments?.length ? s.payments : [{ method: s.paymentMethod, amount: s.amountPaid }]);
+    const cashSales = tenders.filter(p => ['CASH', 'PETTY_CASH'].includes(p.method)).reduce((s, p) => s + p.amount, 0);
+    const bankSales = tenders.filter(p => ['CARD', 'BANK_TRANSFER', 'CHEQUE'].includes(p.method)).reduce((s, p) => s + p.amount, 0);
 
     /* ========================================
        REVENUE - Net of Discounts

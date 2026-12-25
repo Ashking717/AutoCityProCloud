@@ -281,6 +281,145 @@ export async function runComplaintTests({ test, request, cookie, outlet, otherOu
     assert.equal(await balance(), before - 100);
     assert.equal(await Customer.countDocuments({ outletId: outlet._id, supplierId: supplier._id }), 1);
   });
+  await test('supplier income is visible without changing AP or the supplier balance', async () => {
+    const cash = await Account.findOne({ outletId: outlet._id, code: 'CASH-001' });
+    const revenue = await Account.findOne({ outletId: outlet._id, code: 'REV-002' });
+    const before = await balance();
+    const cached = (await Supplier.findById(supplier._id)).currentBalance;
+    const income = { ...journal, supplierMode: 'INCOME', entries: [
+      { accountId: cash._id, debit: 5199 }, { accountId: revenue._id, credit: 5199 },
+    ] };
+    const result = await call('/api/vouchers', income);
+    assert.equal(result.response.status, 201, JSON.stringify(result.body));
+    assert.equal(await balance(), before);
+    assert.equal((await Supplier.findById(supplier._id)).currentBalance, cached);
+    const statement = await get(`/api/reports/supplier-ledger?supplierId=${supplier._id}`);
+    assertOk(statement);
+    assert(statement.body.supplierIncome.some(v => v._id === result.body.voucher._id && v.totalDebit === 5199));
+    assert.equal((await call('/api/vouchers', { ...journal, supplierMode: 'INCOME' })).response.status, 400);
+  });
+
+  await test('combined sale filters and barcode generation use the purchased product and outlet', async () => {
+    const p = await purchase({}, { color: 'Forest green', isVehicle: true });
+    const opts = await get('/api/products?filterOptions=true');
+    assertOk(opts);
+    assert(opts.body.color.includes('Forest green'));
+    assert(!opts.body.locations.some(l => l._id === String(otherShelf._id)));
+    const found = await get(`/api/products?carMake=Toyota&year=2010&carModel=Land+Cruiser&variant=VX&color=Forest+green&locationId=${shelf._id}&stockStatus=in`);
+    assertOk(found);
+    assert.deepEqual(found.body.products.map(i => i._id), [String(p.product._id)]);
+    const detail = await get(`/api/purchases/${p.purchase._id}`);
+    assertOk(detail);
+    const path = `/api/products/${detail.body.purchase.items[0].productId}/barcode`;
+    const label = await call(path, {});
+    assert(label.body.barcode, JSON.stringify(label.body));
+    assert.equal((await call(path, {})).body.barcode, label.body.barcode);
+    assert.equal(await stock(p.product._id), 10);
+  });
+
+  for (const initial of [true, false]) await test(`undo ${initial ? 'initial' : 'split + discounted'} payment once without undoing stock`, async () => {
+    const p = await purchase(initial ? { paymentMethod: 'CARD', amountPaid: 200 } : {});
+    const path = `/api/purchases/${p.purchase._id}/payments`;
+    if (!initial) {
+      const paid = await call(path, { payments: [{ method: 'CARD', amount: 100 }, { method: 'CASH', amount: 80 }], discount: 20 });
+      assert.equal(paid.response.status, 201, JSON.stringify(paid.body));
+    }
+    const history = await get(path);
+    assertOk(history);
+    const payment = history.body.payments[0];
+    assert(payment.canUndo);
+    const before = await balance();
+    const body = { voucherId: payment._id, reason: 'Wrong bill' };
+    assertOk(await call(path, body, 'PATCH'));
+    assertOk(await call(path, body, 'PATCH'));
+    assert.equal(await balance(), before + 200);
+    assert.equal(await stock(p.product._id), 10);
+    const bill = await Purchase.findById(p.purchase._id);
+    assert.equal(bill.balanceDue, 200);
+    assert.equal(bill.amountPaid, 0);
+    assert.equal(bill.settlementDiscountTotal, 0);
+    assert.equal(bill.items[0].settlementDiscountRemaining || 0, 0);
+    assert.equal((await get(path)).body.payments[0].reversed, true);
+    assert.equal((await Voucher.findById(p.purchase.voucherId)).status, 'posted');
+    assertOk(await correct(p.purchase, { action: 'cancel' }));
+    assert.equal(await balance(), before);
+  });
+
+  await test('advance receipt, split tender, insufficient funds, cancellation and original refund reconcile', async () => {
+    const c = await Customer.create({ name: 'Advance test', code: 'ADVTEST', outletId: outlet._id });
+    const product = await makeProduct();
+    const path = `/api/customers/${c._id}/advances`;
+    const key = crypto.randomUUID();
+    const available = async () => (await Customer.findById(c._id)).advanceBalance;
+    const liability = await Account.findOne({ outletId: outlet._id, code: 'ADV-001' });
+    for (let i = 0; i < 2; i++) assertOk(await call(path, { method: 'CASH', amount: 75 }, 'POST', key));
+    assert.equal(await available(), 75);
+    assert.equal((await Account.findById(liability._id)).currentBalance, liability.currentBalance + 75);
+    const sell = () => postSale(product, { customerId: String(c._id), payments: [
+      { method: 'ADVANCE', amount: 60 }, { method: 'CARD', amount: 45 },
+    ] });
+    const sold = await sell();
+    assert.equal(sold.response.status, 201, JSON.stringify(sold.body));
+    assert.equal(await available(), 15);
+    assert.equal((await sell()).response.status, 400);
+    assert.equal(await stock(product._id), 9);
+    assertOk(await call(`/api/sales/${sold.body.sale._id}/cancel`, {}));
+    assert.equal(await available(), 75);
+    const again = await sell();
+    assertOk(await call('/api/sales/return', { saleId: again.body.sale._id, items: [{ productId: String(product._id), quantity: 1 }] }));
+    assert.equal(await available(), 75);
+    assert.equal((await Account.findById(liability._id)).currentBalance, liability.currentBalance + 75);
+  });
+
+  await test('sale correction reconciles the customer advance and blocks manual cancellation', async () => {
+    const c = await Customer.create({ name: 'Correction test', code: 'ADVEDIT', outletId: outlet._id });
+    const product = await makeProduct();
+    const receipt = await call(`/api/customers/${c._id}/advances`, { method: 'CARD', amount: 105 });
+    assertOk(receipt);
+    const cancelled = await call('/api/vouchers', { action: 'cancel', voucherId: receipt.body.voucher._id }, 'PATCH');
+    assert.equal(cancelled.response.status, 400);
+    const sold = await postSale(product, { customerId: String(c._id), payments: [{ method: 'ADVANCE', amount: 105 }] });
+    const correction = await call(`/api/sales/${sold.body.sale._id}/edit`, {
+      correctionReason: 'Change tender', items: [{ lineIndex: 0, productId: product._id, sku: product.sku, quantity: 1, unitPrice: 100, discount: 0, taxRate: 5 }],
+      payments: [{ method: 'ADVANCE', amount: 25 }, { method: 'CASH', amount: 80 }], amountPaid: 105,
+    }, 'PUT');
+    assertOk(correction);
+    assert.equal((await Customer.findById(c._id)).advanceBalance, 80);
+    const ledger = await get(`/api/reports/customer-ledger?customerId=${c._id}`);
+    assertOk(ledger);
+    assert.equal(ledger.body.summary.closingBalance, -80);
+  });
+
+  await test('only the selected direct payment can be undone and its original key cannot pay again', async () => {
+    const p = await purchase();
+    const other = await purchase();
+    const path = `/api/purchases/${p.purchase._id}/payments`;
+    const key = crypto.randomUUID();
+    const first = await call(path, { amount: 50 }, 'POST', key);
+    const second = await call(path, { amount: 150, paymentMethod: 'CARD' });
+    assert.equal(second.response.status, 201);
+    const undo = { voucherId: first.body.payment.voucherId, reason: 'Wrong purchase' };
+    assert.equal((await call(`/api/purchases/${other.purchase._id}/payments`, undo, 'PATCH')).response.status, 400);
+    assertOk(await call(path, undo, 'PATCH'));
+    assert.equal((await call(path, { amount: 50 }, 'POST', key)).response.status, 400);
+    assert.equal((await Purchase.findById(p.purchase._id)).balanceDue, 50);
+    assert.equal((await Voucher.findById(second.body.payment.voucherId)).status, 'posted');
+  });
+
+  for (const method of ['CASH', 'CARD']) await test(`partial return offsets receivables before ${method} refund`, async () => {
+    const product = await makeProduct({ taxRate: 0 });
+    const sold = await postSale(product, { payments: [{ method: method === 'CASH' ? 'CARD' : 'CASH', amount: 160 }], amountPaid: 160 }, undefined, { quantity: 2 });
+    assert.equal(sold.response.status, 201, JSON.stringify(sold.body));
+    const returned = { saleId: sold.body.sale._id, refundMethod: method, items: [{ productId: String(product._id), quantity: 1 }] };
+    const result = await call('/api/sales/return', returned);
+    assertOk(result);
+    const voucher = await Voucher.findById(result.body.data.voucherId);
+    const account = await Account.findOne({ outletId: outlet._id, subType: method === 'CASH' ? 'cash' : 'bank' });
+    assert(voucher.entries.some(e => String(e.accountId) === String(account._id) && e.credit === 60));
+    assertOk(await call('/api/sales/return', { ...returned, refundMethod: 'ORIGINAL' }));
+    assert.equal(await stock(product._id), 10);
+  });
+
   await runComplaintsOneTests({ test, call, get, purchase, correct, assertOk, outlet, otherOutlet, makeProduct, postSale });
 
 }

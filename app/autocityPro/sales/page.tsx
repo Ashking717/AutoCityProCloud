@@ -236,6 +236,7 @@ export default function SalesPage() {
   const [showReturnModal, setShowReturnModal] = useState(false);
   const [selectedSaleForReturn, setSelectedSaleForReturn] = useState<any>(null);
   const [returnItems, setReturnItems] = useState<any[]>([]);
+  const [refundMethod, setRefundMethod] = useState("ORIGINAL");
   const [returnReason, setReturnReason] = useState("");
   const [processingReturn, setProcessingReturn] = useState(false);
   const [pendingReturnKey, setPendingReturnKey] = useState<string | null>(null);
@@ -459,6 +460,7 @@ export default function SalesPage() {
     if (items.length === 0) { toast.error("No items available for return"); return; }
     setReturnItems(items);
     setReturnReason("");
+    setRefundMethod("ORIGINAL");
     setShowReturnModal(true);
     setPendingReturnKey(crypto.randomUUID());
     setShowActions(null);
@@ -471,6 +473,9 @@ export default function SalesPage() {
     const lineTotal = Number(orig.total || 0) + Number(orig.vatAmount || 0);
     return Number((lineTotal / orig.quantity * qty).toFixed(2));
   };
+
+  const returnTotal = returnItems.reduce((sum, item) => sum + calculateReturnItemTotal(item), 0);
+  const refundTotal = Math.max(0, returnTotal - Math.max(0, Number(selectedSaleForReturn?.balanceDue || 0)));
 
   const handleReturnQuantityChange = (itemId: string, quantity: number) => {
     setReturnItems((prev) => prev.map((item) => {
@@ -505,7 +510,7 @@ export default function SalesPage() {
           "Idempotency-Key": pendingReturnKey || crypto.randomUUID(),
         },
         credentials: "include",
-        body: JSON.stringify({ saleId: selectedSaleForReturn._id, invoiceNumber: selectedSaleForReturn.invoiceNumber, reason: returnReason, items: itemsToReturn }),
+        body: JSON.stringify({ saleId: selectedSaleForReturn._id, invoiceNumber: selectedSaleForReturn.invoiceNumber, reason: returnReason, refundMethod, items: itemsToReturn }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to process return");
@@ -1143,7 +1148,7 @@ export default function SalesPage() {
                     <div key={payment.id} className="grid grid-cols-[1fr_110px_1fr_36px] gap-2">
                       <select value={payment.method} onChange={(e) => setEditPayments((current) => current.map((entry, entryIndex) => entryIndex === index ? { ...entry, method: e.target.value } : entry))}
                         className="rounded px-3 py-2" style={modalInputStyle}>
-                        {["CASH","PETTY_CASH","CARD","BANK_TRANSFER","CHEQUE"].map((method) => <option key={method} value={method} style={{ background: th.optionBg }}>{method.replaceAll("_", " ")}</option>)}
+                        {["CASH","PETTY_CASH","CARD","BANK_TRANSFER","CHEQUE","ADVANCE"].map((method) => <option key={method} value={method} style={{ background: th.optionBg }}>{method.replaceAll("_", " ")}</option>)}
                       </select>
                       <input type="number" min="0" step="0.01" value={payment.amount}
                         aria-label={`Payment amount ${index + 1}`}
@@ -1234,6 +1239,14 @@ export default function SalesPage() {
               </div>
 
               <div className="mb-6">
+                <label className="block text-sm font-medium mb-3" style={{ color: th.modalLabel }}>Refund method
+                  <select value={refundMethod} onChange={e => setRefundMethod(e.target.value)} className="block w-full rounded p-2 my-1 bg-ac-panel text-ac-text">
+                    <option value="ORIGINAL">Original payment methods</option>
+                    <option value="CASH">Cash</option>
+                    <option value="CARD">Card</option>
+                  </select>
+                  <span className="text-xs">Outstanding balance is reduced first. Estimated refund · QAR {refundTotal.toFixed(2)}</span>
+                </label>
                 <label htmlFor="return-reason" className="block text-sm font-medium mb-2" style={{ color: th.modalLabel }}>Return Reason</label>
                 <textarea id="return-reason" value={returnReason} onChange={(e) => setReturnReason(e.target.value)}
                   placeholder="Enter reason for return..." rows={3}
@@ -1298,7 +1311,7 @@ export default function SalesPage() {
               <div>
                 <p className="text-sm" style={{ color: th.modalLabel }}>Total Return Amount</p>
                 <p className="text-2xl font-bold text-ac-positive">
-                  QAR {returnItems.reduce((s, i) => s + calculateReturnItemTotal(i), 0).toFixed(2)}
+                  QAR {returnTotal.toFixed(2)}
                 </p>
               </div>
               <div className="flex space-x-3">
@@ -1471,6 +1484,11 @@ export default function SalesPage() {
                           <div>
                             <h4 className="font-medium" style={{ color: th.modalTitle }}>Return #{ret.returnNumber}</h4>
                             <p className="text-sm" style={{ color: th.modalLabel }}>{safeFormat(ret.returnDate, "MMM d, yyyy 'at' h:mm a")}</p>
+                            {ret.refundAllocations?.map((refund: any, index: number) => (
+                              <p key={index} className="text-sm mt-1" style={{ color: th.tableCellSecondary }}>
+                                Refunded · {refund.method.replaceAll("_", " ")} · QAR {Number(refund.amount).toFixed(2)}
+                              </p>
+                            ))}
                             {ret.reason && <p className="text-sm mt-1" style={{ color: th.tableCellSecondary }}>Reason: {ret.reason}</p>}
                           </div>
                           <div className="text-right">

@@ -21,6 +21,7 @@ import {
   FileText,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { hasPermission } from '@/lib/types/roles';
 
 // ─── Time-based theme hook ────────────────────────────────────────────────────
 export default function CustomersPage() {
@@ -28,6 +29,15 @@ export default function CustomersPage() {
   const isDark = useTimeBasedTheme();
 
   const [user, setUser] = useState<any>(null);
+  const [advanceFor, setAdvanceFor] = useState<any>(null);
+  const [receiving, setReceiving] = useState(false);
+  const canReceive = user && (hasPermission(user.role, 'canProcessSales') || hasPermission(user.role, 'canManageAccounting'));
+  const advanceButton = (customer: any) => canReceive && !customer.supplierId && (
+    <button type="button" className="mt-2 block text-sm text-ac-link text-left"
+      onClick={() => setAdvanceFor({ ...customer, key: crypto.randomUUID() })}>
+      Receive advance · QAR {Number(customer.advanceBalance || 0).toFixed(2)} available
+    </button>
+  );
   const [customers, setCustomers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -297,6 +307,7 @@ export default function CustomersPage() {
                           <td className="px-6 py-4">
                             <p className="text-sm font-semibold" style={{ color: th.tblCellName }}>{customer.name}</p>
                             {customer.code && <p className="text-xs" style={{ color: th.tblCellCode }}>Code: {customer.code}</p>}
+                          {advanceButton(customer)}
                           </td>
                           <td className="px-6 py-4">
                             <div className="space-y-2">
@@ -353,6 +364,7 @@ export default function CustomersPage() {
                         <div className="flex-1 min-w-0">
                           <h3 className="text-sm font-bold truncate" style={{ color: th.tblCellName }}>{customer.name}</h3>
                           {customer.code && <p className="text-xs" style={{ color: th.tblCellCode }}>Code: {customer.code}</p>}
+                          {advanceButton(customer)}
                         </div>
                         <button onClick={() => setShowMobileMenu(true)} className="p-2 rounded-xl active:scale-95 transition-all"
                           style={{ background: th.mobileBtnBg, color: th.mobileBtnText }}>
@@ -399,6 +411,51 @@ export default function CustomersPage() {
           </div>
         </div>
 
+        {advanceFor && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4">
+            <form role="dialog" aria-modal="true" aria-label="Receive customer advance"
+              className="bg-ac-panel text-ac-text rounded-xl p-6 w-full max-w-md space-y-4 max-h-[90vh] overflow-auto"
+              onSubmit={async event => {
+                event.preventDefault();
+                if (receiving) return;
+                const body = Object.fromEntries(new FormData(event.currentTarget));
+                setReceiving(true);
+                try {
+                  const res = await fetch(`/api/customers/${advanceFor._id}/advances`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': advanceFor.key },
+                    body: JSON.stringify(body),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || 'Could not record advance');
+                  toast.success(`Advance received · ${data.voucher.voucherNumber}`);
+                  setAdvanceFor(null);
+                  await fetchCustomers();
+                } catch (error: any) { toast.error(error.message); }
+                finally { setReceiving(false); }
+              }}>
+              <h2 className="font-bold text-xl">Receive advance · {advanceFor.name}</h2>
+              <p className="text-sm text-ac-muted">Available for future sales. Existing invoices stay open.</p>
+              <label className="block">Amount (QAR)
+                <input required autoFocus name="amount" min="0.01" step="0.01" type="number" className="block w-full p-2 bg-ac-panel border rounded" />
+              </label>
+              <label className="block">Received by
+                <select name="method" className="block w-full p-2 bg-ac-panel border rounded">
+                  {['CASH','CARD','BANK_TRANSFER','CHEQUE','PETTY_CASH'].map(m => <option key={m} value={m}>{m.replaceAll('_',' ')}</option>)}
+                </select>
+              </label>
+              <label className="block">Receipt date
+                <input required type="date" name="date" defaultValue={new Date().toLocaleDateString('sv-SE')} className="block w-full p-2 bg-ac-panel border rounded" />
+              </label>
+              <label className="block">Reference (optional)
+                <input name="reference" className="block w-full p-2 bg-ac-panel border rounded" />
+              </label>
+              <div className="flex justify-end gap-4">
+                <button type="button" disabled={receiving} onClick={() => setAdvanceFor(null)}>Cancel</button>
+                <button disabled={receiving} className="p-3 rounded bg-ac-action text-ac-on-accent">{receiving ? 'Recording…' : 'Record advance'}</button>
+              </div>
+            </form>
+          </div>
+        )}
         {/* Mobile Safe Area Bottom Padding */}
         <div className="md:hidden h-24"></div>
       </div>

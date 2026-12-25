@@ -112,7 +112,7 @@ export async function GET(request: NextRequest) {
       if (Math.abs(balance) > 0.01) {
         const subType = account.subType?.toString().toLowerCase();
         const isCurrentLiability = 
-          subType === 'accounts_payable' ||
+          subType === 'accounts_payable' || subType === 'customer_advance' ||
           subType === 'vat_payable' ||
           account.code?.startsWith('AP') ||
           account.code?.startsWith('CL');

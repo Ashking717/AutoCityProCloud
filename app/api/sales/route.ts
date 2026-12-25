@@ -18,7 +18,7 @@ import {
   adjustProductLocationStock,
   resolveStockLocationForSale,
 } from '@/lib/services/locationStockService';
-import { postSaleAccounting } from '@/lib/services/transactionalAccountingService';
+import { advanceUsed, applyAdvance, postSaleAccounting } from '@/lib/services/transactionalAccountingService';
 
 function parseDate(value: string | null) {
   if (!value) return null;
@@ -300,6 +300,7 @@ export async function POST(request: NextRequest) {
       }
       if (amountPaid > grandTotal + 0.01) throw new Error('Overpayment is not allowed on a sale');
       const balanceDue = round(grandTotal - amountPaid);
+      await applyAdvance(outletId, customer._id, advanceUsed(payments), session!);
 
       if (!body.supplierId && customer.creditLimit > 0 && balanceDue > 0) {
         const updatedCustomer = await Customer.findOneAndUpdate(

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
 
+import { undoPurchasePayment } from '@/lib/services/undoPurchasePayment';
 import ActivityLog from '@/lib/models/ActivityLog';
 import Purchase from '@/lib/models/Purchase';
 import Supplier from '@/lib/models/Supplier';
@@ -25,17 +26,30 @@ export async function GET(
     const token = cookies().get('auth-token')?.value;
     if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     const user = verifyToken(token);
-    if (!hasPermission(user.role, 'canViewFinancials')) {
+    if (!hasPermission(user.role, 'canViewFinancials') && !hasPermission(user.role, 'canProcessPurchases')) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
-    const purchase = await Purchase.findOne({ _id: params.id, outletId: user.outletId }).select('_id');
+    const purchase = await Purchase.findOne({ _id: params.id, outletId: user.outletId }).select('_id payments voucherId status');
     if (!purchase) return NextResponse.json({ error: 'Purchase not found' }, { status: 404 });
-    const payments = await Voucher.find({
-      referenceType: 'PURCHASE_PAYMENT',
+    const vouchers = await Voucher.find({
+      referenceType: { $in: ['PURCHASE_PAYMENT', 'PURCHASE'] },
       referenceId: purchase._id,
       outletId: user.outletId,
-      status: 'posted',
+      $or: [{ referenceType: 'PURCHASE_PAYMENT' }, { _id: purchase.voucherId }],
     }).sort({ date: -1, createdAt: -1 }).populate('createdBy', 'name email username firstName lastName').lean();
+    const payments = vouchers.flatMap((voucher: any) => {
+      const payment = purchase.payments?.find(p => String(p.voucherId) === String(voucher._id));
+      const initial = voucher.referenceType === 'PURCHASE';
+      if (initial && !payment) return [];
+      return [{
+        ...voucher,
+        canUndo: !!payment && !payment.reversedAt && purchase.status !== 'CANCELLED' &&
+          ['posted', 'approved'].includes(voucher.status) && hasPermission(user.role, 'canProcessPurchases'),
+        reversed: !!payment?.reversedAt || voucher.status === 'cancelled',
+        reversalReason: payment?.reversalReason,
+        metadata: initial ? { cashAmount: payment?.amount, paymentMethod: payment?.method } : voucher.metadata,
+      }];
+    });
     return NextResponse.json({ payments });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'Failed to fetch payments' }, { status: 500 });
@@ -85,6 +99,7 @@ export async function POST(
       const purchase = await Purchase.findOne({ _id: params.id, outletId }).session(session!);
       if (!purchase) throw new Error('Purchase not found');
       const prior = purchase.payments?.find((payment: any) => payment.paymentKey === paymentKey);
+      if (prior?.reversedAt) throw new Error('Cannot reuse a reversed payment key');
       if (prior) {
         result = {
           voucherId: prior.voucherId,
@@ -125,6 +140,7 @@ export async function POST(
       purchase.amountPaid = round(Number(purchase.amountPaid) + amount);
       purchase.balanceDue = round(Number(purchase.balanceDue) - settlement);
       purchase.settlementDiscountTotal = round(Number(purchase.settlementDiscountTotal || 0) + discount);
+      const discountShares = purchase.items.map(() => 0);
       if (discount > 0) {
         const eligible = purchase.items.filter(item => item.quantity > Number(item.returnedQuantity || 0));
         const weights = eligible.map(item => round(item.total * (item.quantity - Number(item.returnedQuantity || 0)) / item.quantity - Number(item.settlementDiscountRemaining || 0)));
@@ -136,6 +152,7 @@ export async function POST(
           cumulativeWeight += weights[index];
           const target = index === eligible.length - 1 ? discount : round(discount * cumulativeWeight / total);
           const share = round(target - allocated);
+          discountShares[purchase.items.indexOf(item)] = share;
           item.settlementDiscountRemaining = round(Number(item.settlementDiscountRemaining || 0) + share);
           allocated = round(allocated + share);
         });
@@ -144,6 +161,7 @@ export async function POST(
       purchase.payments ||= [];
       purchase.payments.push({
         paymentKey,
+        discountShares,
         amount,
         discount,
         tenders,
@@ -180,5 +198,27 @@ export async function POST(
     return NextResponse.json({ error: error.message || 'Failed to record payment' }, { status });
   } finally {
     if (session) await session.endSession();
+  }
+}
+
+export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+  try {
+    const token = cookies().get('auth-token')?.value;
+    if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const user = verifyToken(token);
+    if (!user.outletId || !hasPermission(user.role, 'canProcessPurchases')) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+    const { voucherId, reason } = await request.json();
+    if (!mongoose.isObjectIdOrHexString(params.id) || !mongoose.isObjectIdOrHexString(voucherId) ||
+      typeof reason !== 'string' || !reason.trim()) {
+      return NextResponse.json({ error: 'Purchase, payment voucher and reason are required' }, { status: 400 });
+    }
+    await connectDB();
+    const result = await undoPurchasePayment(params.id, voucherId, reason.trim(),
+      new mongoose.Types.ObjectId(user.outletId), new mongoose.Types.ObjectId(user.userId), user.email);
+    return NextResponse.json(result);
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: /not found|cannot|invalid|reconcile|closed/i.test(error.message) ? 400 : 500 });
   }
 }

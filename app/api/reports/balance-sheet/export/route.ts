@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
         ].includes(account.subType);
         (isCurrent ? currentAssets : fixedAssets)[account.name] = balance;
       } else if (account.type === AccountType.LIABILITY) {
-        const isCurrent = [AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.VAT_PAYABLE].includes(account.subType);
+        const isCurrent = [AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.CUSTOMER_ADVANCE, AccountSubType.VAT_PAYABLE].includes(account.subType);
         (isCurrent ? currentLiabilities : longTermLiabilities)[account.name] = balance;
       } else if (account.type === AccountType.EQUITY) equity[account.name] = balance;
       else if (account.type === AccountType.REVENUE) revenue += balance;

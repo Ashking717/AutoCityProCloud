@@ -23,6 +23,7 @@ export interface ICustomer extends Document {
   
   gstNumber?: string;
   creditLimit: number;
+  advanceBalance: number;
   currentBalance: number; // Positive = customer owes, Negative = advance payment
   isActive: boolean;
   notes?: string;
@@ -104,6 +105,7 @@ const CustomerSchema = new Schema<ICustomer>(
       default: 0,
       min: 0,
     },
+    advanceBalance: { type: Number, default: 0, min: 0 },
     currentBalance: {
       type: Number,
       default: 0,

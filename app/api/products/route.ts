@@ -12,6 +12,7 @@ import {
   attachLocationDataToProducts,
   findProductIdsByLocationSearch,
   findProductsByStockLocation,
+  listStockLocations,
 } from '@/lib/services/locationStockService';
 import mongoose from 'mongoose';
 import InventoryMovement from '@/lib/models/InventoryMovement';
@@ -57,6 +58,21 @@ export async function GET(request: NextRequest) {
       outletId: outletIdObj,
       isActive: { $ne: false }
     };
+
+    if (searchParams.get('filterOptions') === 'true') {
+      const fields = ['carMake', 'carModel', 'variant', 'color', 'unit'];
+      const [options, locations] = await Promise.all([
+        Product.aggregate([{ $match: query }, { $group: {
+          _id: null, ...Object.fromEntries(fields.map(field => [field, { $addToSet: '$' + field }])),
+        } }]),
+        listStockLocations(outletIdObj),
+      ]);
+      return NextResponse.json({
+        ...Object.fromEntries(fields.map(field => [field, (options[0]?.[field] || [])
+          .filter((value: unknown) => typeof value === 'string' && value.trim()).sort()])),
+        locations: locations.map(({ _id, name }) => ({ _id, name })),
+      });
+    }
 
     const productId = searchParams.get('productId');
     if (productId) {
@@ -132,7 +148,9 @@ export async function GET(request: NextRequest) {
     }
 
     const stockStatus = searchParams.get('stockStatus');
-    if (stockStatus === 'out') {
+    if (stockStatus === 'in') {
+      query.currentStock = { $gt: 0 };
+    } else if (stockStatus === 'out') {
       query.currentStock = { $lte: 0 };
     } else if (stockStatus === 'critical') {
       query.currentStock = { $gt: 0 };

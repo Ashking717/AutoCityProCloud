@@ -55,8 +55,9 @@ export async function GET(request: NextRequest) {
     const totalSettlementDiscounts = round(purchases.reduce((sum, purchase) => sum + Number(purchase.settlementDiscountTotal || 0), 0));
     const totalPaymentAmount = round(purchases.reduce((sum, purchase) => sum + Number(purchase.amountPaid || 0), 0));
     const paymentCount = purchases.reduce((sum, purchase) => {
-      const laterPayments = Array.isArray(purchase.payments) ? purchase.payments.length : 0;
-      const laterAmount = (purchase.payments || []).reduce((value: number, payment: any) => value + Number(payment.amount || 0), 0);
+      const activePayments = (purchase.payments || []).filter((payment: { reversedAt?: Date }) => !payment.reversedAt);
+      const laterPayments = activePayments.length;
+      const laterAmount = activePayments.reduce((value: number, payment: any) => value + Number(payment.amount || 0), 0);
       const initialPayment = Number(purchase.amountPaid || 0) - laterAmount > 0.01 ? 1 : 0;
       return sum + laterPayments + initialPayment;
     }, 0);

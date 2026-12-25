@@ -174,6 +174,7 @@ export default function CustomerLedgerPage() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-ac-text break-words">{customer.name}</p>
                         <p className="text-xs text-ac-muted">{customer.phone}</p>
+                        {customer.advanceBalance > 0 && <p className="text-xs text-ac-link">Available advance · {formatCurrency(customer.advanceBalance)}</p>}
                       </div>
                       <ArrowRight className="h-5 w-5 text-ac-link flex-shrink-0" />
                     </div>
@@ -187,7 +188,7 @@ export default function CustomerLedgerPage() {
                         <p className="text-ac-positive font-medium break-words tabular-nums">{formatCurrency(customer.totalPaid)}</p>
                       </div>
                       <div>
-                        <p className="text-ac-muted mb-1">Balance</p>
+                        <p className="text-ac-muted mb-1">Net balance</p>
                         <p className={`font-semibold break-words tabular-nums ${customer.balance > 0 ? 'text-ac-negative' : 'text-ac-positive'}`}>
                           {formatCurrency(customer.balance)}
                         </p>
@@ -206,7 +207,7 @@ export default function CustomerLedgerPage() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Customer</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Total Sales</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Total Paid</th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Balance</th>
+                    <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Net balance</th>
                     <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Action</th>
                   </tr>
                 </thead>
@@ -231,6 +232,7 @@ export default function CustomerLedgerPage() {
                           <div>
                             <p className="text-sm font-medium text-ac-text">{customer.name}</p>
                             <p className="text-xs text-ac-muted">{customer.phone}</p>
+                        {customer.advanceBalance > 0 && <p className="text-xs text-ac-link">Available advance · {formatCurrency(customer.advanceBalance)}</p>}
                           </div>
                         </td>
                         <td className="px-6 py-4 text-sm text-right tabular-nums text-ac-text">QAR {customer.totalSales.toFixed(2)}</td>
@@ -389,6 +391,9 @@ export default function CustomerLedgerPage() {
         <div className="px-4 md:px-8 pt-4 md:pt-0 pb-6">
           {ledgerData && (
             <>
+              {ledgerData.customer?.advanceBalance > 0 && <p className="mb-4 text-sm text-ac-link">
+                Available advance today · {formatCurrency(ledgerData.customer.advanceBalance)}. Ledger balances include advance credits.
+              </p>}
               {/* Summary Cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
                 <div className="bg-ac-panel rounded-xl shadow-lg border border-ac-border p-3 md:p-4 active:scale-[0.98] transition-all">
@@ -467,7 +472,7 @@ export default function CustomerLedgerPage() {
                       <th className="px-6 py-3 text-left text-xs font-medium text-ac-muted uppercase">Description</th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Debit</th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Credit</th>
-                      <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Balance</th>
+                      <th className="px-6 py-3 text-right text-xs font-medium text-ac-muted uppercase">Net balance</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-ac-border">

@@ -227,7 +227,7 @@ interface CartItem {
 
 interface Payment {
   id: string;
-  method: "cash" | "petty_cash" | "card" | "bank_transfer" | "cheque";
+  method: "cash" | "petty_cash" | "card" | "bank_transfer" | "cheque" | "advance";
   amount: number;
   reference?: string;
 }
@@ -292,6 +292,9 @@ export default function NewSalePage() {
     taxRate: 0,
   });
 
+  const [filterOptions, setFilterOptions] = useState<Record<string, any[]>>({});
+  const [extraFilters, setExtraFilters] = useState<Record<string, string>>({});
+  const [nextPage, setNextPage] = useState<number | null>(null);
   const [filterYear, setFilterYear] = useState<string>("all");
   const [filterMake, setFilterMake] = useState<string>("all");
   const [filterCategory, setFilterCategory] = useState<string>("all");
@@ -307,7 +310,10 @@ export default function NewSalePage() {
 
   useEffect(() => {
     fetchUser();
-    fetchProducts();
+    fetch('/api/products?filterOptions=true').then(async res => {
+      if (!res.ok) throw new Error();
+      setFilterOptions(await res.json());
+    }).catch(() => toast.error("Could not load product filters"));
     fetchFrequentProducts();
     fetchCustomers();
     fetch('/api/suppliers?forSales=true').then(r => r.json()).then(data => setSuppliers(data.suppliers || [])).catch(() => {});
@@ -317,7 +323,7 @@ export default function NewSalePage() {
 
   useEffect(() => {
     const totals = calculateTotals();
-    if (payments.length === 1 && cart.length > 0) {
+    if (payments.length === 1 && payments[0].method !== "advance" && cart.length > 0) {
       setPayments([{ ...payments[0], amount: totals.total }]);
     }
   }, [cart, overallDiscount, overallDiscountType]);
@@ -329,25 +335,22 @@ export default function NewSalePage() {
     return () => window.removeEventListener("resize", checkIfMobile);
   }, []);
 
-  const filteredProducts = products.filter((p) => {
-    if (filterYear !== "all" && filterYear !== "") {
-      if (!checkYearMatch(p, parseInt(filterYear))) return false;
-    }
-    if (filterMake !== "all" && filterMake !== "") {
-      if (p.carMake !== filterMake) return false;
-    }
-    if (filterCategory !== "all" && filterCategory !== "") {
-      const productCategoryId =
-        p.category?._id?.toString() || p.category?.toString();
-      if (productCategoryId !== filterCategory.toString()) return false;
-    }
-    return true;
-  });
+  useEffect(() => {
+    setPayments(previous => previous.map(p => p.method === "advance" ? { ...p, method: "cash", amount: 0 } : p));
+  }, [selectedCustomer?._id, partyType]);
+
+  const filteredProducts = products;
+  const activeFilterCount = [filterYear, filterMake, filterCategory, ...Object.values(extraFilters)]
+    .filter(value => value !== "all").length;
+  const showResults = Boolean(searchTerm || activeFilterCount);
 
   useEffect(() => {
+    productSearchRequest.current++;
+    setProducts([]);
+    setNextPage(null);
     const delay = setTimeout(() => fetchProducts(searchTerm), 300);
     return () => clearTimeout(delay);
-  }, [searchTerm, filterYear, filterMake, filterCategory]);
+  }, [searchTerm, filterYear, filterMake, filterCategory, extraFilters]);
 
   useEffect(() => {
     searchInputRef.current?.focus();
@@ -393,15 +396,15 @@ export default function NewSalePage() {
           else if (searchTerm) setSearchTerm("");
           break;
         case "arrowdown":
-          if (searchTerm && filteredProducts.length > 0) {
+          if (showResults && filteredProducts.length > 0) {
             (document.querySelector('[data-search-item="0"]') as HTMLElement)?.focus();
-          } else if (!searchTerm && frequentProducts.length > 0) {
+          } else if (!showResults && frequentProducts.length > 0) {
             (document.querySelector('[data-product-item="0"]') as HTMLElement)?.focus();
           }
           break;
         case "+":
         case "=":
-          if (!searchTerm && frequentProducts.length > 0) addToCart(frequentProducts[0]);
+          if (!showResults && frequentProducts.length > 0) addToCart(frequentProducts[0]);
           break;
         default:
           break;
@@ -411,8 +414,8 @@ export default function NewSalePage() {
     window.addEventListener("keydown", handleKeyPress);
     return () => window.removeEventListener("keydown", handleKeyPress);
   }, [
-    cart, selectedCustomer, loading, searchTerm, filteredProducts,
-    frequentProducts, activeOverlay, completedJobs,
+    cart, payments, overallDiscount, overallDiscountType, customers, partyType, selectedCustomer, loading, searchTerm, filteredProducts,
+    frequentProducts, activeOverlay, completedJobs, showResults, extraFilters,
   ]);
 
   const fetchUser = async () => {
@@ -422,20 +425,27 @@ export default function NewSalePage() {
     } catch {}
   };
 
-  const fetchProducts = async (search = "") => {
+  const fetchProducts = async (search = "", page = 1) => {
     const requestId = ++productSearchRequest.current;
     try {
-      const params = new URLSearchParams({ limit: "50" });
+      const params = new URLSearchParams({ limit: "50", page: String(page) });
+      for (const [field, value] of Object.entries(extraFilters)) {
+        if (value !== "all") params.set(field, value);
+      }
       if (search) params.append("search", search);
       if (filterYear && filterYear !== 'all') params.append('year', filterYear);
       if (filterMake && filterMake !== 'all') params.append('carMake', filterMake);
       if (filterCategory && filterCategory !== 'all') params.append('categoryId', filterCategory);
       const res = await fetch(`/api/products?${params.toString()}`, { credentials: "include" });
-      if (res.ok) {
-        const data = await res.json();
-        if (requestId === productSearchRequest.current) setProducts(data.products || []);
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (requestId === productSearchRequest.current) {
+        setProducts(previous => page === 1 ? data.products : [...previous, ...data.products]);
+        setNextPage(data.pagination?.hasMore ? page + 1 : null);
       }
-    } catch {}
+    } catch {
+      if (requestId === productSearchRequest.current) toast.error("Could not load products");
+    }
   };
 
   const fetchFrequentProducts = async () => {
@@ -596,6 +606,7 @@ export default function NewSalePage() {
     } else {
       const availableLocations = product.locations || [];
       const defaultLocation =
+        availableLocations.find((location: any) => location.locationId === extraFilters.locationId) ||
         availableLocations.find((location: any) => (location.quantity || 0) > 0) ||
         availableLocations[0];
       setCart([...cart, {
@@ -718,6 +729,11 @@ export default function NewSalePage() {
       };
     });
 
+    const advance = payments.reduce((sum, p) => sum + (p.method === "advance" ? Number(p.amount) : 0), 0);
+    if (Number(advance.toFixed(2)) > availableAdvance) {
+      toast.error("Payment exceeds this customer's available advance");
+      return;
+    }
     const paymentDetails = payments.filter((p) => p.amount > 0).map((p) => ({
       method: p.method.toUpperCase(),
       amount: Number(p.amount),
@@ -792,7 +808,8 @@ export default function NewSalePage() {
         setOverallDiscount(0);
         setActiveJobId(null);
         setPendingSaleKey(null);
-        fetchProducts();
+        fetchCustomers();
+        fetchProducts(searchTerm);
         fetchFrequentProducts();
         fetchCompletedJobs();
       } else {
@@ -803,26 +820,35 @@ export default function NewSalePage() {
   };
 
   const findExactSkuMatch = (sku: string) =>
-    products.find((p) => p.sku?.toLowerCase() === sku.toLowerCase());
-
-  function checkYearMatch(product: any, year: number): boolean {
-    if (!product.isVehicle || !year) return true;
-    const { yearFrom, yearTo } = product;
-    if (!yearFrom && !yearTo) return true;
-    if (yearFrom && !yearTo) return year >= yearFrom;
-    if (!yearFrom && yearTo) return year <= yearTo;
-    return year >= yearFrom && year <= yearTo;
-  }
+    products.find((p) => String(p.sku || "").toLowerCase() === sku.toLowerCase());
 
   const currentYear = new Date().getFullYear();
-  const yearOptions = Array.from({ length: 32 }, (_, i) => currentYear + 2 - i);
-  const availableMakes = [...new Set(products.filter((p) => p.carMake).map((p) => p.carMake))].sort();
+  const yearOptions = Array.from({ length: currentYear + 3 - 1900 }, (_, i) => currentYear + 2 - i);
   const availableCarMakes = Object.keys(carMakesModels);
 
-  const clearFilters = () => { setFilterYear("all"); setFilterMake("all"); setFilterCategory("all"); };
-
-  const activeFilterCount = [filterYear !== "all", filterMake !== "all", filterCategory !== "all"].filter(Boolean).length;
-
+  const clearFilters = () => {
+    setFilterYear("all"); setFilterMake("all"); setFilterCategory("all"); setExtraFilters({});
+  };
+  const optionsFor = (field: string) => (filterOptions[field] || []).map((v: string) => [v, v]);
+  const extraFilter = (field: string, label: string, choices = optionsFor(field)) => ({
+    label, value: extraFilters[field] || "all",
+    onChange: (value: string) => setExtraFilters(previous => ({ ...previous, [field]: value })),
+    opts: [["all", "All"], ...choices],
+  });
+  const filters = [
+    { label: "Category", value: filterCategory, onChange: setFilterCategory, opts: [["all", "All Categories"], ...categories.map(c => [c._id, c.name])] },
+    { label: "Vehicle Make", value: filterMake, onChange: setFilterMake, opts: [["all", "All Makes"], ...optionsFor("carMake")] },
+    extraFilter("carModel", "Model"),
+    { label: "Vehicle Year", value: filterYear, onChange: setFilterYear, opts: [["all", "All Years"], ...yearOptions.map(y => [String(y), String(y)])] },
+    extraFilter("variant", "Variant"),
+    extraFilter("color", "Colour"),
+    extraFilter("locationId", "Stock location", (filterOptions.locations || []).map(l => [l._id, l.name])),
+    extraFilter("stockStatus", "Stock", [["in", "In stock"], ["out", "Out of stock"], ["low", "Low stock"], ["critical", "Critical stock"]]),
+    extraFilter("unit", "Unit"),
+    extraFilter("isVehicle", "Product type", [["true", "Vehicle specific"], ["false", "General"]]),
+  ];
+  const availableAdvance = partyType === "customer"
+    ? Number(selectedCustomer?.advanceBalance ?? customers.find(c => c._id === selectedCustomer?._id)?.advanceBalance ?? 0) : 0;
   const totals = calculateTotals();
 
   const formatCompactCurrency = (amount: number) => {
@@ -985,7 +1011,7 @@ export default function NewSalePage() {
               <div className="lg:col-span-2 space-y-6">
 
                 {/* Frequent Products */}
-                {!searchTerm && frequentProducts.length > 0 && (
+                {!showResults && frequentProducts.length > 0 && (
                   <div className="rounded-lg shadow-lg p-6" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                     <h2 className="text-lg font-semibold mb-4 flex items-center" style={{ color: th.cardTitle }}>
                       <Star className="h-5 w-5 mr-2 text-ac-link" />
@@ -1068,6 +1094,7 @@ export default function NewSalePage() {
 
                     {/* Filter toggle */}
                     <button
+                      aria-label="Filters"
                       onClick={() => isMobile ? setActiveOverlay('mobileFilters') : setShowDesktopFilters(!showDesktopFilters)}
                       className="flex items-center space-x-2 px-4 py-3 rounded-lg transition-colors"
                       style={{
@@ -1115,29 +1142,10 @@ export default function NewSalePage() {
                       className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-4 border-t animate-in slide-in-from-top duration-200"
                       style={{ borderColor: th.cardBorder }}
                     >
-                      {[
-                        {
-                          label: "Category",
-                          value: filterCategory,
-                          onChange: setFilterCategory,
-                          opts: [["all", "All Categories"], ...categories.map((c) => [c._id, c.name])],
-                        },
-                        {
-                          label: "Vehicle Make",
-                          value: filterMake,
-                          onChange: setFilterMake,
-                          opts: [["all", "All Makes"], ...availableMakes.map((m) => [m, m])],
-                        },
-                        {
-                          label: "Vehicle Year",
-                          value: filterYear,
-                          onChange: setFilterYear,
-                          opts: [["all", "All Years"], ...yearOptions.map((y) => [String(y), String(y)])],
-                        },
-                      ].map(({ label, value, onChange, opts }) => (
+                      {filters.map(({ label, value, onChange, opts }) => (
                         <div key={label}>
                           <label className="block text-sm font-medium mb-2" style={{ color: th.cardSubtext }}>{label}</label>
-                          <select
+                          <select aria-label={label}
                             value={value}
                             onChange={(e) => onChange(e.target.value)}
                             className="w-full px-3 py-2 rounded-lg focus:ring-2 focus:ring-ac-link focus:border-transparent"
@@ -1167,29 +1175,17 @@ export default function NewSalePage() {
                   {/* Active filter chips */}
                   {activeFilterCount > 0 && !showDesktopFilters && !isMobile && (
                     <div className="flex flex-wrap gap-2 mt-3">
-                      {filterCategory !== "all" && (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs text-white" style={{ background: "var(--autocity-accent-20)", border: "1px solid var(--autocity-accent-30)" }}>
-                          Category: {categories.find((c) => c._id === filterCategory)?.name}
-                          <button aria-label="Clear category filter" onClick={() => setFilterCategory("all")} className="ml-1 hover:text-ac-link"><X className="h-3 w-3" /></button>
-                        </span>
-                      )}
-                      {filterMake !== "all" && (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs text-white" style={{ background: "var(--autocity-accent-20)", border: "1px solid var(--autocity-accent-30)" }}>
-                          Make: {filterMake}
-                          <button aria-label="Clear make filter" onClick={() => setFilterMake("all")} className="ml-1 hover:text-ac-link"><X className="h-3 w-3" /></button>
-                        </span>
-                      )}
-                      {filterYear !== "all" && (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs text-white" style={{ background: "var(--autocity-accent-20)", border: "1px solid var(--autocity-accent-30)" }}>
-                          Year: {filterYear}
-                          <button aria-label="Clear year filter" onClick={() => setFilterYear("all")} className="ml-1 hover:text-ac-link"><X className="h-3 w-3" /></button>
-                        </span>
-                      )}
+                      {filters.filter(f => f.value !== "all").map(f => (
+                        <button key={f.label} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-ac-panel text-ac-text"
+                          onClick={() => f.onChange("all")} aria-label={`Clear ${f.label} filter`}>
+                          {f.label} · {f.opts.find(([v]) => v === f.value)?.[1]} <X className="h-3 w-3" />
+                        </button>
+                      ))}
                     </div>
                   )}
 
                   {/* Search Results */}
-                  {searchTerm && (
+                  {showResults && (
                     <div className="mt-4">
                       <div className="flex items-center justify-between mb-3">
                         <p className="text-sm" style={{ color: th.cardSubtext }}>
@@ -1240,7 +1236,7 @@ export default function NewSalePage() {
                                       SKU: {product.sku}{product.partNumber && ` | Part#: ${product.partNumber}`}
                                     </p>
                                     {product.category?.name && <p className="text-xs truncate" style={{ color: th.emptySubtext }}>{product.category.name}</p>}
-                                    {product.isVehicle && (
+                                    {(product.isVehicle || product.variant || product.carModel || product.color) && (
                                       <div className="flex items-center gap-1 flex-wrap">
                                         <Car className="h-3 w-3 text-ac-link" />
                                         <span className="text-xs text-ac-link">{product.carMake} {product.carModel}{product.variant && ` ${product.variant}`}</span>
@@ -1260,9 +1256,9 @@ export default function NewSalePage() {
                                   <p className="text-xs" style={{ color: th.productItemStock }}>
                                     Stock: {formatProductQuantity(product.currentStock, product.unit)}
                                   </p>
-                                  {product.location && (
-                                    <p className="text-[10px] max-w-32 truncate" style={{ color: th.productItemStock }}>
-                                      {product.location}
+                                  {(product.locations?.length || product.location) && (
+                                    <p className="text-[10px] max-w-32 break-words" style={{ color: th.productItemStock }}>
+                                      {product.locations?.map((l: any) => `${l.locationName} (${l.quantity})`).join(", ") || product.location}
                                     </p>
                                   )}
                                 </div>
@@ -1271,6 +1267,7 @@ export default function NewSalePage() {
                           ))
                         )}
                       </div>
+                      {nextPage && <button className="w-full py-2 text-sm text-ac-link" onClick={() => fetchProducts(searchTerm, nextPage)}>Show more products</button>}
                     </div>
                   )}
                 </div>
@@ -1465,6 +1462,16 @@ export default function NewSalePage() {
                 {/* Payment */}
                 <div className="rounded-lg shadow-lg p-6" style={{ background: th.cardBg, border: `1px solid ${th.cardBorder}` }}>
                   <h2 className="text-lg font-bold mb-4" style={{ color: th.cardTitle }}>Payment</h2>
+                  {availableAdvance > 0 && <div className="mb-3 text-sm flex justify-between gap-2 text-ac-text">
+                    <span>Advance available · QAR {availableAdvance.toFixed(2)}</span>
+                    {totals.total > 0 && payments.length === 1 && payments[0].method !== 'advance' &&
+                      <button className="text-ac-link" onClick={() => {
+                        const amount = Number(Math.min(totals.total, availableAdvance).toFixed(2));
+                        const remainder = Number((totals.total - amount).toFixed(2));
+                        setPayments([{ id: crypto.randomUUID(), method: "advance", amount },
+                          ...(remainder > 0 ? [{ ...payments[0], amount: remainder }] : [])]);
+                      }}>Apply advance</button>}
+                  </div>}
                   {payments.map((payment, index) => (
                     <div key={payment.id} className="mb-4 p-3 rounded-lg" style={{ background: th.customerCardBg, border: `1px solid ${th.customerCardBorder}` }}>
                       <select
@@ -1473,7 +1480,7 @@ export default function NewSalePage() {
                         className="w-full px-3 py-2 mb-2 rounded text-sm focus:ring-1 focus:ring-ac-link focus:border-transparent"
                         style={inputStyle}
                       >
-                        {["cash", "petty_cash", "card", "bank_transfer", "cheque"].map((m) => (
+                        {["cash", "petty_cash", "card", "bank_transfer", "cheque", ...(availableAdvance > 0 ? ["advance"] : [])].map((m) => (
                           <option key={m} value={m} style={{ background: selectOptBg }}>
                             {m.charAt(0).toUpperCase() + m.slice(1).replace("_", " ")}
                           </option>
@@ -1878,14 +1885,10 @@ export default function NewSalePage() {
                 </button>
               </div>
               <div className="space-y-4">
-                {[
-                  { label: "Category",     value: filterCategory, onChange: setFilterCategory, opts: [["all", "All Categories"], ...categories.map((c) => [c._id, c.name])] },
-                  { label: "Vehicle Make", value: filterMake,     onChange: setFilterMake,     opts: [["all", "All Makes"],      ...availableMakes.map((m) => [m, m])] },
-                  { label: "Vehicle Year", value: filterYear,     onChange: setFilterYear,     opts: [["all", "All Years"],      ...yearOptions.map((y) => [String(y), String(y)])] },
-                ].map(({ label, value, onChange, opts }) => (
+                {filters.map(({ label, value, onChange, opts }) => (
                   <div key={label}>
                     <label className="block text-sm font-medium mb-2" style={{ color: th.mobileFilterLabel }}>{label}</label>
-                    <select value={value} onChange={(e) => onChange(e.target.value)}
+                    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
                       className="w-full px-3 py-3 rounded-xl"
                       style={{ background: th.mobileSelectBg, border: `1px solid ${th.mobileSelectBorder}`, color: th.mobileSelectText }}>
                       {opts.map(([v, l]) => <option key={v} value={v} style={{ background: th.mobileSelectBg }}>{l}</option>)}

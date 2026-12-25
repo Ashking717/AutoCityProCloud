@@ -37,6 +37,7 @@ export default function NewJournalVoucherPage() {
   const [pendingVoucherKey] = useState(() => crypto.randomUUID());
   const [accounts, setAccounts] = useState<any[]>([]);
   const [suppliers, setSuppliers] = useState<any[]>([]);
+  const [supplierMode, setSupplierMode] = useState('PAYABLE');
   const [supplierId, setSupplierId] = useState('');
   const [loadingAccounts, setLoadingAccounts] = useState(true);
   
@@ -199,6 +200,7 @@ export default function NewJournalVoucherPage() {
         date,
         narration,
         supplierId: supplierId || undefined,
+        supplierMode: supplierId ? supplierMode : undefined,
         referenceNumber: referenceNumber || undefined,
         referenceType: 'ADJUSTMENT',
         entries: validEntries.map(e => ({
@@ -335,8 +337,16 @@ export default function NewJournalVoucherPage() {
               <option value="">No supplier</option>
               {suppliers.map(supplier => <option key={supplier._id} value={supplier._id}>{supplier.name}</option>)}
             </select>
-            <span className="text-sm text-ac-muted">Include Accounts Payable to debit or credit this supplier’s ledger.</span>
           </label>
+          {supplierId && <label className="block mb-6 text-ac-text">Supplier transaction
+            <select className="block w-full bg-ac-panel rounded p-3 mt-2" value={supplierMode} onChange={e => setSupplierMode(e.target.value)}>
+              <option value="PAYABLE">Adjust supplier payable</option>
+              <option value="INCOME">Income received from supplier</option>
+            </select>
+            <span className="text-sm text-ac-muted">{supplierMode === 'INCOME'
+              ? 'Debit cash or bank and credit revenue. This leaves the supplier payable unchanged.'
+              : 'Include Accounts Payable to debit or credit this supplier’s ledger.'}</span>
+          </label>}
           {/* Journal Entries Card */}
           <div className="bg-ac-panel border border-ac-border rounded-2xl shadow-xl p-6 mb-6">
             <div className="flex items-center justify-between mb-6">

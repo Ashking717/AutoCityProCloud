@@ -15,6 +15,8 @@ import {
   restoreProductStockAtHistoricalCost,
 } from '@/lib/services/locationStockService';
 import {
+  advanceUsed,
+  applyAdvance,
   postSaleAccounting,
   reverseSaleAccounting,
 } from '@/lib/services/transactionalAccountingService';
@@ -252,6 +254,7 @@ export async function PUT(
       }
       if (amountPaid > grandTotal + 0.01) throw new Error('Overpayment is not allowed');
       const balanceDue = round(grandTotal - amountPaid);
+      await applyAdvance(outletId, sale.customerId, advanceUsed(payments) - advanceUsed(sale.payments), session!);
 
       const customer: any = await Customer.findOne({ _id: sale.customerId, outletId, isActive: true }).session(session!);
       if (!customer) throw new Error('Active customer not found in this outlet');

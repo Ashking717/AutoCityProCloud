@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
         || account.type === AccountType.EXPENSE
         || [
           AccountSubType.ACCOUNTS_RECEIVABLE,
-          AccountSubType.ACCOUNTS_PAYABLE,
+          AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.CUSTOMER_ADVANCE,
           AccountSubType.INVENTORY,
           AccountSubType.VAT_RECEIVABLE,
           AccountSubType.VAT_PAYABLE,
@@ -105,7 +105,7 @@ export async function GET(request: NextRequest) {
       const hasFinancing = counterpartAccounts.some((account) =>
         account.type === AccountType.EQUITY
         || (account.type === AccountType.LIABILITY
-          && ![AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.VAT_PAYABLE].includes(account.subType))
+          && ![AccountSubType.ACCOUNTS_PAYABLE, AccountSubType.CUSTOMER_ADVANCE, AccountSubType.VAT_PAYABLE].includes(account.subType))
       );
       const label = `${entries[0].voucherNumber} — ${entries[0].narration}`;
       if (hasInvesting && !hasOperating) addItem(investingItems, label, cashChange);

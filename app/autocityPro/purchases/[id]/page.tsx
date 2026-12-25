@@ -40,6 +40,7 @@ interface Purchase {
   status: string; notes?: string; createdBy?: any; createdAt: string;
 }
 interface Payment {
+  canUndo: boolean; reversed: boolean; reversalReason?: string;
   _id: string; voucherNumber: string; date: string; totalCredit: number;
   narration: string; metadata?: { paymentMethod: string; referenceNumber?: string; cashAmount?: number; discount?: number; tenders?: Array<{ method: string; amount: number }>; };
   createdBy?: any;
@@ -141,6 +142,28 @@ export default function PurchaseDetailPage() {
       const r = await fetch(`/api/purchases/${purchaseId}/payments`, { credentials: "include" });
       if (r.ok) setPayments((await r.json()).payments || []);
     } catch {}
+  };
+
+  const undoControl = (payment: Payment) => {
+    if (payment.reversed) return <p className="text-sm text-ac-muted">Reversed · {payment.reversalReason || 'Cancelled'}</p>;
+    if (!payment.canUndo) return null;
+    return <button type="button" disabled={paymentLoading} className="text-sm mt-2 font-medium text-ac-negative"
+      onClick={async () => {
+        const amount = (payment.metadata?.cashAmount ?? payment.totalCredit) + (payment.metadata?.discount || 0);
+        const reason = window.prompt(`Undo ${payment.voucherNumber} and reopen ${formatCurrency(amount)} on this bill? Stock stays unchanged. Enter the reason to confirm.`)?.trim();
+        if (!reason) return;
+        setPaymentLoading(true);
+        try {
+          const response = await fetch(`/api/purchases/${purchaseId}/payments`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ voucherId: payment._id, reason }),
+          });
+          if (!response.ok) throw new Error((await response.json()).error || 'Unable to undo payment');
+          await Promise.all([fetchPayments(), fetchPurchase()]);
+          toast.success('Payment reversed and bill balance restored');
+        } catch (error: any) { toast.error(error.message); }
+        finally { setPaymentLoading(false); }
+      }}>Undo payment</button>;
   };
 
   const handlePayment = async () => {
@@ -322,6 +345,10 @@ export default function PurchaseDetailPage() {
                             <p className="font-medium" style={{ color: th.textPrimary }}>{item.name}</p>
                             <p className="text-xs" style={{ color: th.textSecondary }}>{item.vehicle}</p>
                             <p className="text-sm" style={{ color: th.textSecondary }}>SKU: {item.sku}</p>
+                            {item.productId && <a target="_blank" rel="noopener noreferrer" className="text-sm text-ac-link underline"
+                              href={`/autocityPro/products/${item.productId._id || item.productId}/barcode-label?copies=${Math.max(1, Math.min(100, Math.floor(item.quantity || 1)))}`}>
+                              Print barcode labels
+                            </a>}
                           </td>
                           <td className="px-4 py-4 text-center" style={{ color: th.textPrimary }}>{item.quantity} {item.unit}</td>
                           <td className="px-4 py-4 text-right" style={{ color: th.textPrimary }}>{formatCurrency(item.unitPrice)}</td>
@@ -361,6 +388,7 @@ export default function PurchaseDetailPage() {
                               <Receipt className="h-4 w-4 text-ac-positive" />
                               <p className="font-semibold" style={{ color: th.textPrimary }}>{payment.voucherNumber}</p>
                             </div>
+                            {undoControl(payment)}
                             <p className="text-sm" style={{ color: th.textSecondary }}>
                               {new Date(payment.date).toLocaleDateString()} • {payment.metadata?.paymentMethod?.replace("_", " ")}
                               {payment.metadata?.referenceNumber && ` • Ref: ${payment.metadata.referenceNumber}`}
@@ -578,6 +606,7 @@ export default function PurchaseDetailPage() {
                             <Receipt className="h-4 w-4 text-ac-positive" />
                             <p className="font-semibold" style={{ color: th.textPrimary }}>{payment.voucherNumber}</p>
                           </div>
+                            {undoControl(payment)}
                           <p className="text-sm" style={{ color: th.textSecondary }}>{new Date(payment.date).toLocaleString()}</p>
                         </div>
                         <p className="text-ac-positive font-bold text-lg">{formatCurrency(payment.metadata?.cashAmount ?? payment.totalCredit)}</p>

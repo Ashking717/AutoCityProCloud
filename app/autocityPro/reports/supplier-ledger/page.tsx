@@ -382,6 +382,13 @@ export default function SupplierLedgerPage() {
                 </table>
               </section>
               <section className="bg-ac-panel text-ac-text rounded-xl p-4 mb-6 overflow-x-auto">
+                {!!ledgerData.supplierIncome?.length && <div className="mb-6">
+                  <h2 className="font-semibold mb-2">Income received · excluded from payables</h2>
+                  {ledgerData.supplierIncome.map((v: any) => <div className="flex gap-3 justify-between py-2 border-t border-ac-border" key={v._id}>
+                    <span>{new Date(v.date).toLocaleDateString()} · {v.voucherNumber} · {v.narration}</span>
+                    <strong>{formatCurrency(v.totalDebit)}</strong>
+                  </div>)}
+                </div>}
                 <h2 className="font-semibold mb-2">Bill balances as of {ledgerData.period?.toDate}</h2>
                 <table className="w-full text-sm text-left"><thead><tr><th className="p-2">Bill</th><th className="p-2">Supplier bill</th><th className="p-2 text-right">Payable / credit</th></tr></thead>
                   <tbody>{(ledgerData.bills || []).map((bill: any) => <tr key={bill.purchaseId} className="border-t border-ac-border"><td className="p-2"><a className="underline" href={`/autocityPro/purchases/${bill.purchaseId}`}>{bill.purchaseNumber}</a></td><td className="p-2">{bill.supplierBillNumber || '—'}</td><td className="p-2 text-right">QAR {Number(bill.balance).toFixed(2)}</td></tr>)}

@@ -13,7 +13,7 @@ import {
   adjustProductLocationStock,
   restoreProductStockAtHistoricalCost,
 } from '@/lib/services/locationStockService';
-import { reverseSaleAccounting } from '@/lib/services/transactionalAccountingService';
+import { advanceUsed, applyAdvance, reverseSaleAccounting } from '@/lib/services/transactionalAccountingService';
 
 function round(value: number) {
   return Number(value.toFixed(2));
@@ -54,6 +54,7 @@ export async function POST(
         throw new Error('Sale accounting is incomplete and must be reconciled before cancellation');
       }
 
+      await applyAdvance(outletId, sale.customerId, -advanceUsed(sale.payments), session!);
       const reversals = await reverseSaleAccounting(
         sale,
         userId,

@@ -16,6 +16,7 @@ export const SYSTEM_ACCOUNTS = [
   { code: "VAT-IN-001", name: "VAT Receivable", type: AccountType.ASSET, subType: AccountSubType.VAT_RECEIVABLE },
 
   // ───────── LIABILITIES ─────────
+  { code: "ADV-001", name: "Customer Advances", type: AccountType.LIABILITY, subType: AccountSubType.CUSTOMER_ADVANCE },
   { code: "AP-001", name: "Accounts Payable", type: AccountType.LIABILITY, subType: AccountSubType.ACCOUNTS_PAYABLE },
   { code: "VAT-OUT-001", name: "VAT Payable", type: AccountType.LIABILITY, subType: AccountSubType.VAT_PAYABLE },
 
@@ -42,14 +43,15 @@ export const SYSTEM_ACCOUNTS = [
  */
 export async function seedSystemAccounts(
   outletId: mongoose.Types.ObjectId | string,
-  session?: mongoose.ClientSession
+  session?: mongoose.ClientSession,
+  configuredCodes = new Set<string>()
 ): Promise<void> {
   const outletObjectId =
     typeof outletId === "string"
       ? new mongoose.Types.ObjectId(outletId)
       : outletId;
 
-  await Account.bulkWrite(SYSTEM_ACCOUNTS.map((account) => ({
+  await Account.bulkWrite(SYSTEM_ACCOUNTS.filter(account => !configuredCodes.has(account.code)).map((account) => ({
     updateOne: {
       filter: { outletId: outletObjectId, code: account.code },
       update: {

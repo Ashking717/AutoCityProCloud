@@ -81,6 +81,10 @@ export default function ProductBarcodeLabelPage() {
   const [generating, setGenerating] = useState(false);
   const [labelSize, setLabelSize] = useState<LabelSizeKey>("38x25");
   const [labelCount, setLabelCount] = useState(1);
+  useEffect(() => {
+    const copies = Number(new URLSearchParams(window.location.search).get("copies"));
+    setLabelCount(Number.isInteger(copies) ? Math.min(100, Math.max(1, copies)) : 1);
+  }, [productId]);
   const automaticBarcodeRequest = useRef("");
   const sellCode = product?.sellingPrice !== undefined ? `QAR ${Number(product.sellingPrice).toFixed(2)}` : '';
 

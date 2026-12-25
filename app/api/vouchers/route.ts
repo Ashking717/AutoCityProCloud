@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
 
-import Account, { AccountSubType } from '@/lib/models/Account';
+import { supplierJournalError } from '@/lib/accounting/supplierJournal';
+import Account from '@/lib/models/Account';
 import Expense from '@/lib/models/Expense';
 import Supplier from '@/lib/models/Supplier';
 import '@/lib/models/User';
@@ -81,14 +82,23 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'A valid idempotencyKey is required for posted vouchers' }, { status: 400 });
     }
 
+    if (body.supplierMode === 'INCOME' && !body.supplierId) {
+      return NextResponse.json({ error: 'Choose the supplier who paid this income' }, { status: 400 });
+    }
     let supplierMetadata: any;
     if (body.supplierId) {
       const supplier = await Supplier.findOne({ _id: body.supplierId, outletId: user.outletId, isActive: true });
       if (!supplier) return NextResponse.json({ error: 'Supplier not found in this outlet' }, { status: 400 });
-      const payable: any = await Account.findOne({ outletId: user.outletId, subType: AccountSubType.ACCOUNTS_PAYABLE, isActive: true });
-      if (body.voucherType !== 'journal' || !payable || !body.entries.some((entry: any) => String(entry.accountId) === String(payable._id))) return NextResponse.json({ error: 'Supplier journals must include Accounts Payable' }, { status: 400 });
-      body.referenceType = 'MANUAL'; body.referenceId = supplier._id;
-      supplierMetadata = { source: 'MANUAL_SUPPLIER_JOURNAL', supplierId: String(supplier._id) };
+      const income = body.supplierMode === 'INCOME';
+      const accounts = await Account.find({
+        _id: { $in: body.entries.map((entry: any) => entry.accountId) }, outletId: user.outletId, isActive: true,
+      });
+      const error = supplierJournalError(body.voucherType, body.entries, accounts, income);
+      if (error) return NextResponse.json({ error }, { status: 400 });
+      body.referenceType = 'MANUAL';
+      body.referenceId = supplier._id;
+      supplierMetadata = { source: income ? 'SUPPLIER_INCOME' : 'MANUAL_SUPPLIER_JOURNAL',
+        supplierId: String(supplier._id), supplierName: supplier.name };
     }
     let voucher: any;
     if (body.status === 'posted') {
@@ -179,6 +189,11 @@ export async function PATCH(request: NextRequest) {
     } else if (body.action === 'cancel') {
       const existing = await Voucher.findOne({ _id: body.voucherId, outletId: user.outletId });
       if (!existing) return NextResponse.json({ error: 'Voucher not found' }, { status: 404 });
+      if (existing.referenceType === 'PURCHASE' || existing.metadata?.source === 'CUSTOMER_ADVANCE' || existing.metadata?.advanceApplied ||
+        existing.metadata?.refundAllocations?.some((p: any) => p.method === 'ADVANCE') ||
+        existing.referenceType === 'PURCHASE_PAYMENT' || existing.referenceType === 'REVERSAL') {
+        return NextResponse.json({ error: 'This voucher is linked to a transaction and cannot be reversed separately' }, { status: 400 });
+      }
       if ((existing.referenceType === 'EXPENSE' || existing.referenceType === 'EXPENSE_PAYMENT') && existing.referenceId &&
         await Expense.exists({ _id: existing.referenceId, outletId: user.outletId, supplierId: { $exists: true } })) {
         return NextResponse.json({ error: 'Cancel this booking from Expenses to keep the expense and its payments together' }, { status: 400 });
@@ -220,7 +235,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ success: true, message, voucher });
   } catch (error: any) {
     console.error('Error updating voucher:', error);
-    const status = /not found|only draft|incomplete|invalid|requires reconciliation|already has a recorded reversal/i.test(error.message) ? 400 : 500;
+    const status = /not found|only draft|incomplete|invalid|requires reconciliation|already has a recorded reversal|customer advance|supplier|income received/i.test(error.message) ? 400 : 500;
     return NextResponse.json({ error: error.message }, { status });
   }
 }

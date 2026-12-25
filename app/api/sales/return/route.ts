@@ -13,7 +13,7 @@ import {
   adjustProductLocationStock,
   restoreProductStockAtHistoricalCost,
 } from '@/lib/services/locationStockService';
-import { postReturnAccounting } from '@/lib/services/transactionalAccountingService';
+import { advanceUsed, applyAdvance, postReturnAccounting } from '@/lib/services/transactionalAccountingService';
 
 interface ReturnItemRequest {
   productId?: string;
@@ -39,7 +39,7 @@ function allocateRefunds(
   refundAmount: number
 ) {
   const paid = round(payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0));
-  if (refundAmount > paid + 0.01) throw new Error('Refund exceeds collected payments');
+  if (refundAmount > paid) throw new Error('Refund exceeds collected payments');
   if (refundAmount <= 0) return { refunds: [], remainingPayments: payments };
 
   let remaining = refundAmount;
@@ -49,7 +49,7 @@ function allocateRefunds(
     const refunded = round(Math.min(amount, remaining));
     remaining = round(remaining - refunded);
     if (refunded > 0) refunds.push({ method: payment.method, amount: refunded });
-    return { ...payment, amount: round(amount - refunded) };
+    return { method: payment.method, reference: payment.reference, amount: round(amount - refunded) };
   }).filter((payment) => payment.amount > 0);
 
   if (remaining > 0.01) {
@@ -71,6 +71,10 @@ export async function POST(request: NextRequest) {
     if (!user.outletId) return NextResponse.json({ error: 'Outlet is required' }, { status: 400 });
 
     const body = await request.json();
+    const refundMethod = String(body.refundMethod || 'ORIGINAL').toUpperCase();
+    if (!['ORIGINAL', 'CASH', 'CARD'].includes(refundMethod)) {
+      return NextResponse.json({ error: 'Choose original payment, cash or card' }, { status: 400 });
+    }
     const returnKey = String(
       request.headers.get('idempotency-key') || body.idempotencyKey || ''
     ).trim();
@@ -173,11 +177,14 @@ export async function POST(request: NextRequest) {
       const totalAmount = round(revenueAmount + vatAmount);
       const receivableReduction = Math.min(totalAmount, Math.max(0, Number(sale.balanceDue || 0)));
       const cashRefund = round(totalAmount - receivableReduction);
-      const paymentAllocation = allocateRefunds(
-        (sale.payments || []) as any,
-        cashRefund
-      );
+      if (cashRefund > Number(sale.amountPaid || 0)) throw new Error('Refund exceeds collected payments');
+      const collected = sale.payments?.length ? sale.payments :
+        sale.amountPaid > 0 ? [{ method: sale.paymentMethod, amount: sale.amountPaid }] : [];
+      const paymentAllocation = allocateRefunds(collected, cashRefund);
+      const refundAllocations = refundMethod === 'ORIGINAL' || !cashRefund
+        ? paymentAllocation.refunds : [{ method: refundMethod, amount: cashRefund }];
 
+      await applyAdvance(outletId, sale.customerId, -advanceUsed(refundAllocations), session!);
       const accounting = await postReturnAccounting({
         sale,
         returnNumber,
@@ -186,7 +193,7 @@ export async function POST(request: NextRequest) {
         vatAmount,
         cogsAmount,
         receivableReduction,
-        refundAllocations: paymentAllocation.refunds,
+        refundAllocations,
       }, userId, session!);
 
       const returnItems: any[] = [];
@@ -260,6 +267,7 @@ export async function POST(request: NextRequest) {
         returnDate,
         reason: body.reason,
         items: returnItems,
+        refundAllocations: refundAllocations as any,
         totalAmount,
         voucherId: accounting.voucherId,
         processedBy: userId,

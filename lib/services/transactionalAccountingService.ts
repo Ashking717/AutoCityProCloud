@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+import Customer from '@/lib/models/Customer';
 import Account, { AccountSubType } from '@/lib/models/Account';
 import { seedSystemAccounts, SYSTEM_ACCOUNTS } from '@/lib/accounting/seedSystemAccounts';
 import { PaymentMethod } from '@/lib/models/Sale';
@@ -21,7 +22,7 @@ async function loadSystemAccounts(
     .lean();
   const configuredCodes = new Set(accounts.map((account) => account.code));
   if (SYSTEM_ACCOUNTS.some((account) => !configuredCodes.has(account.code))) {
-    await seedSystemAccounts(outletId, session);
+    await seedSystemAccounts(outletId, session, configuredCodes);
     accounts = await Account.find({ outletId, isSystem: true, isActive: true })
       .session(session)
       .lean();
@@ -70,18 +71,63 @@ function paymentAccount(
 
 function groupTenderPayments(
   accounts: AccountMap,
-  payments: Array<{ method: string; amount: number }>
+  payments: Array<{ method: string; amount: number }>,
+  allowAdvance = false
 ) {
   const grouped = new Map<string, { accountId: mongoose.Types.ObjectId; amount: number }>();
   for (const payment of payments) {
     const amount = round(Number(payment.amount || 0));
     if (amount <= 0) continue;
-    const accountId = paymentAccount(accounts, payment.method);
+    const accountId = allowAdvance && payment.method === PaymentMethod.ADVANCE
+      ? requireAccount(accounts, AccountSubType.CUSTOMER_ADVANCE)
+      : paymentAccount(accounts, payment.method);
     const key = String(accountId);
     const current = grouped.get(key);
     grouped.set(key, { accountId, amount: round((current?.amount || 0) + amount) });
   }
   return [...grouped.values()];
+}
+
+export function advanceUsed(payments: Array<{ method: string; amount: number }> = []) {
+  return round(payments.reduce((sum, p) => p.method === PaymentMethod.ADVANCE ? sum + p.amount : sum, 0));
+}
+
+// Positive amounts consume an advance. The caller's transaction also posts the liability entry.
+export async function applyAdvance(outletId: mongoose.Types.ObjectId, customerId: unknown,
+  amount: number, session: mongoose.ClientSession) {
+  amount = round(amount);
+  if (amount === 0) return;
+  const customer = await Customer.findOne({
+    _id: customerId, outletId, supplierId: null, ...(amount > 0 ? { isActive: true } : {}),
+  }).session(session);
+  if (!customer || !Number.isFinite(amount) || (customer.advanceBalance || 0) < amount) {
+    throw new Error('Insufficient customer advance or invalid customer');
+  }
+  customer.advanceBalance = round((customer.advanceBalance || 0) - amount);
+  await customer.save({ session, validateModifiedOnly: true });
+}
+
+export async function receiveCustomerAdvance(
+  customer: any, payment: { amount: number; method: string; date: Date; reference?: string; key: string },
+  userId: string, session: mongoose.ClientSession
+) {
+  const outletId = customer.outletId;
+  const accounts = await loadSystemAccounts(outletId, session);
+  const { voucher, created } = await createPostedVoucher({
+    voucherType: VoucherType.RECEIPT, date: payment.date,
+    narration: `Customer advance from ${customer.name}`,
+    entries: [
+      { accountId: paymentAccount(accounts, payment.method), debit: payment.amount },
+      { accountId: requireAccount(accounts, AccountSubType.CUSTOMER_ADVANCE), credit: payment.amount },
+    ],
+    referenceType: ReferenceType.RECEIPT, referenceId: customer._id, referenceNumber: payment.reference,
+    postingKey: `customer-advance:${customer._id}:${payment.key}`, outletId, createdBy: userId,
+    metadata: { source: 'CUSTOMER_ADVANCE', paymentMethod: payment.method },
+  }, session);
+  if (created) await applyAdvance(outletId, customer._id, -payment.amount, session);
+  else if (voucher.totalDebit !== payment.amount || voucher.metadata?.paymentMethod !== payment.method ||
+    (voucher.referenceNumber || '') !== (payment.reference || '')) throw new Error('Invalid retry. This key belongs to another advance.');
+  return { voucher, created };
 }
 
 export async function postSaleAccounting(
@@ -93,7 +139,7 @@ export async function postSaleAccounting(
   const outletId = new mongoose.Types.ObjectId(sale.outletId);
   const accounts = await loadSystemAccounts(outletId, session);
   const payments = Array.isArray(sale.payments) ? sale.payments : [];
-  const groupedPayments = groupTenderPayments(accounts, payments);
+  const groupedPayments = groupTenderPayments(accounts, payments, true);
   const tenderTotal = round(groupedPayments.reduce((sum, payment) => sum + payment.amount, 0));
   const balanceDue = round(Number(sale.balanceDue || 0));
   const grandTotal = round(Number(sale.grandTotal || 0));
@@ -147,7 +193,7 @@ export async function postSaleAccounting(
     voucherType: VoucherType.RECEIPT,
     date: sale.saleDate,
     narration: `Sale ${sale.invoiceNumber}`,
-    metadata: salePartyMetadata(sale),
+    metadata: { ...salePartyMetadata(sale), advanceApplied: advanceUsed(payments) },
     entries: receiptEntries,
     referenceType: ReferenceType.SALE,
     referenceId: sale._id,
@@ -444,7 +490,7 @@ export async function postReturnAccounting(
       credit: round(input.receivableReduction),
     });
   }
-  for (const refund of groupTenderPayments(accounts, input.refundAllocations)) {
+  for (const refund of groupTenderPayments(accounts, input.refundAllocations, true)) {
     entries.push({ accountId: refund.accountId, credit: refund.amount });
   }
   if (input.cogsAmount > 0) {
@@ -465,7 +511,7 @@ export async function postReturnAccounting(
     postingKey: `sale:${sale._id}:return:${input.returnNumber}`,
     outletId,
     createdBy: userId,
-    metadata: { operation: 'SALE_RETURN', ...salePartyMetadata(sale) },
+    metadata: { operation: 'SALE_RETURN', refundAllocations: input.refundAllocations, ...salePartyMetadata(sale) },
   }, session);
   return { voucherId: result.voucher._id as mongoose.Types.ObjectId };
 }

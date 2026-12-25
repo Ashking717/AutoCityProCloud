@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, Model, HydratedDocument } from 'mongoose';
 
 export enum PaymentMethod {
+  ADVANCE = 'ADVANCE',
   CASH = 'CASH',
   PETTY_CASH = 'PETTY_CASH',
   CARD = 'CARD',
@@ -37,6 +38,7 @@ export interface IReturn {
   returnNumber: string;
   returnDate: Date;
   reason?: string;
+  refundAllocations?: IPaymentDetail[];
   items: IReturnItem[];
   totalAmount: number;
   voucherId?: mongoose.Types.ObjectId;
@@ -168,6 +170,7 @@ const ReturnSchema = new Schema<IReturn>({
   returnNumber: { type: String, required: true },
   returnDate: { type: Date, default: Date.now },
   reason: { type: String },
+  refundAllocations: [PaymentDetailSchema],
   items: [ReturnItemSchema],
   totalAmount: { type: Number, required: true, min: 0 },
   voucherId: { type: Schema.Types.ObjectId, ref: 'Voucher' },

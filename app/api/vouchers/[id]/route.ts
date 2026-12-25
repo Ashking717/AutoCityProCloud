@@ -1,3 +1,4 @@
+import { supplierJournalError } from '@/lib/accounting/supplierJournal';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
@@ -58,6 +59,10 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     const accounts: any[] = await Account.find({ _id: { $in: ids }, outletId: user.outletId, isActive: true });
     if (accounts.length !== ids.length) return NextResponse.json({ error: 'Every account must be active and belong to this outlet' }, { status: 400 });
     const accountMap = new Map(accounts.map((account) => [String(account._id), account]));
+    if (voucher.metadata?.supplierId) {
+      const error = supplierJournalError(type, rawEntries, accounts, voucher.metadata.source === 'SUPPLIER_INCOME');
+      if (error) return NextResponse.json({ error }, { status: 400 });
+    }
     voucher.voucherType = type;
     voucher.date = date;
     voucher.narration = String(body.narration ?? voucher.narration ?? 'Manual voucher').trim();
@@ -69,7 +74,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       credit: Number(entry.credit || 0),
       narration: entry.narration,
     }));
-    if (body.referenceType && Object.values(ReferenceType).includes(body.referenceType)) voucher.referenceType = body.referenceType;
+    if (!voucher.metadata?.supplierId && body.referenceType && Object.values(ReferenceType).includes(body.referenceType)) voucher.referenceType = body.referenceType;
     if (body.referenceNumber !== undefined) voucher.referenceNumber = body.referenceNumber;
     await voucher.save();
     await ActivityLog.create({

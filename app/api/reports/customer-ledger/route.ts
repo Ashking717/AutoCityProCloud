@@ -25,6 +25,8 @@ export async function GET(request: NextRequest) {
     }).lean();
     if (!arAccount) throw new Error('Accounts Receivable system account is missing');
 
+    const advance = await Account.findOne({ outletId: user.outletId, subType: AccountSubType.CUSTOMER_ADVANCE, isSystem: true });
+    const partyAccounts = [arAccount._id, ...(advance ? [advance._id] : [])];
     const { searchParams } = new URL(request.url);
     const customerId = searchParams.get('customerId');
     if (!customerId) {
@@ -33,6 +35,7 @@ export async function GET(request: NextRequest) {
         Sale.find({ outletId: user.outletId }).select('_id customerId').lean(),
       ]);
       const customerBySale = new Map(sales.map((sale: any) => [String(sale._id), String(sale.customerId)]));
+      for (const customer of customers as any[]) customerBySale.set(String(customer._id), String(customer._id));
       const saleTotals = await Sale.find({ outletId: user.outletId, status: { $ne: 'CANCELLED' } })
         .select('customerId grandTotal amountPaid returns')
         .lean();
@@ -48,8 +51,8 @@ export async function GET(request: NextRequest) {
       }
       const entries = await LedgerEntry.find({
         outletId: user.outletId,
-        accountId: arAccount._id,
-        referenceId: { $in: sales.map((sale: any) => sale._id) },
+        accountId: { $in: partyAccounts },
+        referenceId: { $in: [...customerBySale.keys()] },
       }).select('referenceId debit credit').lean();
       const balanceByCustomer = new Map<string, number>();
       for (const entry of entries) {
@@ -74,7 +77,7 @@ export async function GET(request: NextRequest) {
     const customer = await Customer.findOne({ _id: customerId, outletId: user.outletId }).lean();
     if (!customer) return NextResponse.json({ error: 'Customer not found' }, { status: 404 });
     const sales = await Sale.find({ outletId: user.outletId, customerId }).select('_id').lean();
-    const saleIds = sales.map((sale: any) => sale._id);
+    const saleIds = [customerId, ...sales.map((sale: any) => sale._id)];
     const fromDate = new Date(searchParams.get('fromDate') || new Date(0));
     const toDate = new Date(searchParams.get('toDate') || new Date());
     toDate.setHours(23, 59, 59, 999);
@@ -84,13 +87,13 @@ export async function GET(request: NextRequest) {
     const [openingRows, periodRows] = await Promise.all([
       LedgerEntry.find({
         outletId: user.outletId,
-        accountId: arAccount._id,
+        accountId: { $in: partyAccounts },
         referenceId: { $in: saleIds },
         date: { $lt: fromDate },
       }).select('debit credit').lean(),
       LedgerEntry.find({
         outletId: user.outletId,
-        accountId: arAccount._id,
+        accountId: { $in: partyAccounts },
         referenceId: { $in: saleIds },
         date: { $gte: fromDate, $lte: toDate },
       }).sort({ date: 1, createdAt: 1 }).lean(),
@@ -106,7 +109,8 @@ export async function GET(request: NextRequest) {
         date: entry.date,
         type: entry.referenceType,
         reference: entry.referenceNumber || entry.voucherNumber,
-        description: entry.narration,
+        description: advance && String(entry.accountId) === String(advance._id)
+          ? `Advance · ${entry.narration}` : entry.narration,
         debit: entry.debit,
         credit: entry.credit,
         balance: Number(runningBalance.toFixed(2)),

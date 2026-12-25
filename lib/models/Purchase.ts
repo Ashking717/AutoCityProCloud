@@ -52,6 +52,10 @@ export interface IPurchase extends Document {
     voucherId: mongoose.Types.ObjectId;
     paidAt: Date;
     supplierReassignedAt?: Date;
+    reversedAt?: Date;
+    reversalVoucherId?: mongoose.Types.ObjectId;
+    reversalReason?: string;
+    discountShares?: number[];
     discount?: number;
     tenders?: Array<{ method: string; amount: number }>;
   }>;
@@ -167,6 +171,10 @@ const PurchaseSchema = new Schema<IPurchase>(
       voucherId: { type: Schema.Types.ObjectId, ref: 'Voucher', required: true },
       paidAt: { type: Date, default: Date.now },
       supplierReassignedAt: Date,
+      reversedAt: Date,
+      reversalVoucherId: { type: Schema.Types.ObjectId, ref: 'Voucher' },
+      reversalReason: String,
+      discountShares: [Number],
       discount: { type: Number, default: 0, min: 0 },
       tenders: [{ method: String, amount: Number }],
     }],
